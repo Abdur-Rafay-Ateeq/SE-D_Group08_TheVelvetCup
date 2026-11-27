@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Velvet Cup — Artisanal specialty coffee bar &amp; loyalty club in F-7 Markaz, Islamabad. Explore signature pours, customize your cup, and join the Velvet Tasting Club.">
+  <title>The Velvet Cup | Specialty Coffee &amp; Tasting Club — F-7 Markaz, Islamabad</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Brand Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="vc-skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Navigation Header -->
+  <header class="vc-header">
+    <div class="container">
+      <nav class="vc-navbar" aria-label="Primary navigation">
+        <a class="vc-brand" href="index.html">
+          <svg class="vc-brand-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="44" height="44" rx="12" fill="#1A120E" stroke="#C89D66" stroke-width="2"/>
+            <path d="M13 18H31V25C31 30.5228 26.5228 35 21 35C16.0294 35 13 30.5228 13 25V18Z" stroke="#C89D66" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M31 20H34C35.6569 20 37 21.3431 37 23C37 24.6569 35.6569 26 34 26H31" stroke="#C89D66" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M17.5 21L22 29.5L26.5 21" stroke="#F7F2EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11 38H33" stroke="#C89D66" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="vc-brand-text">
+            <span class="vc-brand-name">The Velvet Cup</span>
+            <span class="vc-brand-tagline">Islamabad Roastery</span>
+          </span>
+        </a>
+
+        <ul class="vc-nav-links">
+          <li><a class="vc-nav-link active" href="index.html" aria-current="page">Home</a></li>
+          <li><a class="vc-nav-link" href="pages/our-story.html">Our Story</a></li>
+          <li><a class="vc-nav-link" href="pages/gallery.html">Gallery</a></li>
+          <li><a class="vc-nav-link" href="pages/menu.html">Menu</a></li>
+          <li><a class="vc-nav-link" href="pages/rewards.html">Rewards</a></li>
+          <li><a class="vc-nav-link" href="pages/reserve.html">Reserve</a></li>
+          <li><a class="vc-nav-link" href="pages/contact.html">Contact</a></li>
+        </ul>
+
+        <div class="vc-nav-actions">
+          <button type="button" id="bagButton" class="vc-bag-btn" aria-label="View bag, 0 items">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span class="d-none d-sm-inline">Bag</span>
+            <span id="bagCountBadge" class="vc-bag-count">0</span>
+          </button>
+
+          <a href="#tasting-club" class="vc-btn vc-btn-gold vc-btn-sm vc-btn-join-nav">Join Club</a>
+
+          <button type="button" id="mobileMenuToggle" class="vc-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNavMenu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Responsive Mobile Menu -->
+      <div id="mobileNavMenu" class="vc-mobile-menu" hidden>
+        <ul class="vc-mobile-links">
+          <li><a class="vc-nav-link active" href="index.html" aria-current="page">Home</a></li>
+          <li><a class="vc-nav-link" href="pages/our-story.html">Our Story</a></li>
+          <li><a class="vc-nav-link" href="pages/gallery.html">Gallery</a></li>
+          <li><a class="vc-nav-link" href="pages/menu.html">Menu</a></li>
+          <li><a class="vc-nav-link" href="pages/rewards.html">Rewards</a></li>
+          <li><a class="vc-nav-link" href="pages/reserve.html">Reserve</a></li>
+          <li><a class="vc-nav-link" href="pages/contact.html">Contact</a></li>
+        </ul>
+        <a href="#tasting-club" class="vc-btn vc-btn-gold w-100" id="mobileJoinBtn">Join Club</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Editorial Hero & Live Status Badge -->
+    <section class="vc-hero" aria-labelledby="hero-heading">
+      <div class="container vc-hero-inner">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-6">
+            <div class="vc-status-pill" id="liveStatusPill" aria-live="polite">
+              <span class="vc-status-dot is-open" id="liveStatusDot" aria-hidden="true"></span>
+              <span id="liveStatusText">Checking Islamabad hours...</span>
+            </div>
+
+            <p class="vc-hero-eyebrow">F-7 Markaz, Islamabad · Specialty Roastery</p>
+            <h1 id="hero-heading" class="vc-hero-title">A Velvet Moment in Every Pour</h1>
+            <p class="vc-hero-subtitle">
+              Small-batch single-origin espresso, silky microfoam, and slow-steeped cold brews crafted for unhurried mornings and candlelit evenings in the heart of Islamabad.
+            </p>
+
+            <div class="vc-hero-actions">
+              <a href="#signature-pours" class="vc-btn vc-btn-gold">Explore Menu</a>
+              <a href="pages/reserve.html" class="vc-btn vc-btn-outline-light">Book a Table</a>
+            </div>
+
+            <div class="vc-hero-meta">
+              <div>
+                <span class="vc-meta-label">Daily Hours (PKT)</span>
+                <span class="vc-meta-value">8:00 AM – 11:00 PM</span>
+              </div>
+              <div>
+                <span class="vc-meta-label">Loyalty Privilege</span>
+                <span class="vc-meta-value">Velvet Tasting Club · 15% Off</span>
+              </div>
+              <div>
+                <span class="vc-meta-label">House Craft</span>
+                <span class="vc-meta-value">100% Arabica Micro-Lots</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 vc-hero-media">
+            <div class="vc-hero-frame">
+              <img src="assets/img/hero-velvet-pour.jpg" alt="A barista pouring steamed microfoam into a dark espresso ceramic cup on a walnut coffee counter at The Velvet Cup" loading="eager">
+              <div class="vc-hero-badge-card">
+                <p class="vc-hero-badge-title">Roasted Fresh Every Tuesday</p>
+                <p class="vc-hero-badge-copy">House Velvet Blend &amp; seasonal single-origin pours served to order.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Signature Pours (Dynamically Rendered from JS Array) -->
+    <section id="signature-pours" class="vc-section" aria-labelledby="pours-heading">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4 pb-2">
+          <div>
+            <p class="vc-section-eyebrow">Curated Espresso &amp; Cold Bar</p>
+            <h2 id="pours-heading" class="vc-section-title">Signature Pours</h2>
+            <p class="vc-section-lead">
+              Tailor any house creation by cup size and milk pairing. Each pour is pulled to order and added straight to your tasting bag.
+            </p>
+          </div>
+          <a href="pages/menu.html" class="vc-btn vc-btn-outline-dark vc-btn-sm align-self-start align-self-md-end">View Full Menu</a>
+        </div>
+
+        <div id="signaturePoursGrid" class="row g-4" aria-live="polite">
+          <!-- Signature drink cards are dynamically injected by assets/js/home.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Join the Velvet Tasting Club -->
+    <section id="tasting-club" class="vc-section vc-section-alt" aria-labelledby="club-heading">
+      <div class="container">
+        <div class="vc-club-shell">
+          <div class="row g-0">
+            <div class="col-lg-5">
+              <aside class="vc-club-aside" aria-label="Tasting Club membership benefits">
+                <div>
+                  <p class="vc-hero-eyebrow">Velvet Loyalty Programme</p>
+                  <h2 id="club-heading" class="vc-serif text-white mb-3" style="font-size: clamp(1.8rem, 3vw, 2.35rem);">
+                    Join the Velvet Tasting Club
+                  </h2>
+                  <p class="mb-0" style="color: rgba(247, 242, 235, 0.82); font-size: 0.96rem;">
+                    Receive your instant digital Member Pass, unlock 15% off signature pours with code <strong>VELVET15</strong>, and get early invites to Friday cupping sessions.
+                  </p>
+
+                  <ul class="vc-perk-list">
+                    <li class="vc-perk-item">
+                      <span class="vc-perk-icon" aria-hidden="true">&#10022;</span>
+                      <span>15% privilege on all espresso &amp; cold brew bar orders</span>
+                    </li>
+                    <li class="vc-perk-item">
+                      <span class="vc-perk-icon" aria-hidden="true">&#10022;</span>
+                      <span>Complimentary size upgrade on your selected roast</span>
+                    </li>
+                    <li class="vc-perk-item">
+                      <span class="vc-perk-icon" aria-hidden="true">&#10022;</span>
+                      <span>Priority seating &amp; seasonal single-origin previews</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <p class="mt-4 mb-0" style="font-size: 0.82rem; color: var(--vc-gold);">
+                  F-7 Markaz, Islamabad · Member pass saves locally to your device.
+                </p>
+              </aside>
+            </div>
+
+            <div class="col-lg-7">
+              <div class="vc-club-main">
+                <!-- Registration Form -->
+                <form id="tastingClubForm" novalidate>
+                  <div class="vc-form-group">
+                    <label class="vc-label" for="clubFullName">Full Name</label>
+                    <input
+                      type="text"
+                      id="clubFullName"
+                      name="fullName"
+                      class="vc-input"
+                      placeholder="e.g., Ayesha Siddiqui"
+                      autocomplete="name"
+                      aria-describedby="fullNameError"
+                      required
+                    >
+                    <p id="fullNameError" class="vc-error-msg" aria-live="polite"></p>
+                  </div>
+
+                  <div class="vc-form-group">
+                    <label class="vc-label" for="clubEmail">Email Address</label>
+                    <input
+                      type="email"
+                      id="clubEmail"
+                      name="email"
+                      class="vc-input"
+                      placeholder="e.g., ayesha@example.com"
+                      autocomplete="email"
+                      aria-describedby="emailError"
+                      required
+                    >
+                    <p id="emailError" class="vc-error-msg" aria-live="polite"></p>
+                  </div>
+
+                  <div class="vc-form-group">
+                    <label class="vc-label" for="clubRoast">Favourite Roast</label>
+                    <select
+                      id="clubRoast"
+                      name="favouriteRoast"
+                      class="vc-select"
+                      aria-describedby="roastError"
+                      required
+                    >
+                      <option value="">Choose your favourite roast...</option>
+                      <option value="House Velvet Blend">House Velvet Blend</option>
+                      <option value="Ethiopia Yirgacheffe">Ethiopia Yirgacheffe</option>
+                      <option value="Colombia Huila">Colombia Huila</option>
+                      <option value="Sumatra Mandheling">Sumatra Mandheling</option>
+                    </select>
+                    <p id="roastError" class="vc-error-msg" aria-live="polite"></p>
+                  </div>
+
+                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-1">
+                    <button type="submit" class="vc-btn vc-btn-espresso">Request Invite</button>
+                    <span style="font-size: 0.82rem; color: var(--vc-muted);">
+                      Instant digital pass · No spam
+                    </span>
+                  </div>
+                </form>
+
+                <!-- Confirmed VIP Member Pass (Rendered when saved in localStorage) -->
+                <div id="vipPassContainer" class="vc-vip-pass" hidden aria-live="polite">
+                  <div class="vc-vip-pass-top">
+                    <span class="vc-vip-badge">VIP Member Pass</span>
+                    <span class="vc-vip-saved">&#10003; Saved to Device</span>
+                  </div>
+
+                  <p id="vipSummaryLine" class="vc-vip-summary">
+                    Member Name · Code: VELVET15 · Selected Roast · Saved to Device
+                  </p>
+
+                  <div class="vc-vip-grid">
+                    <div class="vc-vip-cell">
+                      <span class="vc-vip-cell-label">Member Name</span>
+                      <span id="vipMemberName" class="vc-vip-cell-val">—</span>
+                    </div>
+                    <div class="vc-vip-cell">
+                      <span class="vc-vip-cell-label">Privilege Code</span>
+                      <span class="vc-vip-cell-val">VELVET15</span>
+                    </div>
+                    <div class="vc-vip-cell">
+                      <span class="vc-vip-cell-label">Selected Roast</span>
+                      <span id="vipSelectedRoast" class="vc-vip-cell-val">—</span>
+                    </div>
+                    <div class="vc-vip-cell">
+                      <span class="vc-vip-cell-label">Status</span>
+                      <span class="vc-vip-cell-val">Saved to Device</span>
+                    </div>
+                  </div>
+
+                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <span id="vipEmailCaption" style="font-size: 0.82rem; color: rgba(247, 242, 235, 0.78);"></span>
+                    <button type="button" id="resetPassBtn" class="vc-btn vc-btn-gold vc-btn-sm">
+                      Reset / Register Another
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Customize Drink Modal -->
+  <div id="customizeModalBackdrop" class="vc-modal-backdrop" hidden>
+    <div
+      id="customizeModal"
+      class="vc-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="customizeModalTitle"
+      aria-describedby="customizeModalDesc"
+    >
+      <div class="vc-modal-header">
+        <div>
+          <p class="vc-modal-eyebrow">Customize Your Pour</p>
+          <h3 id="customizeModalTitle" class="vc-modal-title">Drink Name</h3>
+        </div>
+        <button type="button" id="closeCustomizeModal" class="vc-modal-close" aria-label="Close customize modal">&times;</button>
+      </div>
+
+      <form id="customizeForm">
+        <div class="vc-modal-body">
+          <p id="customizeModalDesc" class="mb-3" style="font-size: 0.92rem; color: var(--vc-muted);"></p>
+
+          <fieldset class="vc-fieldset">
+            <legend class="vc-legend">1. Choose Cup Size</legend>
+            <div id="sizeOptionsGrid" class="vc-option-grid"></div>
+          </fieldset>
+
+          <fieldset class="vc-fieldset mb-0">
+            <legend class="vc-legend">2. Choose Milk Pairing</legend>
+            <div id="milkOptionsGrid" class="vc-option-grid"></div>
+          </fieldset>
+        </div>
+
+        <div class="vc-modal-footer">
+          <div>
+            <span class="vc-total-label">Total Price</span>
+            <span id="customizeTotalPrice" class="vc-total-price">Rs. 850</span>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button" id="cancelCustomizeBtn" class="vc-btn vc-btn-outline-dark vc-btn-sm">Cancel</button>
+            <button type="submit" class="vc-btn vc-btn-gold">Add to Bag</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bag Summary Modal -->
+  <div id="bagModalBackdrop" class="vc-modal-backdrop" hidden>
+    <div
+      id="bagModal"
+      class="vc-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="bagModalTitle"
+    >
+      <div class="vc-modal-header">
+        <div>
+          <p class="vc-modal-eyebrow">Your Tasting Selection</p>
+          <h3 id="bagModalTitle" class="vc-modal-title">Coffee Bag</h3>
+        </div>
+        <button type="button" id="closeBagModal" class="vc-modal-close" aria-label="Close bag summary">&times;</button>
+      </div>
+
+      <div class="vc-modal-body">
+        <div id="bagEmptyState" class="text-center py-3">
+          <p class="mb-2" style="color: var(--vc-muted);">Your tasting bag is currently empty.</p>
+          <p class="mb-0" style="font-size: 0.85rem; color: var(--vc-muted);">Select any Signature Pour to customize and add it here.</p>
+        </div>
+        <ul id="bagItemsList" class="vc-bag-list"></ul>
+      </div>
+
+      <div class="vc-modal-footer">
+        <div>
+          <span class="vc-total-label">Bag Subtotal</span>
+          <span id="bagSubtotalPrice" class="vc-total-price">Rs. 0</span>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="button" id="clearBagBtn" class="vc-btn vc-btn-outline-dark vc-btn-sm">Clear Bag</button>
+          <button type="button" id="doneBagBtn" class="vc-btn vc-btn-gold vc-btn-sm">Continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Toast Feedback -->
+  <div id="vcToast" class="vc-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Consistent Deep Espresso Footer -->
+  <footer class="vc-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <svg class="vc-brand-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="2" y="2" width="44" height="44" rx="12" fill="#261B15" stroke="#C89D66" stroke-width="2"/>
+              <path d="M13 18H31V25C31 30.5228 26.5228 35 21 35C16.0294 35 13 30.5228 13 25V18Z" stroke="#C89D66" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M31 20H34C35.6569 20 37 21.3431 37 23C37 24.6569 35.6569 26 34 26H31" stroke="#C89D66" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M17.5 21L22 29.5L26.5 21" stroke="#F7F2EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M11 38H33" stroke="#C89D66" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="vc-serif fs-4 fw-bold text-white">The Velvet Cup</span>
+          </div>
+          <p class="vc-footer-note mb-2">
+            Specialty espresso bar, single-origin roastery, and tasting loyalty club.
+          </p>
+          <p class="vc-footer-note mb-0" style="color: var(--vc-gold);">
+            F-7 Markaz, Islamabad · Open Daily 8 AM – 11 PM PKT
+          </p>
+        </div>
+
+        <div class="col-sm-6 col-lg-4">
+          <h3 class="vc-footer-title">Quick Links</h3>
+          <ul class="vc-footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pages/our-story.html">Our Story</a></li>
+            <li><a href="pages/gallery.html">Gallery</a></li>
+            <li><a href="pages/menu.html">Menu</a></li>
+            <li><a href="pages/rewards.html">Rewards</a></li>
+            <li><a href="pages/reserve.html">Reserve</a></li>
+            <li><a href="pages/contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+          <h3 class="vc-footer-title">Visit &amp; Club</h3>
+          <p class="vc-footer-note mb-2">F-7 Markaz, Islamabad</p>
+          <p class="vc-footer-note mb-3">Member Code: <strong style="color: var(--vc-gold);">VELVET15</strong></p>
+          <a href="#tasting-club" class="vc-btn vc-btn-gold vc-btn-sm">Join Club</a>
+        </div>
+      </div>
+
+      <div class="vc-footer-bottom">
+        <span>&copy; 2026 The Velvet Cup. All rights reserved.</span>
+        <span>Images generated with AI</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Page Script -->
+  <script src="assets/js/home.js"></script>
+</body>
+</html>
