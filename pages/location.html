@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Visit The Velvet Cup at Plot 14, F-7 Markaz, Islamabad. Check live opening hours, directions, and lounge amenities.">
+  <title>Location &amp; Hours | The Velvet Cup</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Brand & Page Stylesheet -->
+  <link rel="stylesheet" href="../assets/css/reviews.css">
+
+  <!-- Page-Specific Styles -->
+  <style>
+    :root {
+      --vc-espresso: #1A120E;
+      --vc-gold: #C89D66;
+      --vc-parchment: #F7F2EB;
+    }
+
+    .location-banner {
+      background: linear-gradient(135deg, var(--vc-espresso, #1A120E) 0%, #2b1e17 100%);
+      color: var(--vc-parchment, #F7F2EB);
+      border-radius: 1.25rem;
+      border: 1px solid rgba(200, 157, 102, 0.25);
+      box-shadow: 0 18px 40px rgba(26, 18, 14, 0.14);
+    }
+
+    .location-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--vc-gold, #C89D66);
+      margin-bottom: 0.5rem;
+    }
+
+    .location-banner-lead {
+      color: rgba(247, 242, 235, 0.86);
+      max-width: 58ch;
+      line-height: 1.65;
+    }
+
+    .live-status-card {
+      background: rgba(247, 242, 235, 0.08);
+      border: 1px solid rgba(200, 157, 102, 0.35);
+      border-radius: 1rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .status-badge::before {
+      content: "";
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background-color: currentColor;
+    }
+
+    .status-badge--open {
+      background-color: rgba(25, 135, 84, 0.22);
+      color: #6ee7b7;
+      border: 1px solid rgba(110, 231, 183, 0.45);
+    }
+
+    .status-badge--closed {
+      background-color: rgba(220, 53, 69, 0.22);
+      color: #fca5a5;
+      border: 1px solid rgba(252, 165, 165, 0.45);
+    }
+
+    .status-subtext {
+      color: rgba(247, 242, 235, 0.9);
+      font-size: 0.95rem;
+    }
+
+    .location-card {
+      background-color: #ffffff;
+      border: 1px solid rgba(26, 18, 14, 0.1);
+      border-radius: 1.15rem;
+      box-shadow: 0 10px 28px rgba(26, 18, 14, 0.06);
+    }
+
+    .location-card-title {
+      color: var(--vc-espresso, #1A120E);
+      font-family: "Playfair Display", Georgia, serif;
+    }
+
+    .detail-item {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(26, 18, 14, 0.08);
+    }
+
+    .detail-item:last-of-type {
+      border-bottom: 0;
+    }
+
+    .detail-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #7c685c;
+      margin-bottom: 0.2rem;
+    }
+
+    .detail-value {
+      color: var(--vc-espresso, #1A120E);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .detail-value:hover {
+      color: var(--vc-gold, #C89D66);
+    }
+
+    .amenity-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background-color: var(--vc-parchment, #F7F2EB);
+      color: var(--vc-espresso, #1A120E);
+      border: 1px solid rgba(200, 157, 102, 0.45);
+    }
+
+    .btn-copy-address.is-copied {
+      background-color: #198754 !important;
+      border-color: #198754 !important;
+      color: #ffffff !important;
+    }
+
+    .hours-table {
+      margin-bottom: 0;
+    }
+
+    .hours-table th,
+    .hours-table td {
+      padding: 0.75rem 0.9rem;
+      border-color: rgba(26, 18, 14, 0.08);
+      vertical-align: middle;
+    }
+
+    .hours-table thead th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #7c685c;
+      background-color: var(--vc-parchment, #F7F2EB);
+      border-bottom: 1px solid rgba(200, 157, 102, 0.35);
+    }
+
+    .hours-table tbody tr.is-today {
+      background-color: rgba(200, 157, 102, 0.2);
+      color: var(--vc-espresso, #1A120E);
+      font-weight: 700;
+    }
+
+    .hours-table tbody tr.is-today td:first-child {
+      border-left: 4px solid var(--vc-gold, #C89D66);
+    }
+
+    .today-pill {
+      display: inline-block;
+      margin-left: 0.45rem;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background-color: var(--vc-gold, #C89D66);
+      color: var(--vc-espresso, #1A120E);
+    }
+
+    .map-frame-wrapper {
+      max-width: 720px;
+      height: 320px;
+      margin: 0 auto;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid rgba(200, 157, 102, 0.45);
+      box-shadow: 0 10px 24px rgba(26, 18, 14, 0.08);
+      background-color: var(--vc-parchment, #F7F2EB);
+    }
+
+    .vc-nav-links .nav-link {
+      font-size: 0.88rem;
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .vc-nav-links .nav-link.active,
+    .vc-nav-links .nav-link[aria-current="page"] {
+      color: #1A120E !important;
+      font-weight: 600;
+      padding: 6px 14px;
+    }
+
+    .map-frame-wrapper iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Navigation Bar -->
+  <header class="vc-navbar">
+    <nav class="navbar navbar-expand-lg py-2" aria-label="Primary navigation">
+      <div class="container">
+        <a class="vc-brand navbar-brand me-3" href="../index.html" aria-label="The Velvet Cup Home">
+          <img
+            src="../images/logo.png"
+            alt="The Velvet Cup Logo"
+            class="vc-logo-img"
+          >
+          <span>
+            <span class="vc-brand-title">The Velvet Cup</span>
+            <span class="vc-brand-subtitle">COFFEE &amp; CO.</span>
+          </span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 order-lg-3">
+          <a class="vc-bag-btn" href="cart.html" aria-label="View your order bag">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span class="vc-bag-badge" data-cart-count>0</span>
+          </a>
+
+          <a class="btn-velvet-gold d-none d-sm-inline-flex" href="rewards.html#join">Join Club</a>
+
+          <button
+            id="vc-nav-toggle"
+            class="vc-navbar-toggler navbar-toggler d-lg-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#vc-nav-menu"
+            aria-controls="vc-nav-menu"
+            aria-expanded="false"
+            aria-label="Toggle navigation menu"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse order-lg-2" id="vc-nav-menu">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 vc-nav-links gap-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="../index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="our-story.html">Our Story</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="gallery.html">Gallery</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="menu.html">Menu</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="rewards.html">Rewards</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="reviews.html">Reviews</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="reserve.html">Reserve</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="location.html" aria-current="page">Location</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact-faq.html">Contact</a>
+            </li>
+          </ul>
+          <div class="d-sm-none pt-2 pb-1">
+            <a class="btn-velvet-gold w-100" href="rewards.html#join">Join Club</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" class="py-4 py-lg-5">
+    <div class="container">
+      <!-- Page Intro & Live Open/Closed Status Banner -->
+      <section class="location-banner p-4 p-lg-5 mb-4 mb-lg-5" aria-labelledby="location-page-title">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <span class="location-eyebrow">Flagship Lounge &bull; F-7 Markaz, Islamabad</span>
+            <h1 id="location-page-title" class="display-5 fw-bold mb-3">Visit The Velvet Cup</h1>
+            <p class="location-banner-lead mb-0">
+              Nestled in the heart of F-7 Markaz, our flagship roastery and lounge welcomes you for quiet morning pours, afternoon study sessions, and late-evening espresso conversations.
+            </p>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="live-status-card p-4" aria-live="polite">
+              <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap mb-2">
+                <span class="location-eyebrow mb-0">Live Lounge Status</span>
+                <span id="live-status-badge" class="status-badge status-badge--closed">Checking...</span>
+              </div>
+              <p id="live-status-detail" class="status-subtext mb-1">Loading today&rsquo;s schedule...</p>
+              <p id="live-local-time" class="small mb-0" style="color: rgba(247, 242, 235, 0.68);"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Grid: Branch Details + Weekly Opening Hours & Map -->
+      <div class="row g-4 align-items-stretch">
+        <!-- Left Column: Branch Details Card -->
+        <div class="col-lg-5">
+          <section class="location-card p-4 h-100 d-flex flex-column justify-content-between" aria-labelledby="branch-details-heading">
+            <div>
+              <span class="location-eyebrow">Branch Details</span>
+              <h2 id="branch-details-heading" class="location-card-title h3 mb-3">F-7 Markaz Flagship</h2>
+
+              <div class="detail-item">
+                <div class="detail-label">Address</div>
+                <p id="branch-address-text" class="detail-value mb-0">Plot 14, F-7 Markaz, Islamabad</p>
+              </div>
+
+              <div class="detail-item">
+                <div class="detail-label">Phone</div>
+                <a class="detail-value" href="tel:+92512654410">+92 51 265 4410</a>
+              </div>
+
+              <div class="detail-item">
+                <div class="detail-label">Email</div>
+                <a class="detail-value" href="mailto:hello@thevelvetcup.pk">hello@thevelvetcup.pk</a>
+              </div>
+
+              <div class="mt-4">
+                <div class="detail-label mb-2">Lounge Amenities</div>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="amenity-badge">High-Speed Wi-Fi</span>
+                  <span class="amenity-badge">Study Nooks</span>
+                  <span class="amenity-badge">Outdoor Patio</span>
+                  <span class="amenity-badge">Free Parking</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex flex-column flex-sm-row gap-2 mt-4 pt-2">
+              <button
+                type="button"
+                id="copy-address-btn"
+                class="btn-velvet-espresso btn-copy-address flex-fill"
+              >
+                Copy Address
+              </button>
+              <a
+                id="get-directions-btn"
+                class="btn-velvet-gold flex-fill text-center"
+                href="https://www.google.com/maps/search/?api=1&query=Plot+14,+F-7+Markaz,+Islamabad"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Get Directions
+              </a>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Weekly Opening Hours Table -->
+        <div class="col-lg-7">
+          <section class="location-card p-4 h-100" aria-labelledby="opening-hours-heading">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+              <div>
+                <span class="location-eyebrow">Weekly Schedule</span>
+                <h2 id="opening-hours-heading" class="location-card-title h3 mb-0">Opening Hours</h2>
+              </div>
+              <span class="small text-muted-vc">Local Time (PKT)</span>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table hours-table align-middle" id="opening-hours-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Day</th>
+                    <th scope="col" class="text-end">Hours</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-day="1">
+                    <td>Monday</td>
+                    <td class="text-end">8:00 AM &ndash; 11:00 PM</td>
+                  </tr>
+                  <tr data-day="2">
+                    <td>Tuesday</td>
+                    <td class="text-end">8:00 AM &ndash; 11:00 PM</td>
+                  </tr>
+                  <tr data-day="3">
+                    <td>Wednesday</td>
+                    <td class="text-end">8:00 AM &ndash; 11:00 PM</td>
+                  </tr>
+                  <tr data-day="4">
+                    <td>Thursday</td>
+                    <td class="text-end">8:00 AM &ndash; 11:00 PM</td>
+                  </tr>
+                  <tr data-day="5">
+                    <td>Friday</td>
+                    <td class="text-end">8:00 AM &ndash; 12:00 AM</td>
+                  </tr>
+                  <tr data-day="6">
+                    <td>Saturday</td>
+                    <td class="text-end">8:00 AM &ndash; 12:00 AM</td>
+                  </tr>
+                  <tr data-day="0">
+                    <td>Sunday</td>
+                    <td class="text-end">8:00 AM &ndash; 12:00 AM</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Embedded Google Map Section -->
+      <section class="location-card p-4 mt-4" aria-labelledby="map-section-heading">
+        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-3">
+          <div>
+            <span class="location-eyebrow">Find Us</span>
+            <h2 id="map-section-heading" class="location-card-title h3 mb-0">F-7 Markaz, Islamabad Map</h2>
+          </div>
+          <p class="small text-muted-vc mb-0">Plot 14, F-7 Markaz (Jinnah Super Market), Islamabad</p>
+        </div>
+
+        <div class="map-frame-wrapper">
+          <iframe
+            src="https://www.google.com/maps?q=F-7+Markaz,+Islamabad,+Pakistan&output=embed"
+            title="Map showing The Velvet Cup at Plot 14, F-7 Markaz, Islamabad"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Deep Espresso Footer -->
+  <footer class="vc-footer pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 justify-content-between">
+        <div class="col-md-5 col-lg-4">
+          <div class="vc-brand mb-3">
+            <img
+              src="../images/logo.png"
+              alt="The Velvet Cup Logo"
+              class="vc-logo-img"
+            >
+            <span>
+              <span class="vc-brand-title">The Velvet Cup</span>
+              <span class="vc-brand-subtitle">COFFEE &amp; CO.</span>
+            </span>
+          </div>
+          <p class="small mb-2">
+            Small-batch specialty pours, velvety signatures, and rewarding moments brewed daily in the heart of the capital.
+          </p>
+          <p class="small mb-0 text-light">
+            <strong>Address:</strong> F-7 Markaz, Islamabad
+          </p>
+        </div>
+
+        <div class="col-sm-6 col-md-4 col-lg-3">
+          <h3 class="vc-footer-heading">Quick Links</h3>
+          <ul class="vc-footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="our-story.html">Our Story</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="rewards.html">Rewards</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="reserve.html">Reserve</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-sm-6 col-md-3 col-lg-3">
+          <h3 class="vc-footer-heading">Visit Us</h3>
+          <p class="small mb-1">F-7 Markaz, Islamabad</p>
+          <p class="small mb-3">Daily: 8:00 AM &ndash; 11:30 PM</p>
+          <a class="btn-velvet-gold btn-sm" href="rewards.html#join">Join Loyalty Club</a>
+        </div>
+      </div>
+
+      <div class="vc-footer-meta d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-2">
+        <p class="mb-0">&copy; 2026 The Velvet Cup &bull; F-7 Markaz, Islamabad. All rights reserved.</p>
+        <span class="vc-ai-note">Images generated with AI</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Shared & Page Scripts -->
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/location.js"></script>
+</body>
+</html>

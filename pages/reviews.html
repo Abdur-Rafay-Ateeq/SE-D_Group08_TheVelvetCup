@@ -16,6 +16,21 @@
 
   <!-- Brand & Page Stylesheet -->
   <link rel="stylesheet" href="../assets/css/reviews.css">
+  <style>
+    .vc-nav-links .nav-link {
+      font-size: 0.88rem;
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .vc-nav-links .nav-link.active,
+    .vc-nav-links .nav-link[aria-current="page"] {
+      color: #1A120E !important;
+      font-weight: 600;
+      padding: 6px 14px;
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -67,7 +82,7 @@
         </div>
 
         <div class="collapse navbar-collapse order-lg-2" id="vc-nav-menu">
-          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 vc-nav-links gap-lg-1">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 vc-nav-links gap-lg-0">
             <li class="nav-item">
               <a class="nav-link" href="../index.html">Home</a>
             </li>
@@ -84,10 +99,16 @@
               <a class="nav-link" href="rewards.html">Rewards</a>
             </li>
             <li class="nav-item">
+              <a class="nav-link active" href="reviews.html" aria-current="page">Reviews</a>
+            </li>
+            <li class="nav-item">
               <a class="nav-link" href="reserve.html">Reserve</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="contact.html">Contact</a>
+              <a class="nav-link" href="location.html">Location</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact-faq.html">Contact</a>
             </li>
           </ul>
           <div class="d-sm-none pt-2 pb-1">

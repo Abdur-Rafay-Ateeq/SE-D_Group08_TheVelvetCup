@@ -167,9 +167,10 @@ a {
 
 .vc-nav-links .nav-link.active,
 .vc-nav-links .nav-link[aria-current="page"] {
-  color: var(--espresso);
+  color: #1A120E !important;
   background-color: var(--gold);
-  font-weight: 700;
+  font-weight: 600;
+  padding: 6px 14px;
 }
 
 .vc-nav-actions {
