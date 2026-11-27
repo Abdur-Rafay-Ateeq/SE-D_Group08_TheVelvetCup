@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Read verified guest reviews and share your experience at The Velvet Cup in F-7 Markaz, Islamabad.">
+  <title>Customer Reviews | The Velvet Cup</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Brand & Page Stylesheet -->
+  <link rel="stylesheet" href="../assets/css/reviews.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Navigation Bar -->
+  <header class="vc-navbar">
+    <nav class="navbar navbar-expand-lg py-2" aria-label="Primary navigation">
+      <div class="container">
+        <a class="vc-brand navbar-brand me-3" href="../index.html" aria-label="The Velvet Cup Home">
+          <img
+            src="../images/logo.png"
+            alt="The Velvet Cup Logo"
+            class="vc-logo-img"
+          >
+          <span>
+            <span class="vc-brand-title">The Velvet Cup</span>
+            <span class="vc-brand-subtitle">COFFEE &amp; CO.</span>
+          </span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 order-lg-3">
+          <a class="vc-bag-btn" href="cart.html" aria-label="View your order bag">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span class="vc-bag-badge" data-cart-count>0</span>
+          </a>
+
+          <a class="btn-velvet-gold d-none d-sm-inline-flex" href="rewards.html#join">Join Club</a>
+
+          <button
+            id="vc-nav-toggle"
+            class="vc-navbar-toggler navbar-toggler d-lg-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#vc-nav-menu"
+            aria-controls="vc-nav-menu"
+            aria-expanded="false"
+            aria-label="Toggle navigation menu"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse order-lg-2" id="vc-nav-menu">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 vc-nav-links gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link" href="../index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="our-story.html">Our Story</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="gallery.html">Gallery</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="menu.html">Menu</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="rewards.html">Rewards</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="reserve.html">Reserve</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+          </ul>
+          <div class="d-sm-none pt-2 pb-1">
+            <a class="btn-velvet-gold w-100" href="rewards.html#join">Join Club</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" class="py-4 py-lg-5">
+    <div class="container">
+      <!-- Page Intro & Live Rating Summary Banner -->
+      <section class="reviews-banner p-4 p-lg-5 mb-4 mb-lg-5" aria-labelledby="reviews-page-title">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <span class="reviews-eyebrow">Guest Voices &bull; F-7 Markaz, Islamabad</span>
+            <h1 id="reviews-page-title" class="display-5 fw-bold mb-3">Customer Reviews</h1>
+            <p class="reviews-banner-lead mb-0">
+              Every velvet pour, warm pastry, and quiet corner is shaped by the regulars who call our lounge home. Explore verified notes from our community or leave your own reflection.
+            </p>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="rating-summary-card p-4" aria-live="polite">
+              <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap">
+                <div>
+                  <p class="rating-summary-label mb-1">Overall Guest Rating</p>
+                  <div class="d-flex align-items-baseline gap-2">
+                    <span id="avg-rating-value" class="rating-score-big">0.0</span>
+                    <span class="rating-score-scale">/ 5.0</span>
+                  </div>
+                </div>
+                <div class="text-lg-end">
+                  <div id="summary-stars" class="summary-stars mb-1" aria-hidden="true"></div>
+                  <p id="total-reviews-count" class="rating-count-text mb-0">0 Verified Reviews</p>
+                </div>
+              </div>
+
+              <div id="rating-breakdown" class="rating-breakdown mt-3 pt-3" aria-label="Rating distribution breakdown">
+                <!-- Populated dynamically by reviews.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Grid: Filterable Reviews Feed + Write a Review Form -->
+      <div class="row g-4 align-items-start">
+        <!-- Left / Main Column: Category Filter Pills & Review Cards -->
+        <div class="col-lg-7 col-xl-8">
+          <section aria-labelledby="guest-reviews-heading">
+            <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-3">
+              <div>
+                <h2 id="guest-reviews-heading" class="h3 mb-1">Verified Experiences</h2>
+                <p id="filter-status-text" class="text-muted-vc small mb-0" aria-live="polite">
+                  Showing all reviews
+                </p>
+              </div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div
+              id="category-filter-bar"
+              class="filter-pills-group mb-4"
+              role="group"
+              aria-label="Filter reviews by category"
+            >
+              <button type="button" class="filter-pill is-active" data-filter="All Reviews" aria-pressed="true">
+                All Reviews
+              </button>
+              <button type="button" class="filter-pill" data-filter="5 Stars" aria-pressed="false">
+                5 Stars
+              </button>
+              <button type="button" class="filter-pill" data-filter="Coffee" aria-pressed="false">
+                Coffee
+              </button>
+              <button type="button" class="filter-pill" data-filter="Ambience" aria-pressed="false">
+                Ambience
+              </button>
+              <button type="button" class="filter-pill" data-filter="Service" aria-pressed="false">
+                Service
+              </button>
+            </div>
+
+            <!-- Reviews Cards Container -->
+            <div id="reviews-list" class="reviews-grid" aria-live="polite">
+              <!-- Review cards rendered dynamically by assets/js/reviews.js -->
+            </div>
+
+            <!-- Empty State Container -->
+            <div id="reviews-empty-state" class="empty-state-card p-5 text-center" hidden>
+              <div class="empty-state-icon mx-auto mb-3" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+                  <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+                  <line x1="6" y1="1" x2="6" y2="4"/>
+                  <line x1="10" y1="1" x2="10" y2="4"/>
+                  <line x1="14" y1="1" x2="14" y2="4"/>
+                </svg>
+              </div>
+              <h3 class="h5 mb-2">No reviews match this filter</h3>
+              <p class="text-muted-vc mb-3">
+                Try another category or be the first guest to share a review in this section.
+              </p>
+              <button type="button" id="reset-filter-btn" class="btn-velvet-espresso btn-sm">
+                Show All Reviews
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right / Sidebar Column: Write a Review Form -->
+        <aside class="col-lg-5 col-xl-4" aria-labelledby="write-review-heading">
+          <section class="review-form-card p-4">
+            <span class="reviews-eyebrow mb-1 d-inline-block">Share Your Visit</span>
+            <h2 id="write-review-heading" class="h4 mb-2">Write a Review</h2>
+            <p class="text-muted-vc small mb-4">
+              Your review is saved directly to your browser and updates our community score immediately.
+            </p>
+
+            <div id="form-success-banner" class="form-success-banner mb-3" role="status" aria-live="polite" hidden>
+              Thank you! Your review has been published and saved.
+            </div>
+
+            <form id="review-form" novalidate>
+              <!-- Interactive 1-to-5 Star Selector -->
+              <div class="mb-3">
+                <span id="star-rating-label" class="form-label d-block fw-semibold mb-1">
+                  Your Rating <span class="text-danger-vc" aria-hidden="true">*</span>
+                </span>
+                <div
+                  id="star-rating-group"
+                  class="star-selector"
+                  role="radiogroup"
+                  aria-labelledby="star-rating-label"
+                  aria-required="true"
+                  aria-describedby="rating-error"
+                >
+                  <button type="button" class="star-btn" role="radio" aria-checked="false" aria-label="1 star" data-value="1" tabindex="0">
+                    <svg class="star-svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="star-btn" role="radio" aria-checked="false" aria-label="2 stars" data-value="2" tabindex="-1">
+                    <svg class="star-svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="star-btn" role="radio" aria-checked="false" aria-label="3 stars" data-value="3" tabindex="-1">
+                    <svg class="star-svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="star-btn" role="radio" aria-checked="false" aria-label="4 stars" data-value="4" tabindex="-1">
+                    <svg class="star-svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="star-btn" role="radio" aria-checked="false" aria-label="5 stars" data-value="5" tabindex="-1">
+                    <svg class="star-svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                  </button>
+                  <span id="star-rating-hint" class="star-selection-text ms-2">Select 1–5 stars</span>
+                </div>
+                <p id="rating-error" class="inline-error-msg" role="alert" aria-live="polite"></p>
+              </div>
+
+              <!-- Reviewer Name -->
+              <div class="mb-3">
+                <label for="reviewer-name" class="form-label fw-semibold">
+                  Your Name <span class="text-danger-vc" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="reviewer-name"
+                  name="reviewerName"
+                  class="form-control vc-input"
+                  placeholder="e.g., Sara Ahmed"
+                  maxlength="60"
+                  required
+                  aria-describedby="name-error"
+                >
+                <p id="name-error" class="inline-error-msg" role="alert" aria-live="polite"></p>
+              </div>
+
+              <!-- Reviewer Email (kept private) -->
+              <div class="mb-3">
+                <label for="reviewer-email" class="form-label fw-semibold">
+                  Your Email <span class="text-danger-vc" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="reviewer-email"
+                  name="reviewerEmail"
+                  class="form-control vc-input"
+                  placeholder="e.g., sara@example.com"
+                  maxlength="100"
+                  autocomplete="email"
+                  required
+                  aria-describedby="email-privacy-note email-error"
+                >
+                <small id="email-privacy-note" class="text-muted-vc d-block mt-1">Kept private &mdash; never displayed on your review.</small>
+                <p id="email-error" class="inline-error-msg" role="alert" aria-live="polite"></p>
+              </div>
+
+              <!-- Category Dropdown -->
+              <div class="mb-3">
+                <label for="review-category" class="form-label fw-semibold">
+                  Experience Category <span class="text-danger-vc" aria-hidden="true">*</span>
+                </label>
+                <select
+                  id="review-category"
+                  name="reviewCategory"
+                  class="form-select vc-input"
+                  required
+                  aria-describedby="category-error"
+                >
+                  <option value="">Choose a category...</option>
+                  <option value="Coffee">Coffee</option>
+                  <option value="Ambience">Ambience</option>
+                  <option value="Service">Service</option>
+                </select>
+                <p id="category-error" class="inline-error-msg" role="alert" aria-live="polite"></p>
+              </div>
+
+              <!-- Review Message -->
+              <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-baseline">
+                  <label for="review-message" class="form-label fw-semibold">
+                    Your Review <span class="text-danger-vc" aria-hidden="true">*</span>
+                  </label>
+                  <span id="message-char-count" class="small text-muted-vc">0 / 400</span>
+                </div>
+                <textarea
+                  id="review-message"
+                  name="reviewMessage"
+                  class="form-control vc-input"
+                  rows="4"
+                  maxlength="400"
+                  placeholder="Tell us about your favorite roast, seating nook, or barista moment..."
+                  required
+                  aria-describedby="message-error"
+                ></textarea>
+                <p id="message-error" class="inline-error-msg" role="alert" aria-live="polite"></p>
+              </div>
+
+              <button type="submit" class="btn-velvet-gold w-100 py-2">
+                Submit Review
+              </button>
+            </form>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Deep Espresso Footer -->
+  <footer class="vc-footer pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 justify-content-between">
+        <div class="col-md-5 col-lg-4">
+          <div class="vc-brand mb-3">
+            <img
+              src="../images/logo.png"
+              alt="The Velvet Cup Logo"
+              class="vc-logo-img"
+            >
+            <span>
+              <span class="vc-brand-title">The Velvet Cup</span>
+              <span class="vc-brand-subtitle">COFFEE &amp; CO.</span>
+            </span>
+          </div>
+          <p class="small mb-2">
+            Small-batch specialty pours, velvety signatures, and rewarding moments brewed daily in the heart of the capital.
+          </p>
+          <p class="small mb-0 text-light">
+            <strong>Address:</strong> F-7 Markaz, Islamabad
+          </p>
+        </div>
+
+        <div class="col-sm-6 col-md-4 col-lg-3">
+          <h3 class="vc-footer-heading">Quick Links</h3>
+          <ul class="vc-footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="our-story.html">Our Story</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="rewards.html">Rewards</a></li>
+            <li><a href="reviews.html" aria-current="page">Reviews</a></li>
+            <li><a href="reserve.html">Reserve</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-sm-6 col-md-3 col-lg-3">
+          <h3 class="vc-footer-heading">Visit Us</h3>
+          <p class="small mb-1">F-7 Markaz, Islamabad</p>
+          <p class="small mb-3">Daily: 8:00 AM &ndash; 11:30 PM</p>
+          <a class="btn-velvet-gold btn-sm" href="rewards.html#join">Join Loyalty Club</a>
+        </div>
+      </div>
+
+      <div class="vc-footer-meta d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-2">
+        <p class="mb-0">&copy; 2026 The Velvet Cup &bull; F-7 Markaz, Islamabad. All rights reserved.</p>
+        <span class="vc-ai-note">Images generated with AI</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Shared & Page Scripts -->
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
