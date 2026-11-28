@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reward Hub — The Velvet Cup</title>
+  <!-- Shared stylesheet for typography, colors, header, and responsive grids -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Shared Navigation Header (identical across all 3 pages) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top-row">
+        <a class="brand" href="order-tracking.html">
+          <img
+            class="brand-mark"
+            src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23231710'/%3E%3Cpath d='M18 24h24v12a12 12 0 0 1-24 0V24z' fill='%23c69c6d'/%3E%3Cpath d='M42 26h4a5 5 0 0 1 0 10h-4' fill='none' stroke='%23c69c6d' stroke-width='3'/%3E%3Cpath d='M25 18c0-3 3-4 2-7M33 18c0-3 3-4 2-7' stroke='%23faf6f0' stroke-width='2.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"
+            alt="The Velvet Cup Logo"
+          >
+          <span>
+            The Velvet Cup
+            <span class="brand-tagline">Specialty Coffee &amp; Rewards</span>
+          </span>
+        </a>
+
+        <!-- Mobile menu button (toggles .is-open on #primary-nav via script.js) -->
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-controls="primary-nav"
+          aria-expanded="false"
+        >
+          ☰ Menu
+        </button>
+      </div>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Main Navigation">
+        <ul>
+          <li><a href="order-tracking.html">Order Tracking</a></li>
+          <li><a href="reward-hub.html">Reward Hub</a></li>
+          <li><a href="redeem-perks.html">Redeem Perks</a></li>
+          <li><a href="redeem-perks.html#my-vouchers">My Vouchers</a></li>
+          <li>
+            <a class="nav-points-pill" href="reward-hub.html" title="View your Velvet Points">
+              ★ <span data-points-count>450</span> pts
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container for Page 2: Reward Hub -->
+  <main id="reward-hub-app">
+    <!-- Hero Banner with Sign In / Sign Out toggle -->
+    <section class="page-hero page-hero--espresso">
+      <div class="hero-flex">
+        <div>
+          <span class="eyebrow">Loyalty &amp; Tier Progress</span>
+          <h1>Velvet Reward Hub</h1>
+          <p class="lead">
+            Track your Velvet Points, collect 8-cup stamps, and unlock handcrafted perks.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <!-- Mobile menu button (toggles .is-open on #primary-nav via script.js) -->
+        <button id="hub-auth-btn" class="btn btn-outline-light" type="button">
+            Sign Out
+          </button>
+          <a class="btn btn-gold" href="redeem-perks.html">Redeem Now</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Logged-Out Sign In Card (shown when signed out) -->
+    <section id="hub-signin-card" class="section card card-static is-hidden">
+      <span class="eyebrow">Member Access</span>
+      <h2>Sign In to Velvet Rewards</h2>
+      <p>Enter your member email and password to view your points, stamps, and activity.</p>
+      <form id="hub-signin-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="hub-email">Member Email</label>
+            <input
+              id="hub-email"
+              type="email"
+              value="ali.khan@velvetcup.pk"
+              placeholder="you@example.com"
+              required
+            >
+          </div>
+          <div class="form-group">
+            <label for="hub-password">Password</label>
+            <input
+              id="hub-password"
+              type="password"
+              value="velvet123"
+              placeholder="Enter password"
+              required
+            >
+          </div>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-primary" type="submit">Sign In</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Signed-In Member Dashboard (data-driven from localStorage) -->
+    <div id="hub-dashboard">
+      <!-- Member Summary & 4-Stage Tier Tracker -->
+      <section class="section card card-static">
+        <div class="hero-flex">
+          <div>
+            <span id="member-tier-badge" class="badge badge--dark">Velvet Silver Member</span>
+            <h2 id="member-name" style="margin-top: 0.5rem;">Ali Khan</h2>
+            <p id="tier-progress-hint">550 pts away from Gold tier</p>
+          </div>
+          <div>
+            <div id="member-points" class="points-display">450 Velvet Points</div>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-label="Tier progress bar">
+          <div id="tier-progress-fill" class="progress-fill" style="width: 21%;"></div>
+        </div>
+
+        <!-- Tier milestones (Bronze -> Silver -> Gold -> Velvet Black) -->
+        <div id="tier-stepper" class="stepper"></div>
+      </section>
+
+      <!-- Two-Column Grid: 8-Cup Stamp Card & Recent Points Activity -->
+      <section class="section grid-2">
+        <!-- Left Card: Interactive 8-Cup Stamp Card -->
+        <article id="stamp-card" class="card card-static">
+          <div class="card-header">
+            <h2 class="card-title">8-Cup Stamp Card</h2>
+            <span id="stamp-status-text" class="badge">2 more cups = Free Drink!</span>
+          </div>
+          <p>Collect a stamp on every handcrafted coffee order. Your 8th cup unlocks a free drink voucher.</p>
+
+          <!-- 8 Circular Stamps rendered dynamically by script.js -->
+          <div id="stamp-grid" class="stamp-grid"></div>
+
+          <div class="card-actions">
+            <button id="collect-stamp-btn" class="btn btn-primary" type="button">
+              + Collect Stamp (+25 pts)
+            </button>
+            <button id="reset-demo-btn" class="btn btn-secondary" type="button">
+              Reset Demo Data
+            </button>
+          </div>
+        </article>
+
+        <!-- Right Card: Recent Points Activity -->
+        <article class="card card-static">
+          <div class="card-header">
+            <h2 class="card-title">Recent Activity</h2>
+            <a class="btn btn-sm btn-gold" href="redeem-perks.html">Redeem Now</a>
+          </div>
+          <p>Every purchase and perk redemption is saved automatically on your device.</p>
+
+          <!-- Activity rows rendered dynamically from localStorage -->
+          <ul id="activity-list" class="summary-list"></ul>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <!-- Shared Footer (identical across all 3 pages) -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 The Velvet Cup. Freshly roasted daily.</p>
+      <ul class="footer-links">
+        <li><a href="order-tracking.html">Order Tracking</a></li>
+        <li><a href="reward-hub.html">Reward Hub</a></li>
+        <li><a href="redeem-perks.html">Redeem Perks</a></li>
+        <li><a href="order-tracking.html#pickup-help">Need Help?</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Shared JavaScript powering localStorage state and interactive UI -->
+  <script src="script.js"></script>
+</body>
+</html>
