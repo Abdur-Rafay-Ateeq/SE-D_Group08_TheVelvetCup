@@ -1,1 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Subscribe to The Velvet Cup monthly single-origin bean box and save 15% on fresh roasts delivered to your door.">
+  <title>Velvet Monthly Bean Subscription — The Velvet Cup</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header vc-header"></header>
 
+  <main class="container vc-sub-main">
+    <!-- 1. Centered Heading and Tagline -->
+    <section class="vc-sub-header" aria-labelledby="subscription-title">
+      <h1 id="subscription-title">Velvet Monthly Bean Subscription</h1>
+      <p class="vc-sub-tagline">Fresh Single-Origin Roasts Delivered to Your Door — Save 15%</p>
+    </section>
+
+    <!-- Existing Subscription Banner (hidden unless saved in localStorage) -->
+    <aside id="existing-subscription-banner" class="vc-existing-banner" role="status" aria-live="polite" hidden>
+      <div class="card">
+        <div class="card-header">
+          <strong id="existing-banner-title">A Subscription Already Exists</strong>
+          <button type="button" id="cancel-subscription-btn" class="btn btn-secondary btn-sm">
+            Cancel Subscription
+          </button>
+        </div>
+        <p id="existing-banner-details"></p>
+      </div>
+    </aside>
+
+    <!-- 2. Rounded Pill Tab Bar -->
+    <nav class="vc-step-nav" aria-label="Subscription Steps">
+      <div class="vc-step-tabs" id="step-progress" role="tablist">
+        <button type="button" class="vc-step-tab is-active" data-step="1" role="tab" aria-selected="true">
+          1. Choose Roast
+        </button>
+        <button type="button" class="vc-step-tab" data-step="2" role="tab" aria-selected="false">
+          2. Grind &amp; Plan
+        </button>
+        <button type="button" class="vc-step-tab" data-step="3" role="tab" aria-selected="false">
+          3. Summary
+        </button>
+      </div>
+    </nav>
+
+    <!-- Live Validation Error Banner (hidden on load) -->
+    <div id="subscription-error" class="vc-error-banner" role="alert" aria-live="assertive" tabindex="-1" hidden>
+      <div class="card vc-error-card">
+        <p id="subscription-error-text"></p>
+      </div>
+    </div>
+
+    <!-- 3. Three Equal Roast Cards in .grid-3 -->
+    <section id="step-1-section" class="vc-roasts-section" aria-label="Roast Selection">
+      <div id="roast-grid" class="grid-3"></div>
+    </section>
+
+    <!-- 4 & 5. Select Grind & Select Frequency Rows -->
+    <section id="step-2-section" class="vc-options-section" aria-label="Grind and Frequency Options">
+      <div class="vc-option-row">
+        <span id="grind-heading" class="vc-option-label">Select Grind</span>
+        <div id="grind-options" class="vc-pill-group" role="radiogroup" aria-labelledby="grind-heading"></div>
+      </div>
+
+      <div class="vc-option-row">
+        <span id="frequency-heading" class="vc-option-label">Select Frequency</span>
+        <div id="frequency-options" class="vc-pill-group" role="radiogroup" aria-labelledby="frequency-heading"></div>
+      </div>
+    </section>
+
+    <!-- 6. Rounded Espresso Summary Bar -->
+    <section id="step-3-section" class="vc-summary-bar" aria-label="Subscription Summary">
+      <p id="summary-line" class="vc-summary-text">
+        <span id="summary-prefix">Monthly 500g Box &bull; Rs. 3,400</span>
+        <span id="summary-discount" class="vc-summary-discount">(15% Off &mdash; Save Rs. 600)</span>
+      </p>
+      <button type="button" id="subscribe-now-btn" class="btn btn-gold vc-subscribe-btn">
+        Subscribe Now
+      </button>
+    </section>
+  </main>
+
+  <!-- Confirmation Dialog -->
+  <dialog id="confirm-modal" class="vc-modal" aria-labelledby="modal-title" aria-modal="true">
+    <div class="card vc-modal-card">
+      <div class="card-header">
+        <h2 id="modal-title">Confirm Your Bean Subscription</h2>
+      </div>
+      <p>Review your 500g box details before activating your Velvet Cup subscription.</p>
+      <dl id="modal-summary-list" class="vc-modal-list">
+        <div><strong>Roast:</strong> <span id="modal-roast"></span></div>
+        <div><strong>Grind:</strong> <span id="modal-grind"></span></div>
+        <div><strong>Frequency:</strong> <span id="modal-frequency"></span></div>
+        <div><strong>Base Price:</strong> <span id="modal-base-price"></span></div>
+        <div><strong>Subscriber Discount (15%):</strong> <span id="modal-savings"></span></div>
+        <div><strong>Total per Box:</strong> <span id="modal-price"></span></div>
+        <div><strong>Next Box Date:</strong> <span id="modal-next-date"></span></div>
+      </dl>
+      <div class="card-actions">
+        <button type="button" id="confirm-subscribe-btn" class="btn btn-gold vc-subscribe-btn">
+          Confirm Subscription
+        </button>
+        <button type="button" id="close-modal-btn" class="btn btn-secondary">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer vc-footer"></footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "velvetSubscription";
+      const BASE_PRICE = 4000;
+      const DISCOUNT_RATE = 0.15;
+
+      const ROASTS = [
+        {
+          id: "ethiopia-light",
+          name: "Ethiopia Light — Floral",
+          cardModifier: "vc-roast-card--ethiopia-light"
+        },
+        {
+          id: "velvet-house-medium",
+          name: "Velvet House Medium — Balanced",
+          cardModifier: "vc-roast-card--velvet-house-medium"
+        },
+        {
+          id: "espresso-dark",
+          name: "Espresso Dark — Bold",
+          cardModifier: "vc-roast-card--espresso-dark"
+        }
+      ];
+
+      const GRINDS = [
+        { id: "whole-bean", label: "Whole Bean", wide: false },
+        { id: "espresso", label: "Espresso", wide: false },
+        { id: "pour-over", label: "Pour Over", wide: false }
+      ];
+
+      const FREQUENCIES = [
+        { id: "every-2-weeks", label: "Every 2 Weeks", days: 14, wide: true },
+        { id: "monthly", label: "Monthly", days: 30, wide: false }
+      ];
+
+      const state = {
+        roastId: "velvet-house-medium",
+        grindId: "whole-bean",
+        frequencyId: "monthly",
+        currentStep: 1
+      };
+
+      const roastGridEl = document.getElementById("roast-grid");
+      const grindOptionsEl = document.getElementById("grind-options");
+      const frequencyOptionsEl = document.getElementById("frequency-options");
+      const stepTabs = Array.prototype.slice.call(
+        document.querySelectorAll("#step-progress [data-step]")
+      );
+      const errorBoxEl = document.getElementById("subscription-error");
+      const errorTextEl = document.getElementById("subscription-error-text");
+      const summaryPrefixEl = document.getElementById("summary-prefix");
+      const summaryDiscountEl = document.getElementById("summary-discount");
+      const subscribeNowBtn = document.getElementById("subscribe-now-btn");
+
+      const existingBannerEl = document.getElementById("existing-subscription-banner");
+      const existingDetailsEl = document.getElementById("existing-banner-details");
+      const cancelSubBtn = document.getElementById("cancel-subscription-btn");
+
+      const confirmModal = document.getElementById("confirm-modal");
+      const modalRoastEl = document.getElementById("modal-roast");
+      const modalGrindEl = document.getElementById("modal-grind");
+      const modalFrequencyEl = document.getElementById("modal-frequency");
+      const modalBasePriceEl = document.getElementById("modal-base-price");
+      const modalSavingsEl = document.getElementById("modal-savings");
+      const modalPriceEl = document.getElementById("modal-price");
+      const modalNextDateEl = document.getElementById("modal-next-date");
+      const confirmSubscribeBtn = document.getElementById("confirm-subscribe-btn");
+      const closeModalBtn = document.getElementById("close-modal-btn");
+
+      function formatRs(amount) {
+        const rounded = Math.round(Number(amount) || 0);
+        return "Rs. " + new Intl.NumberFormat("en-PK", {
+          maximumFractionDigits: 0
+        }).format(rounded);
+      }
+
+      function calculatePricing() {
+        const discountPercent = Math.round(DISCOUNT_RATE * 100);
+        const savings = Math.round(BASE_PRICE * DISCOUNT_RATE);
+        const finalPrice = BASE_PRICE - savings;
+        return {
+          basePrice: BASE_PRICE,
+          discountPercent: discountPercent,
+          savings: savings,
+          finalPrice: finalPrice
+        };
+      }
+
+      function calculateNextBoxDate(daysToAdd) {
+        const date = new Date();
+        date.setDate(date.getDate() + daysToAdd);
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+        return {
+          iso: year + "-" + month + "-" + day,
+          formatted: date.toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+          })
+        };
+      }
+
+      function getSelectedRoast() {
+        return ROASTS.find(function (r) { return r.id === state.roastId; }) || null;
+      }
+
+      function getSelectedGrind() {
+        return GRINDS.find(function (g) { return g.id === state.grindId; }) || null;
+      }
+
+      function getSelectedFrequency() {
+        return FREQUENCIES.find(function (f) { return f.id === state.frequencyId; }) || null;
+      }
+
+      function createCoffeeBagSketchSvg() {
+        const svgNS = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("class", "vc-bag-svg");
+        svg.setAttribute("viewBox", "0 0 120 150");
+        svg.setAttribute("width", "120");
+        svg.setAttribute("height", "150");
+        svg.setAttribute("aria-hidden", "true");
+        svg.setAttribute("focusable", "false");
+
+        const paths = [
+          // Folded top flap with slight hand-sketched curves
+          "M31 16 Q60 13 89 16 L94 31 Q60 33 26 31 Z",
+          // Crease line across the folded top flap
+          "M28 24 Q60 26 92 24",
+          "M31 16 L34 24",
+          "M89 16 L86 24",
+          // Main bag body outline
+          "M26 31 Q22 82 23 132 Q24 138 31 138 Q60 140 89 138 Q96 138 97 132 Q98 82 94 31",
+          // Two short vertical side creases
+          "M32 41 Q31 56 32 72",
+          "M88 41 Q89 56 88 72",
+          // Rectangular front label
+          "M38 62 Q60 61 82 62 Q83 84 82 106 Q60 107 38 106 Q37 84 38 62 Z",
+          // Coffee bean outline inside label
+          "M60 71 C51 71 47 78 47 84 C47 91 51 97 60 97 C69 97 73 91 73 84 C73 78 69 71 60 71 Z",
+          "M60 72 C56 79 64 89 60 96"
+        ];
+
+        paths.forEach(function (d) {
+          const p = document.createElementNS(svgNS, "path");
+          p.setAttribute("d", d);
+          p.setAttribute("fill", "none");
+          p.setAttribute("stroke", "var(--vc-line, #3b2a20)");
+          p.setAttribute("stroke-width", "1.5");
+          p.setAttribute("stroke-linecap", "round");
+          p.setAttribute("stroke-linejoin", "round");
+          svg.appendChild(p);
+        });
+
+        return svg;
+      }
+
+      function renderRoasts() {
+        const pricing = calculatePricing();
+        roastGridEl.innerHTML = "";
+
+        ROASTS.forEach(function (roast) {
+          const card = document.createElement("article");
+          card.className = "card vc-roast-card " + roast.cardModifier;
+          card.setAttribute("data-roast-card", roast.id);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "vc-roast-btn";
+          btn.setAttribute("data-roast-btn", roast.id);
+          btn.setAttribute("aria-pressed", "false");
+
+          const title = document.createElement("span");
+          title.className = "vc-roast-title";
+          title.textContent = roast.name;
+
+          const sketch = createCoffeeBagSketchSvg();
+
+          const priceBadge = document.createElement("span");
+          priceBadge.className = "vc-price-badge";
+          priceBadge.textContent = formatRs(pricing.finalPrice);
+
+          btn.appendChild(title);
+          btn.appendChild(sketch);
+          btn.appendChild(priceBadge);
+          card.appendChild(btn);
+
+          btn.addEventListener("click", function () {
+            selectRoast(roast.id);
+          });
+
+          roastGridEl.appendChild(card);
+        });
+      }
+
+      function renderOptionGroup(container, items, dataAttr, onSelect) {
+        container.innerHTML = "";
+
+        items.forEach(function (item) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "vc-pill" + (item.wide ? " vc-pill--wide" : "");
+          btn.setAttribute("role", "radio");
+          btn.setAttribute("aria-checked", "false");
+          btn.setAttribute(dataAttr, item.id);
+          btn.textContent = item.label;
+          btn.addEventListener("click", function () {
+            onSelect(item.id);
+          });
+          container.appendChild(btn);
+        });
+
+        container.addEventListener("keydown", function (event) {
+          const buttons = Array.prototype.slice.call(
+            container.querySelectorAll("button[role='radio']")
+          );
+          const idx = buttons.indexOf(document.activeElement);
+          if (idx === -1) return;
+
+          let nextIdx = -1;
+          if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+            nextIdx = (idx + 1) % buttons.length;
+          } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+            nextIdx = (idx - 1 + buttons.length) % buttons.length;
+          }
+
+          if (nextIdx !== -1) {
+            event.preventDefault();
+            buttons[nextIdx].focus();
+            buttons[nextIdx].click();
+          }
+        });
+      }
+
+      function showError(message) {
+        errorTextEl.textContent = message;
+        errorBoxEl.hidden = false;
+        errorBoxEl.focus();
+        if (window.VelvetApp && typeof window.VelvetApp.showToast === "function") {
+          window.VelvetApp.showToast(message, "error");
+        }
+      }
+
+      function clearError() {
+        errorBoxEl.hidden = true;
+        errorTextEl.textContent = "";
+      }
+
+      function selectRoast(roastId) {
+        state.roastId = roastId;
+        clearError();
+        updateUI();
+      }
+
+      function selectGrind(grindId) {
+        if (!state.roastId) {
+          showError("Please choose a roast in Step 1 before selecting a grind option.");
+          return;
+        }
+        state.grindId = grindId;
+        state.currentStep = 2;
+        clearError();
+        updateUI();
+      }
+
+      function selectFrequency(frequencyId) {
+        if (!state.roastId) {
+          showError("Please choose a roast in Step 1 before selecting a delivery frequency.");
+          return;
+        }
+        state.frequencyId = frequencyId;
+        state.currentStep = 2;
+        clearError();
+        updateUI();
+      }
+
+      function getMissingGrindFrequencyMessage() {
+        if (!state.grindId && !state.frequencyId) {
+          return "Please select both a grind and a delivery frequency before proceeding.";
+        }
+        if (!state.grindId) {
+          return "Please select a grind option (Whole Bean, Espresso, or Pour Over) before proceeding.";
+        }
+        return "Please select a delivery frequency (Every 2 Weeks or Monthly) before proceeding.";
+      }
+
+      function goToStep(stepNumber) {
+        if (stepNumber === 1) {
+          clearError();
+          state.currentStep = 1;
+          updateProgressBar();
+          document.getElementById("step-1-section").scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+
+        if (stepNumber === 2) {
+          if (!state.roastId) {
+            showError("Please choose a roast before continuing to Step 2: Grind & Plan.");
+            return;
+          }
+          clearError();
+          state.currentStep = 2;
+          updateProgressBar();
+          document.getElementById("step-2-section").scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+
+        if (stepNumber === 3) {
+          if (!state.roastId) {
+            showError("Please choose a roast in Step 1 first.");
+            return;
+          }
+          if (!state.grindId || !state.frequencyId) {
+            showError(getMissingGrindFrequencyMessage());
+            return;
+          }
+          clearError();
+          state.currentStep = 3;
+          updateProgressBar();
+          document.getElementById("step-3-section").scrollIntoView({ behavior: "smooth" });
+        }
+      }
+
+      function updateProgressBar() {
+        stepTabs.forEach(function (tab) {
+          const step = Number(tab.getAttribute("data-step"));
+          const isActive = step === state.currentStep;
+          tab.classList.toggle("is-active", isActive);
+          tab.setAttribute("aria-selected", String(isActive));
+        });
+      }
+
+      function updateRoastCardsUI() {
+        ROASTS.forEach(function (roast) {
+          const card = roastGridEl.querySelector('[data-roast-card="' + roast.id + '"]');
+          const btn = roastGridEl.querySelector('[data-roast-btn="' + roast.id + '"]');
+          if (!card || !btn) return;
+
+          const isSelected = state.roastId === roast.id;
+          card.classList.toggle("is-selected", isSelected);
+          btn.setAttribute("aria-pressed", String(isSelected));
+        });
+      }
+
+      function updateOptionGroupUI(container, dataAttr, selectedId) {
+        const buttons = container.querySelectorAll("button[role='radio']");
+        buttons.forEach(function (btn) {
+          const isSelected = btn.getAttribute(dataAttr) === selectedId;
+          btn.classList.toggle("is-selected", isSelected);
+          btn.setAttribute("aria-checked", String(isSelected));
+        });
+      }
+
+      function updateSummaryBar() {
+        const frequency = getSelectedFrequency();
+        const pricing = calculatePricing();
+        const frequencyLabel = frequency ? frequency.label : "Monthly";
+
+        summaryPrefixEl.textContent =
+          frequencyLabel + " 500g Box • " + formatRs(pricing.finalPrice);
+        summaryDiscountEl.textContent =
+          "(" + pricing.discountPercent + "% Off — Save " + formatRs(pricing.savings) + ")";
+      }
+
+      function updateUI() {
+        updateProgressBar();
+        updateRoastCardsUI();
+        updateOptionGroupUI(grindOptionsEl, "data-grind-id", state.grindId);
+        updateOptionGroupUI(frequencyOptionsEl, "data-frequency-id", state.frequencyId);
+        updateSummaryBar();
+      }
+
+      function showExistingBanner(saved) {
+        if (!saved) {
+          existingBannerEl.hidden = true;
+          return;
+        }
+        existingBannerEl.hidden = false;
+        const dateLabel = saved.nextBoxDateFormatted || saved.nextBoxDate || "Scheduled";
+        existingDetailsEl.textContent =
+          "Saved plan: " +
+          saved.roast +
+          " • " +
+          saved.grind +
+          " • " +
+          saved.frequency +
+          " • " +
+          formatRs(saved.price) +
+          " per box. Next box date: " +
+          dateLabel +
+          ".";
+      }
+
+      function openConfirmationModal() {
+        if (!state.roastId) {
+          showError("Please choose a roast before subscribing.");
+          return;
+        }
+        if (!state.grindId || !state.frequencyId) {
+          showError(getMissingGrindFrequencyMessage());
+          return;
+        }
+
+        clearError();
+        state.currentStep = 3;
+        updateProgressBar();
+
+        const roast = getSelectedRoast();
+        const grind = getSelectedGrind();
+        const frequency = getSelectedFrequency();
+        const pricing = calculatePricing();
+        const nextDate = calculateNextBoxDate(frequency.days);
+
+        modalRoastEl.textContent = roast.name;
+        modalGrindEl.textContent = grind.label;
+        modalFrequencyEl.textContent = frequency.label;
+        modalBasePriceEl.textContent = formatRs(pricing.basePrice);
+        modalSavingsEl.textContent =
+          pricing.discountPercent + "% Off (Save " + formatRs(pricing.savings) + ")";
+        modalPriceEl.textContent = formatRs(pricing.finalPrice);
+        modalNextDateEl.textContent = nextDate.formatted + " (" + nextDate.iso + ")";
+
+        if (typeof confirmModal.showModal === "function") {
+          confirmModal.showModal();
+        } else {
+          confirmModal.setAttribute("open", "open");
+        }
+      }
+
+      function closeConfirmationModal() {
+        if (typeof confirmModal.close === "function" && confirmModal.open) {
+          confirmModal.close();
+        } else {
+          confirmModal.removeAttribute("open");
+        }
+      }
+
+      function saveSubscription() {
+        const roast = getSelectedRoast();
+        const grind = getSelectedGrind();
+        const frequency = getSelectedFrequency();
+        if (!roast || !grind || !frequency) return;
+
+        const pricing = calculatePricing();
+        const nextDate = calculateNextBoxDate(frequency.days);
+
+        const payload = {
+          roast: roast.name,
+          roastId: roast.id,
+          grind: grind.label,
+          frequency: frequency.label,
+          price: pricing.finalPrice,
+          basePrice: pricing.basePrice,
+          discountPercent: pricing.discountPercent,
+          savings: pricing.savings,
+          nextBoxDate: nextDate.iso,
+          nextBoxDateFormatted: nextDate.formatted,
+          updatedAt: new Date().toISOString()
+        };
+
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          showError("Could not save your subscription to local storage.");
+          return;
+        }
+
+        if (window.VelvetApp && typeof window.VelvetApp.setSubscriptionTier === "function") {
+          window.VelvetApp.setSubscriptionTier(roast.name + " (" + frequency.label + ")");
+        }
+
+        closeConfirmationModal();
+        showExistingBanner(payload);
+      }
+
+      function restoreSavedSubscription() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (!saved || typeof saved !== "object") return;
+
+          const matchedRoast = ROASTS.find(function (r) {
+            return r.id === saved.roastId || r.name === saved.roast;
+          });
+          const matchedGrind = GRINDS.find(function (g) {
+            return g.label === saved.grind || g.id === saved.grind;
+          });
+          const matchedFrequency = FREQUENCIES.find(function (f) {
+            return f.label === saved.frequency || f.id === saved.frequency;
+          });
+
+          if (matchedRoast) state.roastId = matchedRoast.id;
+          if (matchedGrind) state.grindId = matchedGrind.id;
+          if (matchedFrequency) state.frequencyId = matchedFrequency.id;
+
+          showExistingBanner(saved);
+        } catch (err) {
+          // Ignore malformed localStorage entries
+        }
+      }
+
+      function init() {
+        renderRoasts();
+        renderOptionGroup(grindOptionsEl, GRINDS, "data-grind-id", selectGrind);
+        renderOptionGroup(frequencyOptionsEl, FREQUENCIES, "data-frequency-id", selectFrequency);
+
+        stepTabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            const step = Number(tab.getAttribute("data-step"));
+            goToStep(step);
+          });
+        });
+
+        subscribeNowBtn.addEventListener("click", openConfirmationModal);
+        confirmSubscribeBtn.addEventListener("click", saveSubscription);
+        closeModalBtn.addEventListener("click", closeConfirmationModal);
+
+        confirmModal.addEventListener("click", function (event) {
+          if (event.target === confirmModal) {
+            closeConfirmationModal();
+          }
+        });
+
+        cancelSubBtn.addEventListener("click", function () {
+          try {
+            window.localStorage.removeItem(STORAGE_KEY);
+          } catch (err) {
+            // Ignore storage errors
+          }
+          if (window.VelvetApp && typeof window.VelvetApp.setSubscriptionTier === "function") {
+            window.VelvetApp.setSubscriptionTier("None");
+          }
+          showExistingBanner(null);
+        });
+
+        restoreSavedSubscription();
+        updateUI();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
