@@ -202,6 +202,7 @@ body > header > .container {
   font-weight: 700;
   letter-spacing: 0.02em;
   white-space: nowrap;
+  transition: color var(--transition);
 }
 
 .brand:hover {
@@ -216,6 +217,13 @@ body > header > .container {
   object-fit: cover;
   border: 1.5px solid var(--gold);
   flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.brand:hover .brand-mark,
+.brand:hover img {
+  transform: scale(1.06) rotate(-3deg);
+  box-shadow: 0 0 0 3px rgba(198, 156, 109, 0.28);
 }
 
 .brand-tagline {
@@ -247,19 +255,39 @@ header nav ul {
 
 .site-nav a,
 header nav a {
+  position: relative;
   display: inline-block;
   padding: 0.42rem 0.78rem;
   border-radius: var(--radius-sm);
   color: rgba(250, 246, 240, 0.88);
   font-size: 0.92rem;
   font-weight: 500;
-  transition: background-color var(--transition), color var(--transition);
+  transition: background-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.site-nav a::after,
+header nav a::after {
+  content: "";
+  position: absolute;
+  left: 0.78rem;
+  right: 0.78rem;
+  bottom: 0.22rem;
+  height: 1.5px;
+  background-color: var(--gold);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s ease;
 }
 
 .site-nav a:hover,
 header nav a:hover {
   color: var(--surface);
   background-color: rgba(198, 156, 109, 0.18);
+}
+
+.site-nav a:hover::after,
+header nav a:hover::after {
+  transform: scaleX(1);
 }
 
 .site-nav a.active,
@@ -271,17 +299,30 @@ header nav a[aria-current="page"] {
   font-weight: 600;
 }
 
+.site-nav a.active::after,
+.site-nav a[aria-current="page"]::after,
+header nav a.active::after,
+header nav a[aria-current="page"]::after {
+  display: none;
+}
+
 /* Optional mobile menu toggle button for pages using JS */
 .nav-toggle {
   display: none;
   background: transparent;
   border: 1px solid rgba(198, 156, 109, 0.55);
   color: var(--bg);
-  padding: 0.4rem 0.7rem;
+  padding: 0.4rem 0.75rem;
   border-radius: var(--radius-sm);
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.nav-toggle:hover {
+  background-color: rgba(198, 156, 109, 0.18);
+  border-color: var(--gold);
 }
 
 /* --------------------------------------------------------------------------
@@ -294,6 +335,7 @@ header nav a[aria-current="page"] {
   padding: clamp(1.5rem, 3.5vw, 2.75rem);
   margin-bottom: 2.5rem;
   box-shadow: var(--shadow-sm);
+  animation: velvetFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .page-hero--espresso {
@@ -341,12 +383,14 @@ header nav a[aria-current="page"] {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color var(--transition);
 }
 
 .card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(44, 30, 22, 0.12), 0 0 0 1px rgba(198, 156, 109, 0.35);
   border-color: var(--gold);
 }
 
@@ -416,11 +460,16 @@ header nav a[aria-current="page"] {
   cursor: pointer;
   text-align: center;
   transition: background-color var(--transition), color var(--transition),
-    border-color var(--transition), transform var(--transition);
+    border-color var(--transition), box-shadow var(--transition),
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
 }
 
 .btn:active {
-  transform: translateY(1px);
+  transform: translateY(1px) scale(0.98);
 }
 
 .btn:disabled {
@@ -439,6 +488,7 @@ header nav a[aria-current="page"] {
   background-color: var(--accent-hover);
   border-color: var(--accent-hover);
   color: var(--surface);
+  box-shadow: 0 6px 16px rgba(44, 30, 22, 0.22);
 }
 
 .btn-secondary {
@@ -463,6 +513,13 @@ header nav a[aria-current="page"] {
   background-color: #b58958;
   border-color: #b58958;
   color: var(--espresso);
+  box-shadow: 0 6px 18px rgba(198, 156, 109, 0.32);
+}
+
+.btn.is-added {
+  background-color: var(--espresso);
+  border-color: var(--gold);
+  color: var(--gold);
 }
 
 .btn-sm {
@@ -562,8 +619,63 @@ footer a:hover {
 }
 
 /* --------------------------------------------------------------------------
-   9. Responsive Breakpoints & Accessibility
+   9. Animations, Responsive Breakpoints & Accessibility
    -------------------------------------------------------------------------- */
+@keyframes velvetFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes velvetNavSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes velvetCartPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.35);
+    color: var(--gold);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+[data-cart-count] {
+  display: inline-block;
+}
+
+.cart-pop {
+  animation: velvetCartPop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-pending.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @media (max-width: 900px) {
   .grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -573,13 +685,38 @@ footer a:hover {
 @media (max-width: 768px) {
   .header-inner,
   body > header > .container {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
   }
 
   .site-nav,
   header nav {
     width: 100%;
+  }
+
+  .site-nav.has-nav-toggle.is-open,
+  header nav.has-nav-toggle.is-open {
+    animation: velvetNavSlide 0.22s ease-out both;
+  }
+
+  .site-nav.has-nav-toggle ul,
+  header nav.has-nav-toggle ul {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(198, 156, 109, 0.25);
+  }
+
+  .site-nav.has-nav-toggle a,
+  header nav.has-nav-toggle a {
+    width: 100%;
+  }
+
+  .site-nav a::after,
+  header nav a::after {
+    display: none;
   }
 
   .grid-2,
@@ -603,10 +740,16 @@ footer a:hover {
     scroll-behavior: auto;
   }
 
+  .reveal-pending {
+    opacity: 1;
+    transform: none;
+  }
+
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

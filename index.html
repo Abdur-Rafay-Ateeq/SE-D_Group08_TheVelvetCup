@@ -41,10 +41,6 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="pages/menu.html">Full Menu</a></li>
           <li><a href="pages/customizer.html">Customizer</a></li>
-          <li><a href="pages/origins.html">Origins</a></li>
-          <li><a href="pages/rewards.html">Rewards</a></li>
-          <li><a href="pages/reservations.html">Reservations</a></li>
-          <li><a href="pages/about.html">About</a></li>
           <li>
             <a href="pages/bag.html">
               Order Bag (<span data-cart-count>0</span>)
@@ -315,15 +311,69 @@
   <script src="js/app.js" defer></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
+      const reducedMotion =
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Progressive scroll-reveal for below-the-fold sections (never stuck at opacity: 0)
+      const sections = document.querySelectorAll("main > .section");
+      if (!reducedMotion && "IntersectionObserver" in window && sections.length) {
+        const observer = new IntersectionObserver(
+          function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-revealed");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+        );
+
+        sections.forEach(function (section) {
+          const rect = section.getBoundingClientRect();
+          if (rect.top > window.innerHeight * 0.92) {
+            section.classList.add("reveal-pending");
+            observer.observe(section);
+          }
+        });
+
+        // Safety fallback so no section ever remains hidden
+        window.setTimeout(function () {
+          sections.forEach(function (section) {
+            section.classList.add("is-revealed");
+          });
+        }, 1800);
+      }
+
+      // Add-to-bag button feedback + cart badge pulse
       const buttons = document.querySelectorAll("[data-add-to-cart]");
       buttons.forEach(function (button) {
+        const defaultLabel = button.textContent.trim();
+        let resetTimer = null;
+
         button.addEventListener("click", function () {
-          if (!window.VelvetApp) return;
-          window.VelvetApp.addToCart({
-            id: button.dataset.id,
-            name: button.dataset.name,
-            price: Number(button.dataset.price),
+          if (window.VelvetApp) {
+            window.VelvetApp.addToCart({
+              id: button.dataset.id,
+              name: button.dataset.name,
+              price: Number(button.dataset.price),
+            });
+          }
+
+          document.querySelectorAll("[data-cart-count]").forEach(function (badge) {
+            badge.classList.remove("cart-pop");
+            void badge.offsetWidth;
+            badge.classList.add("cart-pop");
           });
+
+          button.textContent = "Added \u2713";
+          button.classList.add("is-added");
+          if (resetTimer) window.clearTimeout(resetTimer);
+          resetTimer = window.setTimeout(function () {
+            button.textContent = defaultLabel;
+            button.classList.remove("is-added");
+          }, 1200);
         });
       });
     });
