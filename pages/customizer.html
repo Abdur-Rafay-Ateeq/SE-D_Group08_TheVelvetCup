@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Signature Drink Customizer at The Velvet Cup — craft your espresso, milk pairing, roast profile, artisan syrups, and temperature with live studio preview."
+  />
+  <title>Signature Drink Customizer — The Velvet Cup</title>
+  <link rel="icon" href="../images/logo.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    :root {
+      --espresso-lux: #1a120e;
+      --gold-lux: #c89d66;
+      --parchment-lux: #f7f2eb;
+      --cream-lux: #ffffff;
+      --ease-craft: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      background-color: var(--parchment-lux);
+      color: var(--espresso-lux);
+      font-family: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+      color: var(--espresso-lux);
+    }
+
+    /* Header & active animated gold underline */
+    .site-header {
+      background: linear-gradient(135deg, var(--espresso-lux) 0%, #2a1d17 100%);
+      border-bottom: 2px solid var(--gold-lux);
+    }
+
+    .site-nav a.active,
+    .site-nav a[aria-current="page"] {
+      background-color: rgba(200, 157, 102, 0.16);
+      color: var(--gold-lux);
+    }
+
+    .site-nav a.active::after,
+    .site-nav a[aria-current="page"]::after {
+      display: block;
+      transform: scaleX(1);
+      background-color: var(--gold-lux);
+      height: 2px;
+    }
+
+    .page-hero--espresso {
+      background: radial-gradient(circle at top right, rgba(200, 157, 102, 0.18), transparent 55%),
+        linear-gradient(135deg, var(--espresso-lux) 0%, #2e2019 100%);
+      border-color: rgba(200, 157, 102, 0.45);
+    }
+
+    .page-hero--espresso h1 {
+      color: var(--parchment-lux);
+    }
+
+    /* Two-column Pro Layout */
+    .customizer-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
+      gap: 1.85rem;
+      align-items: start;
+    }
+
+    .builder-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .step-card {
+      background-color: var(--cream-lux);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: opacity 0.48s var(--ease-craft), transform 0.48s var(--ease-craft),
+        border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .step-card.reveal-pending {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .step-card.reveal-pending.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .step-header h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0;
+    }
+
+    /* Step 1: Base Drink Cards */
+    .base-drink-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .drink-option {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 0.65rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--parchment-lux);
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--espresso-lux);
+      transition: border-color 0.22s ease, background-color 0.22s ease,
+        transform 0.22s var(--ease-craft), box-shadow 0.22s ease;
+    }
+
+    .drink-option:hover {
+      border-color: var(--gold-lux);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(26, 18, 14, 0.1), 0 0 0 1px rgba(200, 157, 102, 0.35);
+    }
+
+    .drink-option:active {
+      transform: scale(0.97);
+    }
+
+    .drink-option.is-selected {
+      border-color: var(--espresso-lux);
+      background-color: var(--cream-lux);
+      box-shadow: 0 0 0 2px var(--gold-lux), 0 10px 24px rgba(26, 18, 14, 0.12);
+    }
+
+    .drink-option-frame {
+      overflow: hidden;
+      border-radius: 4px;
+      background-color: var(--espresso-lux);
+    }
+
+    .drink-option-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      transition: transform 0.35s var(--ease-craft);
+    }
+
+    .drink-option:hover .drink-option-img {
+      transform: scale(1.05);
+    }
+
+    .drink-option-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.25;
+    }
+
+    .drink-option-price {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Step 2: Sliding Animated Cup Size Segmented Control */
+    .size-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.25rem;
+      padding: 0.3rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--parchment-lux);
+      border: 1.5px solid var(--border);
+    }
+
+    .size-slider {
+      position: absolute;
+      top: 0.3rem;
+      left: 0.3rem;
+      bottom: 0.3rem;
+      width: calc((100% - 0.6rem - 0.5rem) / 3);
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--espresso-lux) 0%, #2c1e16 100%);
+      box-shadow: 0 4px 12px rgba(26, 18, 14, 0.22);
+      transition: transform 0.34s var(--ease-craft);
+      z-index: 0;
+    }
+
+    .size-btn {
+      position: relative;
+      z-index: 1;
+      border: 0;
+      background: transparent;
+      padding: 0.62rem 0.5rem;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--espresso-lux);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.12rem;
+      transition: color 0.24s ease, transform 0.15s ease;
+    }
+
+    .size-btn:active {
+      transform: scale(0.97);
+    }
+
+    .size-btn.is-selected {
+      color: var(--parchment-lux);
+    }
+
+    .size-btn .size-delta {
+      font-size: 0.75rem;
+      opacity: 0.8;
+      color: var(--gold-lux);
+    }
+
+    /* Pill Options */
+    .option-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .option-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.54rem 0.96rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border);
+      background-color: var(--parchment-lux);
+      color: var(--espresso-lux);
+      font-family: inherit;
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.22s ease, border-color 0.22s ease,
+        color 0.22s ease, transform 0.18s var(--ease-craft), box-shadow 0.22s ease;
+    }
+
+    .option-pill:hover {
+      border-color: var(--gold-lux);
+      background-color: rgba(200, 157, 102, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .option-pill:active {
+      transform: scale(0.97);
+    }
+
+    .option-pill.is-selected {
+      background-color: var(--espresso-lux);
+      border-color: var(--espresso-lux);
+      color: var(--parchment-lux);
+      box-shadow: 0 4px 12px rgba(26, 18, 14, 0.18);
+    }
+
+    .option-pill .pill-delta {
+      font-size: 0.76rem;
+      color: var(--gold-lux);
+    }
+
+    .substep-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 1.05rem 0 0.55rem;
+    }
+
+    /* Right Column: Sticky Live Cup Studio Card */
+    .studio-card {
+      position: sticky;
+      top: 5.5rem;
+      background-color: var(--cream-lux);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.45rem;
+      box-shadow: 0 14px 34px rgba(26, 18, 14, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      animation: customizerFadeUp 0.5s var(--ease-craft) both;
+    }
+
+    .studio-visual-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 0.85rem;
+      align-items: stretch;
+    }
+
+    .studio-photo-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+      background-color: var(--espresso-lux);
+      min-height: 155px;
+    }
+
+    .studio-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s var(--ease-craft);
+    }
+
+    .studio-photo-frame:hover .studio-photo {
+      transform: scale(1.04);
+    }
+
+    .glass-badge {
+      position: absolute;
+      left: 0.6rem;
+      bottom: 0.6rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: rgba(26, 18, 14, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(200, 157, 102, 0.55);
+      color: var(--parchment-lux);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    /* Dynamic SVG Cup Preview */
+    .cup-stage {
+      background: radial-gradient(circle at 50% 35%, #fff9f0 0%, var(--parchment-lux) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 0.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cup-svg-wrap {
+      width: 96px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.34s var(--ease-craft);
+    }
+
+    .cup-stage-caption {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .steam-wisp {
+      animation: steamFloat 2.4s ease-in-out infinite;
+    }
+
+    .steam-wisp--2 {
+      animation-delay: 0.6s;
+    }
+
+    .ice-cube {
+      animation: iceBob 2.6s ease-in-out infinite;
+    }
+
+    .ice-cube--2 {
+      animation-delay: 0.5s;
+    }
+
+    /* Recipe Spec Pills */
+    .spec-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.8rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spec-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.28rem 0.62rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--parchment-lux);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--espresso-lux);
+      font-weight: 600;
+    }
+
+    .spec-pill.is-popping {
+      animation: pillPop 0.3s var(--ease-craft);
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--parchment-lux);
+      overflow: hidden;
+    }
+
+    .qty-stepper button {
+      width: 34px;
+      height: 34px;
+      border: 0;
+      background: transparent;
+      color: var(--espresso-lux);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.18s ease, transform 0.14s ease;
+    }
+
+    .qty-stepper button:hover {
+      background-color: rgba(200, 157, 102, 0.22);
+    }
+
+    .qty-stepper button:active {
+      transform: scale(0.92);
+    }
+
+    .qty-stepper span {
+      min-width: 34px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .studio-total-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .studio-total-amount {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--espresso-lux);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Gold Shimmer CTA */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--espresso-lux) 0%, #3a271d 100%);
+      color: var(--parchment-lux);
+      border-color: var(--gold-lux);
+    }
+
+    .btn-shimmer::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(200, 157, 102, 0.35), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s var(--ease-craft);
+    }
+
+    .btn-shimmer:hover::after {
+      left: 140%;
+    }
+
+    .btn-shimmer:hover {
+      color: var(--gold-lux);
+      box-shadow: 0 8px 22px rgba(26, 18, 14, 0.24);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .studio-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .bag-toast-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--espresso-lux);
+      color: var(--parchment-lux);
+      border-left: 4px solid var(--gold-lux);
+      font-size: 0.86rem;
+      animation: customizerFadeUp 0.28s var(--ease-craft) both;
+    }
+
+    .bag-toast-link[hidden] {
+      display: none;
+    }
+
+    .bag-toast-link a {
+      color: var(--gold-lux);
+      font-weight: 700;
+      white-space: nowrap;
+      text-decoration: underline;
+    }
+
+    @keyframes customizerFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes steamFloat {
+      0%, 100% {
+        opacity: 0.45;
+        transform: translateY(0);
+      }
+      50% {
+        opacity: 0.95;
+        transform: translateY(-4px);
+      }
+    }
+
+    @keyframes iceBob {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-2.5px) rotate(4deg);
+      }
+    }
+
+    @keyframes pillPop {
+      0% {
+        transform: scale(0.92);
+      }
+      55% {
+        transform: scale(1.06);
+        border-color: var(--gold-lux);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .customizer-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .studio-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .studio-visual-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .size-track {
+        border-radius: var(--radius-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .step-card,
+      .step-card.reveal-pending,
+      .studio-card,
+      .bag-toast-link,
+      .steam-wisp,
+      .ice-cube,
+      .spec-pill.is-popping {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .drink-option,
+      .drink-option-img,
+      .option-pill,
+      .size-slider,
+      .cup-svg-wrap,
+      .btn-shimmer::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="menu.html">
+        <img
+          class="brand-mark"
+          src="../images/logo.jpg"
+          alt="The Velvet Cup logo"
+        />
+        <span>
+          The Velvet Cup
+          <span class="brand-tagline">Specialty Coffee House</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        data-nav-toggle
+        aria-controls="primary-nav"
+        aria-expanded="false"
+      >
+        Menu
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="customizer.html" class="active" aria-current="page">Customizer</a></li>
+          <li>
+            <a href="bag.html">
+              Order Bag (<span data-cart-count>0</span>)
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero page-hero--espresso">
+      <span class="eyebrow" style="color: var(--gold-lux);">
+        Signature Craft Studio
+      </span>
+      <h1>Signature Drink Customizer</h1>
+      <p class="lead">
+        Compose your pour in six tactile steps — preview cup scale, milk tint,
+        steam or ice, and live PKR pricing in real time.
+      </p>
+    </section>
+
+    <section class="customizer-layout" aria-label="Signature drink customizer">
+      <div class="builder-steps">
+        <!-- Step 1 -->
+        <article class="step-card">
+          <div class="step-header">
+            <div>
+              <span class="eyebrow">Step 01</span>
+              <h2>Base Drink</h2>
+            </div>
+          </div>
+          <div id="base-drink-grid" class="base-drink-grid" role="radiogroup" aria-label="Base drink"></div>
+        </article>
+
+        <!-- Step 2 -->
+        <article class="step-card">
+          <div class="step-header">
+            <div>
+              <span class="eyebrow">Step 02</span>
+              <h2>Cup Size</h2>
+            </div>
+          </div>
+          <div class="size-track" role="radiogroup" aria-label="Cup size">
+            <div id="size-slider" class="size-slider" aria-hidden="true"></div>
+            <div id="size-options" style="display: contents;"></div>
+          </div>
+        </article>
+
+        <!-- Step 3 -->
+        <article class="step-card">
+          <div class="step-header">
+            <div>
+              <span class="eyebrow">Step 03</span>
+              <h2>Milk Pairing</h2>
+            </div>
+          </div>
+          <div id="milk-options" class="option-pills" role="radiogroup" aria-label="Milk pairing"></div>
+        </article>
+
+        <!-- Step 4 -->
+        <article class="step-card">
+          <div class="step-header">
+            <div>
+              <span class="eyebrow">Step 04</span>
+              <h2>Roast &amp; Espresso Shots</h2>
+            </div>
+          </div>
+          <span class="substep-label">Roast Profile</span>
+          <div id="roast-options" class="option-pills" role="radiogroup" aria-label="Roast profile"></div>
+          <span class="substep-label">Espresso Shot</span>
+          <div id="shot-options" class="option-pills" role="radiogroup" aria-label="Espresso shot"></div>
+        </article>
+
+        <!-- Step 5 -->
+        <article class="step-card">
+          <div class="step-header">
+            <div>
+              <span class="eyebrow">Step 05</span>
+              <h2>Sweetness &amp; Artisan Syrups</h2>
+            </div>
+          </div>
+          <div id="flavor-options" class="option-pills" role="radiogroup" aria-label="Sweetness and artisan syrups"></div>
+        </article>
+
+        <!-- Step 6 -->
+        <article class="step-card">
+          <div class="step-header">
+            <div>
+              <span class="eyebrow">Step 06</span>
+              <h2>Temperature &amp; Barista Note</h2>
+            </div>
+          </div>
+          <div id="temp-options" class="option-pills" role="radiogroup" aria-label="Serving temperature"></div>
+          <div class="form-group" style="margin-top: 1.1rem; margin-bottom: 0;">
+            <label for="barista-note">Custom Barista Note (Optional)</label>
+            <input
+              id="barista-note"
+              type="text"
+              maxlength="120"
+              placeholder="e.g., Extra velvety microfoam, light caramel drizzle..."
+            />
+          </div>
+        </article>
+      </div>
+
+      <!-- Right Column: Sticky Live Cup Studio Card -->
+      <aside class="studio-card" aria-label="Live cup studio preview">
+        <div class="studio-visual-grid">
+          <div class="studio-photo-frame">
+            <img
+              id="studio-photo"
+              class="studio-photo"
+              src="../images/velvet-latte.jpg"
+              alt="Selected drink photograph"
+            />
+            <span id="glass-badge" class="glass-badge">Small 8oz · Hot</span>
+          </div>
+
+          <div class="cup-stage" aria-hidden="true">
+            <div id="cup-svg-wrap" class="cup-svg-wrap">
+              <svg id="cup-svg" viewBox="0 0 100 115" width="94" height="108">
+                <!-- Hot Steam Wisps -->
+                <g id="svg-steam">
+                  <path class="steam-wisp" d="M38 24c0-5 5-7 5-12" fill="none" stroke="#c89d66" stroke-width="2.4" stroke-linecap="round" />
+                  <path class="steam-wisp steam-wisp--2" d="M52 22c0-5 5-7 5-12" fill="none" stroke="#c89d66" stroke-width="2.4" stroke-linecap="round" />
+                  <path class="steam-wisp" d="M65 25c0-4 4-6 4-10" fill="none" stroke="#c89d66" stroke-width="2" stroke-linecap="round" />
+                </g>
+
+                <!-- Cup Body -->
+                <path d="M24 36h52l-6 58a8 8 0 0 1-8 7H38a8 8 0 0 1-8-7L24 36z" fill="#1a120e" stroke="#c89d66" stroke-width="2.4" />
+                <!-- Milk / Crema Layer -->
+                <path id="svg-milk-layer" d="M27 42h46l-4 32H31l-4-32z" fill="#f7efe5" />
+                <!-- Espresso Base Layer -->
+                <path id="svg-espresso-layer" d="M31 74h38l-2.5 20a6 6 0 0 1-6 5H39.5a6 6 0 0 1-6-5L31 74z" fill="#4e2e1e" />
+                <!-- Iced Cubes -->
+                <g id="svg-ice" style="display: none;">
+                  <rect class="ice-cube" x="34" y="45" width="13" height="13" rx="2.5" fill="rgba(255,255,255,0.72)" stroke="#c89d66" stroke-width="1.2" />
+                  <rect class="ice-cube ice-cube--2" x="51" y="49" width="14" height="14" rx="2.5" fill="rgba(255,255,255,0.68)" stroke="#c89d66" stroke-width="1.2" />
+                  <rect id="svg-ice-3" class="ice-cube" x="42" y="61" width="12" height="12" rx="2.5" fill="rgba(255,255,255,0.6)" stroke="#c89d66" stroke-width="1.2" />
+                </g>
+                <!-- Extra Shot Ring -->
+                <circle id="svg-extra-shot" cx="76" cy="36" r="9" fill="#c89d66" style="display: none;" />
+                <text id="svg-extra-text" x="76" y="39.5" text-anchor="middle" font-size="9" font-weight="700" fill="#1a120e" style="display: none;">+1</text>
+              </svg>
+            </div>
+            <span class="cup-stage-caption">Live Cup Studio</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="badge" id="studio-category">Drinks</span>
+          <h2 id="studio-name" style="margin-top: 0.4rem; margin-bottom: 0.25rem;">
+            Velvet Latte
+          </h2>
+          <p id="studio-desc" style="font-size: 0.88rem;">
+            Double espresso with silky steamed milk and a smooth velvet finish.
+          </p>
+        </div>
+
+        <div id="spec-pills" class="spec-pills" aria-live="polite"></div>
+
+        <div class="qty-row">
+          <span style="font-weight: 600;">Quantity</span>
+          <div class="qty-stepper">
+            <button type="button" id="qty-minus" aria-label="Decrease quantity">&minus;</button>
+            <span id="qty-value" aria-live="polite">1</span>
+            <button type="button" id="qty-plus" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+
+        <div class="studio-total-row">
+          <span style="font-weight: 600; color: var(--muted);">Total Price</span>
+          <span id="studio-total" class="studio-total-amount">PKR 850</span>
+        </div>
+
+        <div class="studio-actions">
+          <button type="button" id="add-custom-btn" class="btn btn-shimmer">
+            Add Custom Drink to Bag
+          </button>
+          <button type="button" id="reset-custom-btn" class="btn btn-secondary btn-sm">
+            Reset Defaults
+          </button>
+        </div>
+
+        <div id="bag-toast-link" class="bag-toast-link" role="status" aria-live="polite" hidden>
+          <span>Added to your Order Bag.</span>
+          <a href="bag.html">View Order Bag &rarr;</a>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>The Velvet Cup</strong> — F-7 Markaz, Islamabad · Open Daily
+        8:00 AM – 11:30 PM
+        <br />
+        <small>&copy; 2026 The Velvet Cup. All rights reserved.</small>
+      </div>
+
+      <ul class="footer-links">
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="customizer.html">Customizer</a></li>
+        <li><a href="bag.html">Order Bag</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../js/app.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const reducedMotion =
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const BASE_DRINKS = [
+        {
+          id: "velvet-latte",
+          name: "Velvet Latte",
+          category: "Drinks",
+          price: 850,
+          image: "../images/velvet-latte.jpg",
+          desc: "Double espresso with silky steamed milk and a smooth velvet finish.",
+        },
+        {
+          id: "classic-espresso",
+          name: "Classic Espresso",
+          category: "Drinks",
+          price: 450,
+          image: "../images/classic-espresso.jpg",
+          desc: "Rich, balanced espresso shot pulled for warm crema and bold depth.",
+        },
+        {
+          id: "spanish-caramel-latte",
+          name: "Spanish Caramel Latte",
+          category: "Drinks",
+          price: 890,
+          image: "../images/spanish-latte.jpg",
+          desc: "Velvety espresso layered with sweet condensed milk and golden caramel.",
+        },
+        {
+          id: "flat-white",
+          name: "Flat White",
+          category: "Drinks",
+          price: 720,
+          image: "../images/flat-white.jpg",
+          desc: "Fine micro-foam milk poured over a double ristretto for a creamy pour.",
+        },
+        {
+          id: "vanilla-bean-cortado",
+          name: "Vanilla Bean Cortado",
+          category: "Drinks",
+          price: 680,
+          image: "../images/vanilla-cortado.jpg",
+          desc: "Equal parts bold espresso and warm milk with aromatic vanilla bean.",
+        },
+        {
+          id: "gold-cold-brew",
+          name: "Gold Cold Brew",
+          category: "Special Drinks",
+          price: 740,
+          image: "../images/gold-cold-brew.jpg",
+          desc: "Slow-steeped cold brew with smooth caramel-cocoa notes and clean finish.",
+        },
+        {
+          id: "spiced-velvet-mocha",
+          name: "Spiced Velvet Mocha",
+          category: "Special Drinks",
+          price: 920,
+          image: "../images/spiced-mocha.jpg",
+          desc: "Dark cocoa and subtle warm spice blended with espresso and velvety milk.",
+        },
+        {
+          id: "iced-hazelnut-latte",
+          name: "Iced Hazelnut Latte",
+          category: "Special Drinks",
+          price: 880,
+          image: "../images/iced-hazelnut-latte.jpg",
+          desc: "Chilled espresso over ice with roasted hazelnut sweetness and creamy milk.",
+        },
+        {
+          id: "iced-matcha-cream-latte",
+          name: "Iced Matcha Cream Latte",
+          category: "Special Drinks",
+          price: 900,
+          image: "../images/iced-matcha-latte.jpg",
+          desc: "Ceremonial green tea whisked over cold milk and topped with light cream.",
+        },
+        {
+          id: "salted-caramel-cold-foam-brew",
+          name: "Salted Caramel Cold Foam Brew",
+          category: "Special Drinks",
+          price: 820,
+          image: "../images/salted-caramel-brew.jpg",
+          desc: "Crisp cold brew crowned with a sweet-and-salted velvet cold foam cap.",
+        },
+      ];
+
+      const SIZES = [
+        { label: "Small 8oz", price: 0, scale: 0.88 },
+        { label: "Medium 12oz", price: 100, scale: 1.0 },
+        { label: "Large 16oz", price: 180, scale: 1.12 },
+      ];
+
+      const MILKS = [
+        { label: "Whole Milk", price: 0, tint: "#f7efe5" },
+        { label: "Oat Milk", price: 120, tint: "#eadbc4" },
+        { label: "Almond Milk", price: 120, tint: "#efe2ce" },
+        { label: "Soy Milk", price: 100, tint: "#f3e7d3" },
+        { label: "Black / No Milk", price: 0, tint: "#3a2216" },
+      ];
+
+      const ROASTS = [
+        { label: "House Velvet Blend", price: 0 },
+        { label: "Single-Origin Ethiopia", price: 0 },
+        { label: "Dark Roast", price: 0 },
+      ];
+
+      const SHOTS = [
+        { label: "Standard Double", price: 0, extra: false },
+        { label: "Extra Shot", price: 150, extra: true },
+        { label: "Decaf", price: 0, extra: false },
+      ];
+
+      const FLAVORS = [
+        { label: "Unsweetened", price: 0 },
+        { label: "Lightly Sweet", price: 0 },
+        { label: "Classic Sweet", price: 0 },
+        { label: "Vanilla Bean", price: 90 },
+        { label: "Salted Caramel", price: 90 },
+        { label: "Green Cardamom", price: 80 },
+      ];
+
+      const TEMPS = [
+        { label: "Hot Steamed", price: 0, mode: "hot" },
+        { label: "Iced", price: 0, mode: "iced" },
+        { label: "Iced (Less Ice)", price: 0, mode: "less-ice" },
+      ];
+
+      const params = new URLSearchParams(window.location.search);
+      const queryItem = (params.get("item") || "").trim().toLowerCase();
+      const initialDrink =
+        BASE_DRINKS.find(function (d) {
+          return d.id === queryItem;
+        }) || BASE_DRINKS[0];
+
+      const state = {
+        drink: initialDrink,
+        sizeIdx: 0,
+        milk: MILKS[0],
+        roast: ROASTS[0],
+        shot: SHOTS[0],
+        flavor: FLAVORS[0],
+        temp: TEMPS[0],
+        note: "",
+        quantity: 1,
+      };
+
+      const drinkGrid = document.getElementById("base-drink-grid");
+      const sizeWrap = document.getElementById("size-options");
+      const sizeSlider = document.getElementById("size-slider");
+      const milkWrap = document.getElementById("milk-options");
+      const roastWrap = document.getElementById("roast-options");
+      const shotWrap = document.getElementById("shot-options");
+      const flavorWrap = document.getElementById("flavor-options");
+      const tempWrap = document.getElementById("temp-options");
+      const noteInput = document.getElementById("barista-note");
+
+      const studioPhoto = document.getElementById("studio-photo");
+      const glassBadge = document.getElementById("glass-badge");
+      const cupWrap = document.getElementById("cup-svg-wrap");
+      const svgSteam = document.getElementById("svg-steam");
+      const svgIce = document.getElementById("svg-ice");
+      const svgIce3 = document.getElementById("svg-ice-3");
+      const svgMilkLayer = document.getElementById("svg-milk-layer");
+      const svgEspressoLayer = document.getElementById("svg-espresso-layer");
+      const svgExtraShot = document.getElementById("svg-extra-shot");
+      const svgExtraText = document.getElementById("svg-extra-text");
+
+      const studioCat = document.getElementById("studio-category");
+      const studioName = document.getElementById("studio-name");
+      const studioDesc = document.getElementById("studio-desc");
+      const specPills = document.getElementById("spec-pills");
+      const qtyVal = document.getElementById("qty-value");
+      const studioTotal = document.getElementById("studio-total");
+      const bagToastLink = document.getElementById("bag-toast-link");
+
+      studioPhoto.onerror = function () {
+        studioPhoto.onerror = null;
+        studioPhoto.src = "../images/logo.jpg";
+      };
+
+      let displayedTotal = getTotalPrice();
+      let animFrameId = null;
+
+      function formatPKR(amount) {
+        if (window.VelvetApp && typeof window.VelvetApp.formatPKR === "function") {
+          return window.VelvetApp.formatPKR(amount);
+        }
+        return "PKR " + Math.round(amount).toLocaleString("en-PK");
+      }
+
+      function getUnitPrice() {
+        return (
+          state.drink.price +
+          SIZES[state.sizeIdx].price +
+          state.milk.price +
+          state.roast.price +
+          state.shot.price +
+          state.flavor.price +
+          state.temp.price
+        );
+      }
+
+      function getTotalPrice() {
+        return getUnitPrice() * state.quantity;
+      }
+
+      function animateTotal(target) {
+        if (reducedMotion) {
+          displayedTotal = target;
+          studioTotal.textContent = formatPKR(target);
+          return;
+        }
+        if (animFrameId) window.cancelAnimationFrame(animFrameId);
+        const start = displayedTotal;
+        const diff = target - start;
+        if (diff === 0) {
+          studioTotal.textContent = formatPKR(target);
+          return;
+        }
+        const startTime = performance.now();
+        const duration = 260;
+
+        function tick(now) {
+          const t = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          displayedTotal = Math.round(start + diff * eased);
+          studioTotal.textContent = formatPKR(displayedTotal);
+          if (t < 1) {
+            animFrameId = window.requestAnimationFrame(tick);
+          } else {
+            displayedTotal = target;
+          }
+        }
+        animFrameId = window.requestAnimationFrame(tick);
+      }
+
+      function renderDrinks() {
+        drinkGrid.innerHTML = "";
+        BASE_DRINKS.forEach(function (drink) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isSelected = state.drink.id === drink.id;
+          btn.className = "drink-option" + (isSelected ? " is-selected" : "");
+          btn.setAttribute("role", "radio");
+          btn.setAttribute("aria-checked", String(isSelected));
+
+          const frame = document.createElement("div");
+          frame.className = "drink-option-frame";
+
+          const img = document.createElement("img");
+          img.className = "drink-option-img";
+          img.src = drink.image;
+          img.alt = drink.name;
+          img.loading = "lazy";
+          img.onerror = function () {
+            img.onerror = null;
+            img.src = "../images/logo.jpg";
+          };
+          frame.appendChild(img);
+
+          const title = document.createElement("span");
+          title.className = "drink-option-name";
+          title.textContent = drink.name;
+
+          const price = document.createElement("span");
+          price.className = "drink-option-price";
+          price.textContent = formatPKR(drink.price);
+
+          btn.appendChild(frame);
+          btn.appendChild(title);
+          btn.appendChild(price);
+
+          btn.addEventListener("click", function () {
+            state.drink = drink;
+            renderDrinks();
+            updateStudio();
+          });
+
+          drinkGrid.appendChild(btn);
+        });
+      }
+
+      function renderSizeTrack() {
+        sizeWrap.innerHTML = "";
+        SIZES.forEach(function (sz, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isSel = state.sizeIdx === idx;
+          btn.className = "size-btn" + (isSel ? " is-selected" : "");
+          btn.setAttribute("role", "radio");
+          btn.setAttribute("aria-checked", String(isSel));
+
+          const lbl = document.createElement("span");
+          lbl.textContent = sz.label;
+          btn.appendChild(lbl);
+
+          const delta = document.createElement("span");
+          delta.className = "size-delta";
+          delta.textContent = sz.price > 0 ? "+PKR " + sz.price : "Included";
+          btn.appendChild(delta);
+
+          btn.addEventListener("click", function () {
+            state.sizeIdx = idx;
+            renderSizeTrack();
+            updateStudio();
+          });
+
+          sizeWrap.appendChild(btn);
+        });
+
+        sizeSlider.style.transform = "translateX(" + state.sizeIdx * 100 + "%)";
+      }
+
+      function renderPillGroup(container, options, currentKey) {
+        container.innerHTML = "";
+        options.forEach(function (opt) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isSel = state[currentKey].label === opt.label;
+          btn.className = "option-pill" + (isSel ? " is-selected" : "");
+          btn.setAttribute("role", "radio");
+          btn.setAttribute("aria-checked", String(isSel));
+
+          const labelSpan = document.createElement("span");
+          labelSpan.textContent = opt.label;
+          btn.appendChild(labelSpan);
+
+          if (opt.price > 0) {
+            const delta = document.createElement("span");
+            delta.className = "pill-delta";
+            delta.textContent = "+PKR " + opt.price;
+            btn.appendChild(delta);
+          }
+
+          btn.addEventListener("click", function () {
+            state[currentKey] = opt;
+            renderPillGroup(container, options, currentKey);
+            updateStudio();
+          });
+
+          container.appendChild(btn);
+        });
+      }
+
+      function updateStudio() {
+        const sizeObj = SIZES[state.sizeIdx];
+
+        studioPhoto.src = state.drink.image;
+        studioPhoto.alt = state.drink.name;
+        glassBadge.textContent = sizeObj.label + " · " + state.temp.label;
+        studioCat.textContent = state.drink.category;
+        studioName.textContent = state.drink.name;
+        studioDesc.textContent = state.drink.desc;
+
+        // Dynamic SVG Cup Studio
+        cupWrap.style.transform = "scale(" + sizeObj.scale + ")";
+        svgMilkLayer.setAttribute("fill", state.milk.tint);
+        svgEspressoLayer.setAttribute(
+          "fill",
+          state.shot.extra ? "#2c170e" : "#4e2e1e"
+        );
+
+        const isIced = state.temp.mode !== "hot";
+        svgSteam.style.display = isIced ? "none" : "block";
+        svgIce.style.display = isIced ? "block" : "none";
+        svgIce3.style.display = state.temp.mode === "less-ice" ? "none" : "block";
+
+        svgExtraShot.style.display = state.shot.extra ? "block" : "none";
+        svgExtraText.style.display = state.shot.extra ? "block" : "none";
+
+        // Recipe spec pills
+        const specs = [
+          sizeObj.label,
+          state.milk.label,
+          state.roast.label,
+          state.shot.label,
+          state.flavor.label,
+          state.temp.label,
+        ];
+        if (state.note) {
+          specs.push("Note: " + state.note);
+        }
+
+        specPills.innerHTML = "";
+        specs.forEach(function (text) {
+          const pill = document.createElement("span");
+          pill.className = "spec-pill is-popping";
+          pill.textContent = text;
+          specPills.appendChild(pill);
+        });
+
+        qtyVal.textContent = String(state.quantity);
+        animateTotal(getTotalPrice());
+      }
+
+      document.getElementById("qty-minus").addEventListener("click", function () {
+        if (state.quantity > 1) {
+          state.quantity -= 1;
+          updateStudio();
+        }
+      });
+
+      document.getElementById("qty-plus").addEventListener("click", function () {
+        if (state.quantity < 20) {
+          state.quantity += 1;
+          updateStudio();
+        }
+      });
+
+      noteInput.addEventListener("input", function () {
+        state.note = noteInput.value.trim();
+        updateStudio();
+      });
+
+      document.getElementById("reset-custom-btn").addEventListener("click", function () {
+        state.sizeIdx = 0;
+        state.milk = MILKS[0];
+        state.roast = ROASTS[0];
+        state.shot = SHOTS[0];
+        state.flavor = FLAVORS[0];
+        state.temp = TEMPS[0];
+        state.note = "";
+        state.quantity = 1;
+        noteInput.value = "";
+        renderAll();
+      });
+
+      document.getElementById("add-custom-btn").addEventListener("click", function () {
+        const sizeObj = SIZES[state.sizeIdx];
+        const unitPrice = getUnitPrice();
+        const details = [
+          state.roast.label,
+          state.shot.label,
+          state.flavor.label,
+          state.temp.label,
+        ];
+        if (state.note) {
+          details.push("Note: " + state.note);
+        }
+
+        const customKey = [
+          state.drink.id,
+          sizeObj.label,
+          state.milk.label,
+          state.roast.label,
+          state.shot.label,
+          state.flavor.label,
+          state.temp.label,
+          state.note,
+        ].join("::");
+
+        if (window.VelvetApp) {
+          window.VelvetApp.addToCart(
+            {
+              key: customKey,
+              id: state.drink.id,
+              name: state.drink.name + " (Custom)",
+              price: unitPrice,
+              size: sizeObj.label,
+              milk: state.milk.label,
+              notes: details.join(" · "),
+              image: state.drink.image,
+            },
+            state.quantity
+          );
+        }
+
+        document.querySelectorAll("[data-cart-count]").forEach(function (badge) {
+          badge.classList.remove("cart-pop");
+          void badge.offsetWidth;
+          badge.classList.add("cart-pop");
+        });
+
+        bagToastLink.hidden = false;
+      });
+
+      // Progressive scroll reveal for builder step cards
+      const stepCards = document.querySelectorAll(".step-card");
+      if (!reducedMotion && "IntersectionObserver" in window && stepCards.length) {
+        const obs = new IntersectionObserver(
+          function (entries, observer) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-revealed");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
+        );
+
+        stepCards.forEach(function (card) {
+          const rect = card.getBoundingClientRect();
+          if (rect.top > window.innerHeight * 0.92) {
+            card.classList.add("reveal-pending");
+            obs.observe(card);
+          }
+        });
+
+        window.setTimeout(function () {
+          stepCards.forEach(function (card) {
+            card.classList.add("is-revealed");
+          });
+        }, 1600);
+      }
+
+      function renderAll() {
+        renderDrinks();
+        renderSizeTrack();
+        renderPillGroup(milkWrap, MILKS, "milk");
+        renderPillGroup(roastWrap, ROASTS, "roast");
+        renderPillGroup(shotWrap, SHOTS, "shot");
+        renderPillGroup(flavorWrap, FLAVORS, "flavor");
+        renderPillGroup(tempWrap, TEMPS, "temp");
+        updateStudio();
+      }
+
+      renderAll();
+    });
+  </script>
+</body>
+</html>
