@@ -460,9 +460,135 @@
   }
 
   /* ------------------------------------------------------------------------
+     Shared Prototype Header & Footer
+     ------------------------------------------------------------------------ */
+  function isInPagesDirectory() {
+    const path = String(window.location.pathname || "").replace(/\\/g, "/");
+    return path.indexOf("/pages/") !== -1;
+  }
+
+  function resolvePageHref(fileName) {
+    if (fileName === "index.html") {
+      return isInPagesDirectory() ? "../index.html" : "index.html";
+    }
+    return isInPagesDirectory() ? fileName : "pages/" + fileName;
+  }
+
+  function renderSharedHeader() {
+    if (!document.body) return;
+
+    let header = document.querySelector("header.site-header, body > header");
+    if (!header) {
+      header = document.createElement("header");
+      document.body.insertBefore(header, document.body.firstChild);
+    }
+
+    header.className = "site-header vc-header";
+
+    const navItems = [
+      { label: "Home", href: resolvePageHref("index.html") },
+      { label: "Our Story", href: resolvePageHref("our-story.html") },
+      { label: "Gallery", href: resolvePageHref("gallery.html") },
+      { label: "Menu", href: resolvePageHref("menu.html") },
+      { label: "Rewards", href: resolvePageHref("subscription.html"), isRewards: true },
+      { label: "Reserve", href: resolvePageHref("reserve.html") },
+      { label: "Contact", href: resolvePageHref("contact.html") },
+    ];
+
+    const navLinksHtml = navItems
+      .map(function (item) {
+        if (item.isRewards) {
+          return (
+            '<li><a href="' +
+            item.href +
+            '">' +
+            item.label +
+            ' <span class="points-badge vc-points-badge" data-points-count aria-label="Velvet Points">0</span></a></li>'
+          );
+        }
+        return '<li><a href="' + item.href + '">' + item.label + "</a></li>";
+      })
+      .join("");
+
+    header.innerHTML = [
+      '<div class="container vc-header-inner">',
+      '  <a class="brand vc-brand" href="' + resolvePageHref("index.html") + '">',
+      '    <svg class="vc-logo" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true" focusable="false">',
+      '      <path d="M20 14.5C20 14.5 15.2 11.4 15.2 8.4C15.2 6.7 16.6 5.5 18.2 5.5C19.2 5.5 19.8 6.1 20 6.5C20.2 6.1 20.8 5.5 21.8 5.5C23.4 5.5 24.8 6.7 24.8 8.4C24.8 11.4 20 14.5 20 14.5Z" fill="var(--vc-gold, #c9a24e)"/>',
+      '      <path d="M9.5 15.5C11 24.5 15 31 20 34.5C16.5 28.5 14.2 22.5 13.5 16.5" fill="none" stroke="var(--vc-cream-text, #f3e7cf)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>',
+      '      <path d="M30.5 15.5C29 24.5 25 31 20 34.5C23.5 28.5 25.8 22.5 26.5 16.5" fill="none" stroke="var(--vc-gold, #c9a24e)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>',
+      '      <path d="M8.8 17.5C6.8 17.5 6.8 21.2 9.2 21.2" fill="none" stroke="var(--vc-cream-text, #f3e7cf)" stroke-width="1.6" stroke-linecap="round"/>',
+      '      <path d="M31.2 17.5C33.2 17.5 33.2 21.2 30.8 21.2" fill="none" stroke="var(--vc-gold, #c9a24e)" stroke-width="1.6" stroke-linecap="round"/>',
+      "    </svg>",
+      '    <span class="vc-wordmark">THE VELVET CUP</span>',
+      "  </a>",
+      '  <button type="button" class="nav-toggle vc-hamburger" data-nav-toggle aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation menu">',
+      '    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">',
+      '      <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+      "    </svg>",
+      "  </button>",
+      '  <nav id="primary-navigation" class="site-nav vc-nav" aria-label="Primary Navigation">',
+      "    <ul>" + navLinksHtml + "</ul>",
+      "  </nav>",
+      '  <div class="vc-header-actions">',
+      '    <a class="vc-bag-link" href="' + resolvePageHref("order.html") + '" aria-label="Order bag">',
+      '      <svg class="vc-bag-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">',
+      '        <path d="M6 8h12l1 12H5L6 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+      '        <path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+      "      </svg>",
+      '      <span class="cart-badge vc-cart-count" data-cart-count>0</span>',
+      "    </a>",
+      '    <a class="btn btn-gold vc-join-btn" href="' + resolvePageHref("subscription.html") + '">Join Club</a>',
+      "  </div>",
+      "</div>",
+    ].join("\n");
+  }
+
+  function renderSharedFooter() {
+    if (!document.body) return;
+
+    let footer = document.querySelector("footer.site-footer, body > footer");
+    if (!footer) {
+      footer = document.createElement("footer");
+      document.body.appendChild(footer);
+    }
+
+    footer.className = "site-footer vc-footer";
+
+    footer.innerHTML = [
+      '<div class="container vc-footer-inner">',
+      '  <div class="vc-footer-col">',
+      "    <h3>Quick Links</h3>",
+      '    <ul class="footer-links vc-quick-links">',
+      '      <li><a href="' + resolvePageHref("index.html") + '">Home</a></li>',
+      '      <li><a href="' + resolvePageHref("subscription.html") + '">Rewards</a></li>',
+      '      <li><a href="' + resolvePageHref("gallery.html") + '">Gallery</a></li>',
+      '      <li><a href="' + resolvePageHref("contact.html") + '">Contact</a></li>',
+      "    </ul>",
+      "  </div>",
+      '  <div class="vc-footer-col">',
+      "    <h3>Islamabad</h3>",
+      '    <p class="vc-location-line">',
+      '      <svg class="vc-pin-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">',
+      '        <path d="M12 21s-6-5.5-6-10.5a6 6 0 1 1 12 0C18 15.5 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+      '        <circle cx="12" cy="10.5" r="2.2" fill="currentColor"/>',
+      "      </svg>",
+      "      <span>F-7 Markaz, Islamabad</span>",
+      "    </p>",
+      "  </div>",
+      '  <div class="vc-footer-meta">',
+      '    <p class="vc-ai-note">Images generated with AI</p>',
+      "  </div>",
+      "</div>",
+    ].join("\n");
+  }
+
+  /* ------------------------------------------------------------------------
      Initialization & Public API
      ------------------------------------------------------------------------ */
   function init() {
+    renderSharedHeader();
+    renderSharedFooter();
     highlightActiveNav();
     initMobileMenu();
     updateCartBadge();
@@ -492,6 +618,8 @@
     updatePointsBadge: updatePointsBadge,
     // UI Helpers
     formatPKR: formatPKR,
+    renderSharedHeader: renderSharedHeader,
+    renderSharedFooter: renderSharedFooter,
     highlightActiveNav: highlightActiveNav,
     initMobileMenu: initMobileMenu,
     showToast: showToast,
