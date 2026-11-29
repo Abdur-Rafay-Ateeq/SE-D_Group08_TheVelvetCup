@@ -28,7 +28,7 @@ A multi-page specialty coffee house web application for **The Velvet Cup**, feat
 | Areeba Riaz | `26i-3301` | `index.html`, `pages/gallery.html`, `pages/story.html` | Open/Closed shop hours badge, drink customizer popup, Tasting Club signup with VIP pass, gallery category buttons, search bar & fullscreen photo popup, coffee bean tabs, team cards, mobile menu |
 | M Awais Haider | `26i-3192` | `[TBD]` | `[TBD]` |
 | Ahmed Ali Bhatti | `[TBD]` | `[TBD]` | `[TBD]` |
-| 5th Group Member | `[TBD]` | `[TBD]` | `[TBD]` |
+| M. Khubaib | `26i-3181` | `pages/reviews.html`, `pages/location.html`, `pages/contact-faq.html` | Data-driven customer reviews with rating filter & `localStorage` submission, live Open/Closed status & weekly hours with map, validated contact form with character counter & reference ID generator, and live-searchable FAQ accordion |
 
 ## Implemented Features
 
