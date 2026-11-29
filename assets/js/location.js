@@ -2,16 +2,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const BRANCH_ADDRESS = "Plot 14, F-7 Markaz, Islamabad";
 
   // Hours in 24-hour minutes from midnight.
-  // Mon-Thu (1-4): 8:00 AM (480) to 11:00 PM (1380)
-  // Fri-Sun (5, 6, 0): 8:00 AM (480) to 12:00 AM (1440)
+  // Mon-Fri (1-5): 8:00 AM (480) to 11:30 PM (1410)
+  // Sat-Sun (6, 0): 8:00 AM (480) to 2:00 AM (1560)
   const WEEKLY_SCHEDULE = {
-    0: { name: "Sunday", openMin: 8 * 60, closeMin: 24 * 60, closeLabel: "12:00 AM" },
-    1: { name: "Monday", openMin: 8 * 60, closeMin: 23 * 60, closeLabel: "11:00 PM" },
-    2: { name: "Tuesday", openMin: 8 * 60, closeMin: 23 * 60, closeLabel: "11:00 PM" },
-    3: { name: "Wednesday", openMin: 8 * 60, closeMin: 23 * 60, closeLabel: "11:00 PM" },
-    4: { name: "Thursday", openMin: 8 * 60, closeMin: 23 * 60, closeLabel: "11:00 PM" },
-    5: { name: "Friday", openMin: 8 * 60, closeMin: 24 * 60, closeLabel: "12:00 AM" },
-    6: { name: "Saturday", openMin: 8 * 60, closeMin: 24 * 60, closeLabel: "12:00 AM" }
+    0: { name: "Sunday", openMin: 8 * 60, closeMin: 26 * 60, closeLabel: "2:00 AM" },
+    1: { name: "Monday", openMin: 8 * 60, closeMin: 23 * 60 + 30, closeLabel: "11:30 PM" },
+    2: { name: "Tuesday", openMin: 8 * 60, closeMin: 23 * 60 + 30, closeLabel: "11:30 PM" },
+    3: { name: "Wednesday", openMin: 8 * 60, closeMin: 23 * 60 + 30, closeLabel: "11:30 PM" },
+    4: { name: "Thursday", openMin: 8 * 60, closeMin: 23 * 60 + 30, closeLabel: "11:30 PM" },
+    5: { name: "Friday", openMin: 8 * 60, closeMin: 23 * 60 + 30, closeLabel: "11:30 PM" },
+    6: { name: "Saturday", openMin: 8 * 60, closeMin: 26 * 60, closeLabel: "2:00 AM" }
   };
 
   function updateLiveStatus() {

@@ -16,74 +16,42 @@
 
   <!-- Brand Stylesheet -->
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="css/animations.css" />
 </head>
 <body>
   <a class="vc-skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Top Navigation Header -->
-  <header class="vc-header">
-    <div class="container">
-      <nav class="vc-navbar" aria-label="Primary navigation">
-        <a class="vc-brand" href="index.html">
-          <svg class="vc-brand-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect x="2" y="2" width="44" height="44" rx="12" fill="#1A120E" stroke="#C89D66" stroke-width="2"/>
-            <path d="M13 18H31V25C31 30.5228 26.5228 35 21 35C16.0294 35 13 30.5228 13 25V18Z" stroke="#C89D66" stroke-width="2.2" stroke-linejoin="round"/>
-            <path d="M31 20H34C35.6569 20 37 21.3431 37 23C37 24.6569 35.6569 26 34 26H31" stroke="#C89D66" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M17.5 21L22 29.5L26.5 21" stroke="#F7F2EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M11 38H33" stroke="#C89D66" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <span class="vc-brand-text">
-            <span class="vc-brand-name">The Velvet Cup</span>
-            <span class="vc-brand-tagline">Islamabad Roastery</span>
-          </span>
-        </a>
-
-        <ul class="vc-nav-links">
-          <li><a class="vc-nav-link active" href="index.html" aria-current="page">Home</a></li>
-          <li><a class="vc-nav-link" href="pages/our-story.html">Our Story</a></li>
-          <li><a class="vc-nav-link" href="pages/gallery.html">Gallery</a></li>
-          <li><a class="vc-nav-link" href="pages/menu.html">Menu</a></li>
-          <li><a class="vc-nav-link" href="pages/rewards.html">Rewards</a></li>
-          <li><a class="vc-nav-link" href="pages/reserve.html">Reserve</a></li>
-          <li><a class="vc-nav-link" href="pages/contact.html">Contact</a></li>
-        </ul>
-
-        <div class="vc-nav-actions">
-          <button type="button" id="bagButton" class="vc-bag-btn" aria-label="View bag, 0 items">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
-              <line x1="3" y1="6" x2="21" y2="6"/>
-              <path d="M16 10a4 4 0 0 1-8 0"/>
-            </svg>
-            <span class="d-none d-sm-inline">Bag</span>
-            <span id="bagCountBadge" class="vc-bag-count">0</span>
-          </button>
-
-          <a href="#tasting-club" class="vc-btn vc-btn-gold vc-btn-sm vc-btn-join-nav">Join Club</a>
-
-          <button type="button" id="mobileMenuToggle" class="vc-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNavMenu">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <line x1="3" y1="6" x2="21" y2="6"/>
-              <line x1="3" y1="12" x2="21" y2="12"/>
-              <line x1="3" y1="18" x2="21" y2="18"/>
-            </svg>
-          </button>
-        </div>
-      </nav>
-
-      <!-- Responsive Mobile Menu -->
-      <div id="mobileNavMenu" class="vc-mobile-menu" hidden>
-        <ul class="vc-mobile-links">
-          <li><a class="vc-nav-link active" href="index.html" aria-current="page">Home</a></li>
-          <li><a class="vc-nav-link" href="pages/our-story.html">Our Story</a></li>
-          <li><a class="vc-nav-link" href="pages/gallery.html">Gallery</a></li>
-          <li><a class="vc-nav-link" href="pages/menu.html">Menu</a></li>
-          <li><a class="vc-nav-link" href="pages/rewards.html">Rewards</a></li>
-          <li><a class="vc-nav-link" href="pages/reserve.html">Reserve</a></li>
-          <li><a class="vc-nav-link" href="pages/contact.html">Contact</a></li>
-        </ul>
-        <a href="#tasting-club" class="vc-btn vc-btn-gold w-100" id="mobileJoinBtn">Join Club</a>
-      </div>
+  <header class="site-header" style="background: linear-gradient(135deg, #231710 0%, #2c1e16 100%); border-bottom: 2px solid #c69c6d; position: sticky; top: 0; z-index: 100;">
+    <div class="header-inner" style="display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 0.85rem; max-width: 1100px; margin: 0 auto; padding: 0.9rem 1.25rem;">
+      <button
+        type="button"
+        class="vc-hamburger"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="vc-nav-drawer"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <a class="brand" href="index.html">
+        <img
+          class="brand-mark"
+          src="images/logo.jpg"
+          alt="The Velvet Cup logo"
+        />
+        <span>
+          The Velvet Cup
+          <span class="brand-tagline">Specialty Coffee House</span>
+        </span>
+      </a>
+      <a class="vc-header-bag" href="pages/bag.html" aria-label="Order Bag">
+        <svg class="vc-bag-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span class="vc-bag-pill" data-cart-count>0</span>
+      </a>
     </div>
   </header>
 
@@ -442,5 +410,52 @@
 
   <!-- Page Script -->
   <script src="assets/js/home.js"></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script>
+    (function () {
+      function updateLiveStatus() {
+        const dot = document.getElementById("liveStatusDot");
+        const text = document.getElementById("liveStatusText");
+        if (!dot || !text) return;
+
+        const now = new Date();
+        const day = now.getDay(); // 0=Sun, 1=Mon ... 6=Sat
+        const mins = now.getHours() * 60 + now.getMinutes();
+
+        // Overnight window (00:00 - 01:59): Sat->Sun (day 0) and Sun->Mon (day 1)
+        const isOvernightWeekend = mins < 2 * 60 && (day === 0 || day === 1);
+        const isWeekend = day === 0 || day === 6;
+        const closeMin = isWeekend ? 26 * 60 : 23 * 60 + 30;
+        const closeLabel = isWeekend ? "2:00 AM" : "11:30 PM";
+
+        let isOpen = false;
+        let statusMsg = "";
+
+        if (isOvernightWeekend) {
+          isOpen = true;
+          statusMsg = "Open Now · Closes at 2:00 AM";
+        } else if (mins >= 8 * 60 && mins < closeMin) {
+          isOpen = true;
+          statusMsg = "Open Now · Closes at " + closeLabel;
+        } else {
+          isOpen = false;
+          statusMsg = "Closed · Opens at 8:00 AM";
+        }
+
+        dot.classList.toggle("is-open", isOpen);
+        dot.classList.toggle("is-closed", !isOpen);
+        dot.style.backgroundColor = isOpen ? "#3fb950" : "#e05d44";
+        text.textContent = statusMsg;
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", updateLiveStatus);
+      } else {
+        updateLiveStatus();
+      }
+      window.setInterval(updateLiveStatus, 60000);
+    })();
+  </script>
 </body>
 </html>

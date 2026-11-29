@@ -303,92 +303,43 @@
       color: var(--vc-espresso);
     }
   </style>
+  <link rel="stylesheet" href="../css/animations.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Top Navigation Bar -->
-  <header class="vc-navbar">
-    <nav class="navbar navbar-expand-lg py-2" aria-label="Primary navigation">
-      <div class="container">
-        <a class="vc-brand navbar-brand me-3" href="../index.html" aria-label="The Velvet Cup Home">
-          <img
-            src="../images/logo.png"
-            alt="The Velvet Cup Logo"
-            class="vc-logo-img"
-          >
-          <span>
-            <span class="vc-brand-title">The Velvet Cup</span>
-            <span class="vc-brand-subtitle">COFFEE &amp; CO.</span>
-          </span>
-        </a>
-
-        <div class="d-flex align-items-center gap-2 order-lg-3">
-          <a class="vc-bag-btn" href="cart.html" aria-label="View your order bag">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
-              <line x1="3" y1="6" x2="21" y2="6"/>
-              <path d="M16 10a4 4 0 0 1-8 0"/>
-            </svg>
-            <span class="vc-bag-badge" data-cart-count>0</span>
-          </a>
-
-          <a class="btn-velvet-gold d-none d-sm-inline-flex" href="rewards.html#join">Join Club</a>
-
-          <button
-            id="vc-nav-toggle"
-            class="vc-navbar-toggler navbar-toggler d-lg-none"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#vc-nav-menu"
-            aria-controls="vc-nav-menu"
-            aria-expanded="false"
-            aria-label="Toggle navigation menu"
-          >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <line x1="3" y1="6" x2="21" y2="6"/>
-              <line x1="3" y1="12" x2="21" y2="12"/>
-              <line x1="3" y1="18" x2="21" y2="18"/>
-            </svg>
-          </button>
-        </div>
-
-        <div class="collapse navbar-collapse order-lg-2" id="vc-nav-menu">
-          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 vc-nav-links gap-lg-0">
-            <li class="nav-item">
-              <a class="nav-link" href="../index.html">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="our-story.html">Our Story</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="gallery.html">Gallery</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="menu.html">Menu</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="rewards.html">Rewards</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="reviews.html">Reviews</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="reserve.html">Reserve</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="location.html">Location</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link active" href="contact-faq.html" aria-current="page">Contact</a>
-            </li>
-          </ul>
-          <div class="d-sm-none pt-2 pb-1">
-            <a class="btn-velvet-gold w-100" href="rewards.html#join">Join Club</a>
-          </div>
-        </div>
-      </div>
-    </nav>
+  <header class="site-header" style="background: linear-gradient(135deg, #231710 0%, #2c1e16 100%); border-bottom: 2px solid #c69c6d; position: sticky; top: 0; z-index: 100;">
+    <div class="header-inner" style="display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 0.85rem; max-width: 1100px; margin: 0 auto; padding: 0.9rem 1.25rem;">
+      <button
+        type="button"
+        class="vc-hamburger"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="vc-nav-drawer"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <a class="brand" href="../index.html">
+        <img
+          class="brand-mark"
+          src="../images/logo.jpg"
+          alt="The Velvet Cup logo"
+        />
+        <span>
+          The Velvet Cup
+          <span class="brand-tagline">Specialty Coffee House</span>
+        </span>
+      </a>
+      <a class="vc-header-bag" href="bag.html" aria-label="Order Bag">
+        <svg class="vc-bag-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span class="vc-bag-pill" data-cart-count>0</span>
+      </a>
+    </div>
   </header>
 
   <!-- Main Content -->
@@ -806,5 +757,7 @@
   <!-- Shared & Page Scripts -->
   <script src="../assets/js/main.js"></script>
   <script src="../assets/js/contact-faq.js"></script>
+  <script src="../js/app.js" defer></script>
+  <script src="../js/animations.js" defer></script>
 </body>
 </html>
