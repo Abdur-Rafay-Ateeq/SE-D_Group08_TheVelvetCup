@@ -239,7 +239,7 @@
 
       <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
         <ul>
-          <li><a href="menu.html" class="active" aria-current="page">Full Menu</a></li>
+          <li><a href="menu.html" class="active" aria-current="page">Menu</a></li>
           <li><a href="customizer.html">Drink Customizer</a></li>
           <li>
             <a href="bag.html">
@@ -256,7 +256,7 @@
       <span class="eyebrow" style="color: var(--gold);">
         Freshly Roasted &amp; Baked Daily
       </span>
-      <h1>The Velvet Cup Full Menu</h1>
+      <h1>The Velvet Cup Menu</h1>
       <p class="lead">
         Browse our 15 signature espresso pours, cold-steeped specials, and
         artisan pastries. Customize any cup or add directly to your Order Bag.
@@ -334,7 +334,7 @@
       </div>
 
       <ul class="footer-links">
-        <li><a href="menu.html">Full Menu</a></li>
+        <li><a href="menu.html">Menu</a></li>
         <li><a href="customizer.html">Drink Customizer</a></li>
         <li><a href="bag.html">Order Bag</a></li>
       </ul>
@@ -462,7 +462,7 @@
           id: "dark-chocolate-tart",
           name: "Dark Chocolate Tart",
           category: "Pastries",
-          price: 580,
+          price: 680,
           popular: true,
           popularityScore: 80,
           image: "../images/dark-choc-tart.jpg",
@@ -627,13 +627,14 @@
           }, 1200);
         });
 
-        const customLink = document.createElement("a");
-        customLink.className = "btn btn-secondary btn-sm";
-        customLink.href = "customizer.html?item=" + encodeURIComponent(item.id);
-        customLink.textContent = "Customize";
-
         actions.appendChild(addBtn);
-        actions.appendChild(customLink);
+        if (item.category !== "Pastries") {
+          const customLink = document.createElement("a");
+          customLink.className = "btn btn-secondary btn-sm";
+          customLink.href = "customizer.html?item=" + encodeURIComponent(item.id);
+          customLink.textContent = "Customize";
+          actions.appendChild(customLink);
+        }
         card.appendChild(actions);
 
         return card;
