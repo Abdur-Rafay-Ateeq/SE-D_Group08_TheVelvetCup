@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore curated moments at The Velvet Cup in F-7 Markaz, Islamabad — warm lounge seating, latte art pours, our espresso roastery bar, daily pastries, and evening patio.">
+  <title>Gallery | The Velvet Cup — Specialty Coffee &amp; Tasting Club</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Brand Stylesheet -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="vc-skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Navigation Header -->
+  <header class="vc-header">
+    <div class="container">
+      <nav class="vc-navbar" aria-label="Primary navigation">
+        <a class="vc-brand" href="../index.html">
+          <svg class="vc-brand-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="44" height="44" rx="12" fill="#1A120E" stroke="#C89D66" stroke-width="2"/>
+            <path d="M13 18H31V25C31 30.5228 26.5228 35 21 35C16.0294 35 13 30.5228 13 25V18Z" stroke="#C89D66" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M31 20H34C35.6569 20 37 21.3431 37 23C37 24.6569 35.6569 26 34 26H31" stroke="#C89D66" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M17.5 21L22 29.5L26.5 21" stroke="#F7F2EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11 38H33" stroke="#C89D66" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="vc-brand-text">
+            <span class="vc-brand-name">The Velvet Cup</span>
+            <span class="vc-brand-tagline">Islamabad Roastery</span>
+          </span>
+        </a>
+
+        <ul class="vc-nav-links">
+          <li><a class="vc-nav-link" href="../index.html">Home</a></li>
+          <li><a class="vc-nav-link" href="story.html">Our Story</a></li>
+          <li><a class="vc-nav-link active" href="gallery.html" aria-current="page">Gallery</a></li>
+          <li><a class="vc-nav-link" href="menu.html">Menu</a></li>
+          <li><a class="vc-nav-link" href="rewards.html">Rewards</a></li>
+          <li><a class="vc-nav-link" href="reserve.html">Reserve</a></li>
+          <li><a class="vc-nav-link" href="contact.html">Contact</a></li>
+        </ul>
+
+        <div class="vc-nav-actions">
+          <button type="button" id="bagButton" class="vc-bag-btn" aria-label="View bag, 0 items">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span class="d-none d-sm-inline">Bag</span>
+            <span id="bagCountBadge" class="vc-bag-count">0</span>
+          </button>
+
+          <a href="../index.html#tasting-club" class="vc-btn vc-btn-gold vc-btn-sm vc-btn-join-nav">Join Club</a>
+
+          <button type="button" id="mobileMenuToggle" class="vc-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNavMenu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Responsive Mobile Menu -->
+      <div id="mobileNavMenu" class="vc-mobile-menu" hidden>
+        <ul class="vc-mobile-links">
+          <li><a class="vc-nav-link" href="../index.html">Home</a></li>
+          <li><a class="vc-nav-link" href="story.html">Our Story</a></li>
+          <li><a class="vc-nav-link active" href="gallery.html" aria-current="page">Gallery</a></li>
+          <li><a class="vc-nav-link" href="menu.html">Menu</a></li>
+          <li><a class="vc-nav-link" href="rewards.html">Rewards</a></li>
+          <li><a class="vc-nav-link" href="reserve.html">Reserve</a></li>
+          <li><a class="vc-nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <a href="../index.html#tasting-club" class="vc-btn vc-btn-gold w-100" id="mobileJoinBtn">Join Club</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Editorial Gallery Hero -->
+    <section class="vc-page-hero" aria-labelledby="gallery-hero-heading">
+      <div class="container vc-page-hero-inner">
+        <p class="vc-hero-eyebrow">F-7 Markaz, Islamabad · Visual Journal</p>
+        <h1 id="gallery-hero-heading" class="vc-page-hero-title">Inside The Velvet Cup</h1>
+        <p class="vc-page-hero-subtitle">
+          Step inside our sunlit reading corners, brass espresso bar, morning pastry counter, and lantern-lit evening patio. Filter by atmosphere, search moments, or bookmark your favourites.
+        </p>
+      </div>
+    </section>
+
+    <!-- Curated Cafe Moments Section -->
+    <section class="vc-section" aria-labelledby="gallery-grid-heading">
+      <div class="container">
+        <div class="mb-4">
+          <p class="vc-section-eyebrow">Curated Cafe Moments</p>
+          <h2 id="gallery-grid-heading" class="vc-section-title">Roastery &amp; Lounge Gallery</h2>
+          <p class="vc-section-lead">
+            Select a photograph to inspect it in fullscreen, or tap the bookmark icon to keep your favourite spaces saved on this device.
+          </p>
+        </div>
+
+        <!-- Category Filter Pills & Live Search Toolbar -->
+        <div class="vc-gallery-toolbar">
+          <div class="row g-3 align-items-center justify-content-between">
+            <div class="col-lg-8">
+              <div class="vc-filter-pills" id="galleryFilterGroup" role="group" aria-label="Filter gallery moments by category">
+                <button type="button" class="vc-filter-pill" data-category="All" aria-pressed="true">All</button>
+                <button type="button" class="vc-filter-pill" data-category="Cozy Lounge" aria-pressed="false">Cozy Lounge</button>
+                <button type="button" class="vc-filter-pill" data-category="Latte Art" aria-pressed="false">Latte Art</button>
+                <button type="button" class="vc-filter-pill" data-category="Roastery" aria-pressed="false">Roastery</button>
+                <button type="button" class="vc-filter-pill" data-category="Pastries" aria-pressed="false">Pastries</button>
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="vc-search-wrap">
+                <label for="gallerySearchInput" class="visually-hidden">Search gallery moments</label>
+                <svg class="vc-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input
+                  type="search"
+                  id="gallerySearchInput"
+                  class="vc-input vc-search-input"
+                  placeholder="Search lounge, espresso, pastries..."
+                  autocomplete="off"
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Photo Counter & Bookmark Summary -->
+        <div class="vc-gallery-status-bar">
+          <p id="galleryCounter" class="vc-gallery-counter" aria-live="polite">Showing 6 of 6 moments</p>
+          <p id="galleryBookmarksCount" class="vc-gallery-saved-note" aria-live="polite">0 bookmarked moments</p>
+        </div>
+
+        <!-- Dynamic Gallery Grid (1-col mobile, 3-col desktop) -->
+        <div id="galleryGrid" class="row g-4" aria-live="polite">
+          <!-- Gallery cards dynamically injected by assets/js/gallery.js -->
+        </div>
+
+        <!-- Clean Empty State -->
+        <div id="galleryEmptyState" class="vc-empty-state mt-2" hidden role="status" aria-live="polite">
+          <div class="vc-empty-state-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </div>
+          <h3 class="vc-serif h4 mb-2" style="color: var(--vc-espresso);">No moments match your filter</h3>
+          <p class="mb-3" style="color: var(--vc-muted); max-width: 42ch; margin-inline: auto;">
+            Try another search keyword or reset your category filter to explore all six curated moments at The Velvet Cup.
+          </p>
+          <button type="button" id="resetFiltersBtn" class="vc-btn vc-btn-espresso vc-btn-sm">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div id="lightboxBackdrop" class="vc-lightbox-backdrop" hidden>
+    <div
+      id="lightboxDialog"
+      class="vc-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightboxTitle"
+      aria-describedby="lightboxDesc"
+    >
+      <div class="vc-lightbox-topbar">
+        <span id="lightboxPosition" class="vc-lightbox-counter">Moment 1 of 6</span>
+        <button type="button" id="lightboxCloseBtn" class="vc-modal-close" aria-label="Close fullscreen gallery">&times;</button>
+      </div>
+
+      <div class="vc-lightbox-stage">
+        <button type="button" id="lightboxPrevBtn" class="vc-lightbox-nav vc-lightbox-nav--prev" aria-label="Previous gallery moment">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+
+        <img id="lightboxImage" class="vc-lightbox-img" src="" alt="">
+
+        <button type="button" id="lightboxNextBtn" class="vc-lightbox-nav vc-lightbox-nav--next" aria-label="Next gallery moment">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="vc-lightbox-details">
+        <span id="lightboxCategory" class="vc-lightbox-badge">Category</span>
+        <h3 id="lightboxTitle" class="vc-lightbox-title">Moment Title</h3>
+        <p id="lightboxDesc" class="vc-lightbox-desc"></p>
+
+        <div class="vc-lightbox-actions">
+          <button type="button" id="lightboxLikeBtn" class="vc-btn vc-btn-gold vc-btn-sm" aria-pressed="false">
+            Bookmark Moment
+          </button>
+          <span style="font-size: 0.82rem; color: rgba(247, 242, 235, 0.72);">
+            Tip: Use Left / Right arrow keys to browse, or Esc to close.
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bag Summary Modal (Shared Bag State) -->
+  <div id="bagModalBackdrop" class="vc-modal-backdrop" hidden>
+    <div
+      id="bagModal"
+      class="vc-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="bagModalTitle"
+    >
+      <div class="vc-modal-header">
+        <div>
+          <p class="vc-modal-eyebrow">Your Tasting Selection</p>
+          <h3 id="bagModalTitle" class="vc-modal-title">Coffee Bag</h3>
+        </div>
+        <button type="button" id="closeBagModal" class="vc-modal-close" aria-label="Close bag summary">&times;</button>
+      </div>
+
+      <div class="vc-modal-body">
+        <div id="bagEmptyState" class="text-center py-3">
+          <p class="mb-2" style="color: var(--vc-muted);">Your tasting bag is currently empty.</p>
+          <p class="mb-0" style="font-size: 0.85rem; color: var(--vc-muted);">Visit Home or Menu to customize a pour and add it here.</p>
+        </div>
+        <ul id="bagItemsList" class="vc-bag-list"></ul>
+      </div>
+
+      <div class="vc-modal-footer">
+        <div>
+          <span class="vc-total-label">Bag Subtotal</span>
+          <span id="bagSubtotalPrice" class="vc-total-price">Rs. 0</span>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="button" id="clearBagBtn" class="vc-btn vc-btn-outline-dark vc-btn-sm">Clear Bag</button>
+          <button type="button" id="doneBagBtn" class="vc-btn vc-btn-gold vc-btn-sm">Continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Toast Feedback -->
+  <div id="vcToast" class="vc-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Consistent Deep Espresso Footer -->
+  <footer class="vc-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <svg class="vc-brand-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="2" y="2" width="44" height="44" rx="12" fill="#261B15" stroke="#C89D66" stroke-width="2"/>
+              <path d="M13 18H31V25C31 30.5228 26.5228 35 21 35C16.0294 35 13 30.5228 13 25V18Z" stroke="#C89D66" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M31 20H34C35.6569 20 37 21.3431 37 23C37 24.6569 35.6569 26 34 26H31" stroke="#C89D66" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M17.5 21L22 29.5L26.5 21" stroke="#F7F2EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M11 38H33" stroke="#C89D66" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="vc-serif fs-4 fw-bold text-white">The Velvet Cup</span>
+          </div>
+          <p class="vc-footer-note mb-2">
+            Specialty espresso bar, single-origin roastery, and tasting loyalty club.
+          </p>
+          <p class="vc-footer-note mb-0" style="color: var(--vc-gold);">
+            F-7 Markaz, Islamabad · Open Daily 8 AM – 11 PM PKT
+          </p>
+        </div>
+
+        <div class="col-sm-6 col-lg-4">
+          <h3 class="vc-footer-title">Quick Links</h3>
+          <ul class="vc-footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="story.html">Our Story</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="rewards.html">Rewards</a></li>
+            <li><a href="reserve.html">Reserve</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+          <h3 class="vc-footer-title">Visit &amp; Club</h3>
+          <p class="vc-footer-note mb-2">F-7 Markaz, Islamabad</p>
+          <p class="vc-footer-note mb-3">Member Code: <strong style="color: var(--vc-gold);">VELVET15</strong></p>
+          <a href="../index.html#tasting-club" class="vc-btn vc-btn-gold vc-btn-sm">Join Club</a>
+        </div>
+      </div>
+
+      <div class="vc-footer-bottom">
+        <span>&copy; 2026 The Velvet Cup. All rights reserved.</span>
+        <span>Images generated with AI</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Page Script -->
+  <script src="../assets/js/gallery.js"></script>
+</body>
+</html>
