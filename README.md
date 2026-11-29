@@ -57,3 +57,9 @@ A multi-page specialty coffee house web application for **The Velvet Cup**, feat
 | Drink customize popup, gallery category buttons, fullscreen photo popup & coffee bean tabs | Interaction | Home, Gallery, Our Story | Areeba Riaz (`26i-3301`) |
 | Live Open/Closed shop hours, custom drink price, photo count & years since 2021 | Logic & Calculation | Home, Gallery, Our Story | Areeba Riaz (`26i-3301`) |
 | Mobile menu button, `Escape` key to close photo popup, image `alt` text & no-results message | Responsive & Accessible | All 3 Pages | Areeba Riaz (`26i-3301`) |
+| Data-driven customer reviews grid with star ratings and category/rating filter | Data & Display | `pages/reviews.html` | M. Khubaib (`26i-3181`) |
+| Contact Us form with live inline validation, email check, and `0 / 500` character counter | Forms & Input | `pages/contact-faq.html` | M. Khubaib (`26i-3181`) |
+| Persistent user-submitted reviews and contact inquiry submissions saved in `localStorage` | State & Memory | `pages/reviews.html`, `pages/contact-faq.html` | M. Khubaib (`26i-3181`) |
+| Interactive FAQ accordion with `aria-expanded` states and live keyword search filter | Interaction | `pages/contact-faq.html` | M. Khubaib (`26i-3181`) |
+| Real-time Open/Closed café status calculator and unique inquiry Reference ID generator (`VC-2026-XXXX`) | Logic & Calculation | `pages/location.html`, `pages/contact-faq.html` | M. Khubaib (`26i-3181`) |
+| Responsive desktop/mobile layouts, high-contrast active navbar pill, and accessible hero headings | Responsive & Accessible | `pages/reviews.html`, `pages/location.html`, `pages/contact-faq.html` | M. Khubaib (`26i-3181`) |
