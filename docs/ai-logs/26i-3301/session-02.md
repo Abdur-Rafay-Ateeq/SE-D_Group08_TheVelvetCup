@@ -1,6 +1,6 @@
 # Antigravity AI Session Log — Session 02 (Gallery Page)
 
-- **Student Name:** Aseeba Riaz
+- **Student Name:** Areeba Riaz
 - **Roll Number:** 26i-3301
 - **Section:** SE-D
 - **Group:** Group 08 — The Velvet Cup (Theme #22: Coffee shop with loyalty programme)
