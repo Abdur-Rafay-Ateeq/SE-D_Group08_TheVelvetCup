@@ -25,7 +25,7 @@
       id: "warm-lounge",
       title: "Warm Lounge",
       category: "Cozy Lounge",
-      image: "../assets/img/gallery-warm-lounge.jpg",
+      image: "../images/gallery-warm-lounge.jpg",
       alt: "Warm golden pendant lamps illuminating dark walnut tables, deep espresso banquettes, and steaming ceramic coffee cups inside The Velvet Cup lounge",
       caption: "Brass pendant lighting, deep espresso banquettes, and unhurried morning conversations beneath warm parchment stone walls.",
       timeTag: "Morning & Afternoon"
@@ -34,7 +34,7 @@
       id: "latte-art",
       title: "Latte Art",
       category: "Latte Art",
-      image: "../assets/img/gallery-latte-art.jpg",
+      image: "../images/gallery-latte-art.jpg",
       alt: "Barista pouring steamed microfoam from a brushed brass pitcher into a dark ceramic cup to form a crisp rosetta tulip",
       caption: "Micro-textured steamed farm milk folded over a double ristretto in crisp multi-petal rosetta and tulip pours.",
       timeTag: "Pulled to Order"
@@ -43,7 +43,7 @@
       id: "espresso-bar",
       title: "Espresso Bar",
       category: "Roastery",
-      image: "../assets/img/gallery-espresso-bar.jpg",
+      image: "../images/gallery-espresso-bar.jpg",
       alt: "Brass and matte-black multi-group espresso machine extracting tiger-striped shots beside glass jars of single-origin roasted beans",
       caption: "Our dual-boiler espresso station calibrated at 93°C with small-batch single-origin Arabica beans roasted every Tuesday.",
       timeTag: "House Roastery"
@@ -52,7 +52,7 @@
       id: "sofa-corner",
       title: "Sofa Corner",
       category: "Cozy Lounge",
-      image: "../assets/img/gallery-sofa-corner.jpg",
+      image: "../images/gallery-sofa-corner.jpg",
       alt: "Plush cognac leather sofa and parchment armchair beside a round brass table with a hardcover book and cappuccino near sunlit windows",
       caption: "A quiet reading alcove framed by sheer linen curtains, tufted leather seating, and soft afternoon light.",
       timeTag: "Quiet Reading"
@@ -61,7 +61,7 @@
       id: "daily-pastries",
       title: "Daily Pastries",
       category: "Pastries",
-      image: "../assets/img/gallery-daily-pastries.jpg",
+      image: "../images/gallery-daily-pastries.jpg",
       alt: "Golden laminated butter croissants, pistachio pain au chocolat, and cardamom knots displayed on ceramic platters at the pastry counter",
       caption: "Laminated French-butter croissants, pistachio pain au chocolat, and spiced cardamom knots baked fresh at 7:30 AM daily.",
       timeTag: "7:30 AM Bake"
@@ -70,7 +70,7 @@
       id: "evening-patio",
       title: "Evening Patio",
       category: "Cozy Lounge",
-      image: "../assets/img/gallery-evening-patio.jpg",
+      image: "../images/gallery-evening-patio.jpg",
       alt: "Twilight outdoor courtyard terrace strung with warm amber bistro lights, glowing brass table lanterns, jasmine planters, and cold brew glasses",
       caption: "Lantern-lit terrace tables in F-7 Markaz under amber string lights, paired with cold brews and evening espressos.",
       timeTag: "Dusk – 11 PM"
