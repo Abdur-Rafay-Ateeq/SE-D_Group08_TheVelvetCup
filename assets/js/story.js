@@ -63,7 +63,7 @@
       id: "hamza-tariq",
       name: "Hamza Tariq",
       role: "Head Roaster",
-      image: "../assets/img/team-hamza-tariq.jpg",
+      image: "../images/team-hamza-tariq.jpg",
       alt: "Head Roaster Hamza Tariq in a dark espresso canvas apron inspecting freshly roasted coffee beans in a brass sample scoop beside our drum roaster",
       bio: "Leads Tuesday small-batch drum roasting in F-7 Markaz, calibrating roast curves for clarity, sweetness, and zero harsh bitterness.",
       signature: "House Velvet Blend & Yirgacheffe Curve"
@@ -72,7 +72,7 @@
       id: "ayesha-noor",
       name: "Ayesha Noor",
       role: "Lead Barista",
-      image: "../assets/img/team-ayesha-noor.jpg",
+      image: "../images/team-ayesha-noor.jpg",
       alt: "Lead Barista Ayesha Noor pouring silky rosetta microfoam art from a brushed brass pitcher into a dark ceramic espresso cup",
       bio: "Calibrates daily 93°C espresso extractions, mentors our baristas in milk micro-texturing, and hosts Friday Velvet Tasting Club cuppings.",
       signature: "Velvet Latte & 18-Hour Gold Cold Brew"
@@ -81,7 +81,7 @@
       id: "zainab-malik",
       name: "Zainab Malik",
       role: "Pastry Chef",
-      image: "../assets/img/team-zainab-malik.jpg",
+      image: "../images/team-zainab-malik.jpg",
       alt: "Pastry Chef Zainab Malik in a warm parchment linen apron arranging flaky butter croissants and dark chocolate cardamom pastries on ceramic platters",
       bio: "Bakes laminated French-butter viennoiserie and spiced cocoa pastries at 7:30 AM daily, designed to pair with single-origin pours.",
       signature: "Cardamom Butter Knot & Pistachio Croissant"
