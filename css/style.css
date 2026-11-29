@@ -1,0 +1,755 @@
+/* ==========================================================================
+   The Velvet Cup — Shared Base Stylesheet
+   Scalable design tokens, layout primitives, and UI components for 15 pages
+   ========================================================================== */
+
+:root {
+  --bg: #faf6f0;
+  --surface: #ffffff;
+  --ink: #2c1e16;
+  --muted: #6e5a4f;
+  --accent: #6f4e37;
+  --gold: #c69c6d;
+  --border: #e5dacb;
+
+  /* Supporting semantic tokens */
+  --espresso: #231710;
+  --accent-hover: #5a3e2b;
+  --gold-soft: rgba(198, 156, 109, 0.16);
+  --shadow-sm: 0 2px 8px rgba(44, 30, 22, 0.06);
+  --shadow-md: 0 8px 24px rgba(44, 30, 22, 0.1);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+  --max-width: 1100px;
+  --transition: 0.2s ease;
+}
+
+/* --------------------------------------------------------------------------
+   1. Reset & Base Elements
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  margin-bottom: 0.75rem;
+}
+
+h2 {
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  margin-bottom: 0.65rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.45rem;
+}
+
+h4 {
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
+}
+
+p {
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. Layout Containers
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3.5rem;
+}
+
+.section {
+  margin-bottom: 3rem;
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+.section-header {
+  margin-bottom: 1.75rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.45rem;
+}
+
+.lead {
+  font-size: 1.08rem;
+  color: var(--muted);
+  max-width: 65ch;
+}
+
+/* --------------------------------------------------------------------------
+   3. Responsive Dark-Espresso Header & Navigation
+   -------------------------------------------------------------------------- */
+.site-header,
+header.site-header,
+body > header {
+  background: linear-gradient(135deg, var(--espresso) 0%, var(--ink) 100%);
+  color: var(--bg);
+  border-bottom: 2px solid var(--gold);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner,
+body > header > .container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--bg);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+
+.brand:hover {
+  color: var(--gold);
+}
+
+.brand-mark,
+.brand img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--gold);
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.brand:hover .brand-mark,
+.brand:hover img {
+  transform: scale(1.06) rotate(-3deg);
+  box-shadow: 0 0 0 3px rgba(198, 156, 109, 0.28);
+}
+
+.brand-tagline {
+  display: block;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.site-nav,
+header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+}
+
+.site-nav ul,
+header nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+}
+
+.site-nav a,
+header nav a {
+  position: relative;
+  display: inline-block;
+  padding: 0.42rem 0.78rem;
+  border-radius: var(--radius-sm);
+  color: rgba(250, 246, 240, 0.88);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.site-nav a::after,
+header nav a::after {
+  content: "";
+  position: absolute;
+  left: 0.78rem;
+  right: 0.78rem;
+  bottom: 0.22rem;
+  height: 1.5px;
+  background-color: var(--gold);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s ease;
+}
+
+.site-nav a:hover,
+header nav a:hover {
+  color: var(--surface);
+  background-color: rgba(198, 156, 109, 0.18);
+}
+
+.site-nav a:hover::after,
+header nav a:hover::after {
+  transform: scaleX(1);
+}
+
+.site-nav a.active,
+.site-nav a[aria-current="page"],
+header nav a.active,
+header nav a[aria-current="page"] {
+  color: var(--espresso);
+  background-color: var(--gold);
+  font-weight: 600;
+}
+
+.site-nav a.active::after,
+.site-nav a[aria-current="page"]::after,
+header nav a.active::after,
+header nav a[aria-current="page"]::after {
+  display: none;
+}
+
+/* Optional mobile menu toggle button for pages using JS */
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid rgba(198, 156, 109, 0.55);
+  color: var(--bg);
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.nav-toggle:hover {
+  background-color: rgba(198, 156, 109, 0.18);
+  border-color: var(--gold);
+}
+
+/* --------------------------------------------------------------------------
+   4. Page Hero Banner
+   -------------------------------------------------------------------------- */
+.page-hero {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  margin-bottom: 2.5rem;
+  box-shadow: var(--shadow-sm);
+  animation: velvetFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-hero--espresso {
+  background: linear-gradient(135deg, var(--ink) 0%, #3d2a1e 100%);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.page-hero--espresso h1,
+.page-hero--espresso h2 {
+  color: var(--bg);
+}
+
+.page-hero--espresso p {
+  color: rgba(250, 246, 240, 0.85);
+}
+
+/* --------------------------------------------------------------------------
+   5. Responsive Grids & Cards
+   -------------------------------------------------------------------------- */
+.grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.grid-2 {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-3 {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(44, 30, 22, 0.12), 0 0 0 1px rgba(198, 156, 109, 0.35);
+  border-color: var(--gold);
+}
+
+.card-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg);
+}
+
+.card-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.card-title {
+  margin-bottom: 0;
+}
+
+.card-meta,
+.price {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.card-actions {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--gold-soft);
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   6. Reusable Buttons
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.68rem 1.3rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color var(--transition), color var(--transition),
+    border-color var(--transition), box-shadow var(--transition),
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--surface);
+  border-color: var(--accent);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--surface);
+  box-shadow: 0 6px 16px rgba(44, 30, 22, 0.22);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--gold-soft);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+.btn-gold {
+  background-color: var(--gold);
+  color: var(--espresso);
+  border-color: var(--gold);
+}
+
+.btn-gold:hover {
+  background-color: #b58958;
+  border-color: #b58958;
+  color: var(--espresso);
+  box-shadow: 0 6px 18px rgba(198, 156, 109, 0.32);
+}
+
+.btn.is-added {
+  background-color: var(--espresso);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.btn-sm {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   7. Forms & Inputs (Orders, Reservations, Contact, Newsletter)
+   -------------------------------------------------------------------------- */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+input[type="search"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--gold-soft);
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* --------------------------------------------------------------------------
+   8. Subtle Footer
+   -------------------------------------------------------------------------- */
+.site-footer,
+footer.site-footer,
+body > footer {
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.footer-inner,
+body > footer > .container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  list-style: none;
+}
+
+.footer-links a,
+footer a {
+  color: var(--muted);
+}
+
+.footer-links a:hover,
+footer a:hover {
+  color: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   9. Animations, Responsive Breakpoints & Accessibility
+   -------------------------------------------------------------------------- */
+@keyframes velvetFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes velvetNavSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes velvetCartPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.35);
+    color: var(--gold);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+[data-cart-count] {
+  display: inline-block;
+}
+
+.cart-pop {
+  animation: velvetCartPop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-pending.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .header-inner,
+  body > header > .container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .site-nav,
+  header nav {
+    width: 100%;
+  }
+
+  .site-nav.has-nav-toggle.is-open,
+  header nav.has-nav-toggle.is-open {
+    animation: velvetNavSlide 0.22s ease-out both;
+  }
+
+  .site-nav.has-nav-toggle ul,
+  header nav.has-nav-toggle ul {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(198, 156, 109, 0.25);
+  }
+
+  .site-nav.has-nav-toggle a,
+  header nav.has-nav-toggle a {
+    width: 100%;
+  }
+
+  .site-nav a::after,
+  header nav a::after {
+    display: none;
+  }
+
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  main {
+    padding: 1.75rem 1rem 2.5rem;
+  }
+
+  .footer-inner,
+  body > footer > .container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-pending {
+    opacity: 1;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
