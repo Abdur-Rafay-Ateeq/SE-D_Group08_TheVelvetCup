@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Our Craft &amp; Story at The Velvet Cup — Small-batch roasting in F-7 Markaz, Islamabad since 2021. Explore single-origin beans and meet our craftspeople.">
+  <title>Our Story | The Velvet Cup — Specialty Coffee &amp; Tasting Club</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Brand Stylesheet -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="vc-skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Navigation Header -->
+  <header class="vc-header">
+    <div class="container">
+      <nav class="vc-navbar" aria-label="Primary navigation">
+        <a class="vc-brand" href="../index.html">
+          <svg class="vc-brand-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="44" height="44" rx="12" fill="#1A120E" stroke="#C89D66" stroke-width="2"/>
+            <path d="M13 18H31V25C31 30.5228 26.5228 35 21 35C16.0294 35 13 30.5228 13 25V18Z" stroke="#C89D66" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M31 20H34C35.6569 20 37 21.3431 37 23C37 24.6569 35.6569 26 34 26H31" stroke="#C89D66" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M17.5 21L22 29.5L26.5 21" stroke="#F7F2EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11 38H33" stroke="#C89D66" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="vc-brand-text">
+            <span class="vc-brand-name">The Velvet Cup</span>
+            <span class="vc-brand-tagline">Islamabad Roastery</span>
+          </span>
+        </a>
+
+        <ul class="vc-nav-links">
+          <li><a class="vc-nav-link" href="../index.html">Home</a></li>
+          <li><a class="vc-nav-link active" href="story.html" aria-current="page">Our Story</a></li>
+          <li><a class="vc-nav-link" href="gallery.html">Gallery</a></li>
+          <li><a class="vc-nav-link" href="menu.html">Menu</a></li>
+          <li><a class="vc-nav-link" href="rewards.html">Rewards</a></li>
+          <li><a class="vc-nav-link" href="reserve.html">Reserve</a></li>
+          <li><a class="vc-nav-link" href="contact.html">Contact</a></li>
+        </ul>
+
+        <div class="vc-nav-actions">
+          <button type="button" id="bagButton" class="vc-bag-btn" aria-label="View bag, 0 items">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span class="d-none d-sm-inline">Bag</span>
+            <span id="bagCountBadge" class="vc-bag-count">0</span>
+          </button>
+
+          <a href="../index.html#tasting-club" class="vc-btn vc-btn-gold vc-btn-sm vc-btn-join-nav">Join Club</a>
+
+          <button type="button" id="mobileMenuToggle" class="vc-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNavMenu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Responsive Mobile Menu -->
+      <div id="mobileNavMenu" class="vc-mobile-menu" hidden>
+        <ul class="vc-mobile-links">
+          <li><a class="vc-nav-link" href="../index.html">Home</a></li>
+          <li><a class="vc-nav-link active" href="story.html" aria-current="page">Our Story</a></li>
+          <li><a class="vc-nav-link" href="gallery.html">Gallery</a></li>
+          <li><a class="vc-nav-link" href="menu.html">Menu</a></li>
+          <li><a class="vc-nav-link" href="rewards.html">Rewards</a></li>
+          <li><a class="vc-nav-link" href="reserve.html">Reserve</a></li>
+          <li><a class="vc-nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <a href="../index.html#tasting-club" class="vc-btn vc-btn-gold w-100" id="mobileJoinBtn">Join Club</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Heritage Hero & Dynamic Counter -->
+    <section class="vc-page-hero" aria-labelledby="story-hero-heading">
+      <div class="container vc-page-hero-inner">
+        <div class="row align-items-end g-4">
+          <div class="col-lg-8">
+            <p class="vc-hero-eyebrow">F-7 Markaz, Islamabad · Founded 2021</p>
+            <h1 id="story-hero-heading" class="vc-page-hero-title">Our Craft &amp; Story</h1>
+            <p class="vc-page-hero-subtitle">
+              Small-batch roasting in F-7 Markaz since 2021 — marking <strong id="heroYearsText" style="color: var(--vc-gold);">5 years</strong> of unhurried drum roasting, velvety microfoam, and single-origin pours tailored for Islamabad's coffee community.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="#origins-explorer" class="vc-btn vc-btn-gold vc-btn-sm">Explore Bean Origins</a>
+          </div>
+        </div>
+
+        <div class="vc-story-stats mt-4 pt-2" aria-label="Roastery heritage statistics">
+          <div class="vc-story-stat-card">
+            <span id="yearsOfCraftStat" class="vc-story-stat-value">5</span>
+            <span class="vc-story-stat-label">Years of Craft</span>
+          </div>
+          <div class="vc-story-stat-card">
+            <span class="vc-story-stat-value">2021</span>
+            <span class="vc-story-stat-label">Small-Batch Since</span>
+          </div>
+          <div class="vc-story-stat-card">
+            <span class="vc-story-stat-value">3 Origins</span>
+            <span class="vc-story-stat-label">Single-Origin Lots</span>
+          </div>
+          <div class="vc-story-stat-card">
+            <span class="vc-story-stat-value">93&deg;C</span>
+            <span class="vc-story-stat-label">Espresso Calibration</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Heritage Overview -->
+    <section class="vc-section" aria-labelledby="heritage-philosophy-heading">
+      <div class="container">
+        <div class="vc-heritage-card">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+              <p class="vc-section-eyebrow">From Green Bean to Velvet Crema</p>
+              <h2 id="heritage-philosophy-heading" class="vc-section-title">Crafted Slow in the Capital</h2>
+              <p class="mb-3" style="color: var(--vc-muted);">
+                What started as a 12-kilogram cast-iron drum roaster tucked off Jinnah Super in F-7 Markaz has grown into Islamabad's dedicated lounge for slow-roasted espresso and evening tasting flights. Every Tuesday morning, we roast high-altitude Arabica micro-lots in small batches so each pour keeps its floral aromatics and silky cocoa body.
+              </p>
+              <p class="mb-0" style="color: var(--vc-muted);">
+                Through the Velvet Tasting Club, regulars gather every Friday for blind cuppings, seasonal roast previews, and curated pastry pairings baked at dawn.
+              </p>
+            </div>
+            <div class="col-lg-5">
+              <div class="d-flex flex-column gap-3">
+                <div class="vc-origin-spec-box">
+                  <span class="vc-origin-spec-label">Roast Rhythm</span>
+                  <span class="vc-origin-spec-value">Fresh Small Batches Every Tuesday</span>
+                </div>
+                <div class="vc-origin-spec-box">
+                  <span class="vc-origin-spec-label">Tasting Room</span>
+                  <span class="vc-origin-spec-value">F-7 Markaz, Islamabad · 8 AM – 11 PM</span>
+                </div>
+                <div class="d-flex flex-wrap gap-2 pt-1">
+                  <a href="gallery.html" class="vc-btn vc-btn-espresso vc-btn-sm">Tour Our Lounge</a>
+                  <a href="menu.html" class="vc-btn vc-btn-outline-dark vc-btn-sm">View Full Menu</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Bean Origins Explorer -->
+    <section id="origins-explorer" class="vc-section vc-section-alt" aria-labelledby="origins-heading">
+      <div class="container">
+        <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3 mb-4">
+          <div>
+            <p class="vc-section-eyebrow">Interactive Roastery Archive</p>
+            <h2 id="origins-heading" class="vc-section-title">Bean Origins Explorer</h2>
+            <p class="vc-section-lead">
+              Choose a single-origin harvest to inspect its roast level, growing altitude, processing method, and tasting notes. Your selection stays saved on this device.
+            </p>
+          </div>
+
+          <div
+            id="originSelectorGroup"
+            class="vc-filter-pills"
+            role="group"
+            aria-label="Single-origin bean selector"
+          >
+            <!-- Selector pills are dynamically rendered by assets/js/story.js -->
+          </div>
+        </div>
+
+        <article id="originDetailPanel" class="vc-origin-panel" aria-live="polite">
+          <div class="row g-0">
+            <div class="col-lg-5">
+              <aside class="vc-origin-summary" aria-label="Selected bean origin story">
+                <div>
+                  <span id="originRegionBadge" class="vc-origin-region">East Africa · Guji &amp; Yirgacheffe</span>
+                  <h3 id="originTitle" class="vc-origin-title">Ethiopia Yirgacheffe</h3>
+                  <p id="originStory" class="vc-origin-story"></p>
+                </div>
+
+                <div class="pt-3" style="border-top: 1px solid rgba(247, 242, 235, 0.14);">
+                  <span id="originSavedStatus" class="vc-origin-saved-badge">
+                    &#10003; Preferred Origin Saved to Device
+                  </span>
+                </div>
+              </aside>
+            </div>
+
+            <div class="col-lg-7">
+              <div class="vc-origin-details">
+                <div class="vc-origin-spec-grid">
+                  <div class="vc-origin-spec-box">
+                    <span class="vc-origin-spec-label">Roast Level</span>
+                    <span id="originRoastLevel" class="vc-origin-spec-value">Light-Medium</span>
+                  </div>
+                  <div class="vc-origin-spec-box">
+                    <span class="vc-origin-spec-label">Altitude</span>
+                    <span id="originAltitude" class="vc-origin-spec-value">1,950 – 2,200 m</span>
+                  </div>
+                  <div class="vc-origin-spec-box">
+                    <span class="vc-origin-spec-label">Processing Method</span>
+                    <span id="originProcessMethod" class="vc-origin-spec-value">Washed Sun-Dried</span>
+                  </div>
+                </div>
+
+                <div class="vc-tasting-box">
+                  <span class="vc-origin-spec-label">Tasting Notes</span>
+                  <p id="originTastingLine" class="vc-tasting-line">Jasmine &middot; Cocoa &middot; Velvet Crema</p>
+                  <ul id="originTastingTags" class="vc-tag-list mb-0" aria-label="Selected origin flavor tags">
+                    <!-- Flavor tags injected dynamically -->
+                  </ul>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-1">
+                  <p id="originBrewNote" class="mb-0" style="font-size: 0.9rem; color: var(--vc-muted);">
+                    Recommended brew: Hand-poured V60 or double ristretto Velvet Latte.
+                  </p>
+                  <a href="../index.html#tasting-club" class="vc-btn vc-btn-gold vc-btn-sm">Taste at Friday Cupping</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Meet Our Craftspeople (Dynamically Rendered from JS Array) -->
+    <section id="craftspeople" class="vc-section" aria-labelledby="craftspeople-heading">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4 pb-2">
+          <div>
+            <p class="vc-section-eyebrow">The Artisans Behind Every Cup</p>
+            <h2 id="craftspeople-heading" class="vc-section-title">Meet Our Craftspeople</h2>
+            <p class="vc-section-lead">
+              From drum roast profiles to espresso calibration and morning viennoiserie, meet the team shaping The Velvet Cup in Islamabad.
+            </p>
+          </div>
+          <a href="reserve.html" class="vc-btn vc-btn-outline-dark vc-btn-sm align-self-start align-self-md-end">Book a Tasting Table</a>
+        </div>
+
+        <div id="craftspeopleGrid" class="row g-4" aria-live="polite">
+          <!-- Team cards dynamically injected by assets/js/story.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bag Summary Modal (Shared Bag State) -->
+  <div id="bagModalBackdrop" class="vc-modal-backdrop" hidden>
+    <div
+      id="bagModal"
+      class="vc-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="bagModalTitle"
+    >
+      <div class="vc-modal-header">
+        <div>
+          <p class="vc-modal-eyebrow">Your Tasting Selection</p>
+          <h3 id="bagModalTitle" class="vc-modal-title">Coffee Bag</h3>
+        </div>
+        <button type="button" id="closeBagModal" class="vc-modal-close" aria-label="Close bag summary">&times;</button>
+      </div>
+
+      <div class="vc-modal-body">
+        <div id="bagEmptyState" class="text-center py-3">
+          <p class="mb-2" style="color: var(--vc-muted);">Your tasting bag is currently empty.</p>
+          <p class="mb-0" style="font-size: 0.85rem; color: var(--vc-muted);">Visit Home or Menu to customize a pour and add it here.</p>
+        </div>
+        <ul id="bagItemsList" class="vc-bag-list"></ul>
+      </div>
+
+      <div class="vc-modal-footer">
+        <div>
+          <span class="vc-total-label">Bag Subtotal</span>
+          <span id="bagSubtotalPrice" class="vc-total-price">Rs. 0</span>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="button" id="clearBagBtn" class="vc-btn vc-btn-outline-dark vc-btn-sm">Clear Bag</button>
+          <button type="button" id="doneBagBtn" class="vc-btn vc-btn-gold vc-btn-sm">Continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Toast Feedback -->
+  <div id="vcToast" class="vc-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Consistent Deep Espresso Footer -->
+  <footer class="vc-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <svg class="vc-brand-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="2" y="2" width="44" height="44" rx="12" fill="#261B15" stroke="#C89D66" stroke-width="2"/>
+              <path d="M13 18H31V25C31 30.5228 26.5228 35 21 35C16.0294 35 13 30.5228 13 25V18Z" stroke="#C89D66" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M31 20H34C35.6569 20 37 21.3431 37 23C37 24.6569 35.6569 26 34 26H31" stroke="#C89D66" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M17.5 21L22 29.5L26.5 21" stroke="#F7F2EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M11 38H33" stroke="#C89D66" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="vc-serif fs-4 fw-bold text-white">The Velvet Cup</span>
+          </div>
+          <p class="vc-footer-note mb-2">
+            Specialty espresso bar, single-origin roastery, and tasting loyalty club.
+          </p>
+          <p class="vc-footer-note mb-0" style="color: var(--vc-gold);">
+            F-7 Markaz, Islamabad · Open Daily 8 AM – 11 PM PKT
+          </p>
+        </div>
+
+        <div class="col-sm-6 col-lg-4">
+          <h3 class="vc-footer-title">Quick Links</h3>
+          <ul class="vc-footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="story.html">Our Story</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="rewards.html">Rewards</a></li>
+            <li><a href="reserve.html">Reserve</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+          <h3 class="vc-footer-title">Visit &amp; Club</h3>
+          <p class="vc-footer-note mb-2">F-7 Markaz, Islamabad</p>
+          <p class="vc-footer-note mb-3">Member Code: <strong style="color: var(--vc-gold);">VELVET15</strong></p>
+          <a href="../index.html#tasting-club" class="vc-btn vc-btn-gold vc-btn-sm">Join Club</a>
+        </div>
+      </div>
+
+      <div class="vc-footer-bottom">
+        <span>&copy; 2026 The Velvet Cup. All rights reserved.</span>
+        <span>Images on this website were generated using AI (Antigravity)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Page Script -->
+  <script src="../assets/js/story.js"></script>
+</body>
+</html>
