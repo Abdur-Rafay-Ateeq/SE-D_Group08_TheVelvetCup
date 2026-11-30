@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -80,7 +80,7 @@
             <div class="vc-hero-meta">
               <div>
                 <span class="vc-meta-label">Daily Hours (PKT)</span>
-                <span class="vc-meta-value">8:00 AM – 11:00 PM</span>
+                <span class="vc-meta-value">Mon–Fri: 8 AM–11:30 PM · Sat–Sun: 8 AM–2 AM</span>
               </div>
               <div>
                 <span class="vc-meta-label">Loyalty Privilege</span>
@@ -376,7 +376,7 @@
             Specialty espresso bar, single-origin roastery, and tasting loyalty club.
           </p>
           <p class="vc-footer-note mb-0" style="color: var(--vc-gold);">
-            F-7 Markaz, Islamabad · Open Daily 8 AM – 11 PM PKT
+            F-7 Markaz, Islamabad · Mon–Fri: 8 AM – 11:30 PM · Sat–Sun: 8 AM – 2:00 AM (PKT)
           </p>
         </div>
 
@@ -434,13 +434,13 @@
 
         if (isOvernightWeekend) {
           isOpen = true;
-          statusMsg = "Open Now � Closes at 2:00 AM";
+          statusMsg = "Open Now � Closes at 2:00 AM";
         } else if (mins >= 8 * 60 && mins < closeMin) {
           isOpen = true;
-          statusMsg = "Open Now � Closes at " + closeLabel;
+          statusMsg = "Open Now � Closes at " + closeLabel;
         } else {
           isOpen = false;
-          statusMsg = "Closed � Opens at 8:00 AM";
+          statusMsg = "Closed � Opens at 8:00 AM";
         }
 
         dot.classList.toggle("is-open", isOpen);
