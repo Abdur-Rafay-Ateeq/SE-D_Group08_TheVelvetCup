@@ -27,9 +27,16 @@
   margin-right: auto !important;
 }
 
-.site-header .brand-mark {
+.site-header .brand-mark,
+.site-header .brand img,
+.site-header img {
   width: 40px !important;
   height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  max-width: 40px !important;
+  max-height: 40px !important;
+  flex: 0 0 40px !important;
   object-fit: cover !important;
   border-radius: 50% !important;
   border: 1.5px solid #c69c6d !important;
@@ -60,6 +67,7 @@
   border: 1px solid rgba(198, 156, 109, 0.45) !important;
   border-radius: 8px !important;
   cursor: pointer !important;
+  flex-shrink: 0 !important;
 }
 
 .site-header .vc-hamburger span {
@@ -80,6 +88,7 @@
   color: #1a120e !important;
   font-weight: 700 !important;
   text-decoration: none !important;
+  flex-shrink: 0 !important;
 }
 
 /* Navigation Drawer (#vc-nav-drawer) */
