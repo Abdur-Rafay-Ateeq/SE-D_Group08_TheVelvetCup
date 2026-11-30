@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -17,13 +17,168 @@
   <!-- Brand Stylesheet -->
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../css/animations.css" />
+
+  <style>
+    .site-header {
+      background: linear-gradient(135deg, #231710 0%, #2c1e16 100%);
+      border-bottom: 2px solid #c69c6d;
+      position: sticky;
+      top: 0;
+      z-index: 1030;
+    }
+
+    .site-header .header-inner {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+    }
+
+    .site-header .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-right: auto;
+      text-decoration: none;
+    }
+
+    .site-header img.brand-mark,
+    header .brand-mark,
+    .header-inner img {
+      width: 38px !important;
+      height: 38px !important;
+      min-width: 38px !important;
+      min-height: 38px !important;
+      max-width: 38px !important;
+      max-height: 38px !important;
+      border-radius: 50% !important;
+      object-fit: cover !important;
+      border: 1.5px solid #c69c6d !important;
+      flex: 0 0 38px !important;
+    }
+
+    .vc-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 11, 7, 0.6);
+      z-index: 1040;
+    }
+
+    .vc-nav-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 280px;
+      max-width: 85vw;
+      height: 100vh;
+      background: #231710;
+      color: #f7f2eb;
+      border-right: 2px solid #c69c6d;
+      z-index: 1050;
+      padding: 1.25rem;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      overflow-y: auto;
+    }
+
+    .vc-nav-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .vc-nav-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid rgba(198, 156, 109, 0.3);
+    }
+
+    .vc-nav-drawer-title {
+      margin: 0;
+      font-size: 1.05rem;
+      color: #f7f2eb;
+    }
+
+    .vc-nav-drawer-close {
+      background: transparent;
+      color: #f7f2eb;
+      border: 1px solid rgba(198, 156, 109, 0.5);
+      border-radius: 6px;
+      width: 32px;
+      height: 32px;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .vc-nav-drawer-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .vc-nav-drawer-list a {
+      display: block;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      color: #f7f2eb;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .vc-nav-drawer-list a:hover,
+    .vc-nav-drawer-list a:focus-visible {
+      background: rgba(198, 156, 109, 0.18);
+      color: #f3d2a6;
+    }
+
+    .vc-gallery-toolbar {
+      background: var(--vc-surface, #ffffff);
+      border: 1px solid var(--vc-border, #e5dacb);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .vc-filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .vc-gallery-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      margin-bottom: 1.25rem;
+      padding: 0.25rem 0.15rem;
+    }
+
+    .vc-gallery-counter,
+    .vc-gallery-saved-note {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--vc-muted, #6e5a4f);
+    }
+  </style>
 </head>
 <body>
   <a class="vc-skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Top Navigation Header -->
-  <header class="site-header" style="background: linear-gradient(135deg, #231710 0%, #2c1e16 100%); border-bottom: 2px solid #c69c6d; position: sticky; top: 0; z-index: 100;">
-    <div class="header-inner" style="display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 0.85rem; max-width: 1100px; margin: 0 auto; padding: 0.9rem 1.25rem;">
+  <header class="site-header">
+    <div class="header-inner">
       <button
         type="button"
         class="vc-hamburger"
@@ -37,6 +192,8 @@
         <img
           class="brand-mark"
           src="../images/logo.jpg"
+          width="38"
+          height="38"
           alt="The Velvet Cup logo"
         />
         <span>
@@ -54,6 +211,31 @@
       </a>
     </div>
   </header>
+
+  <!-- Slide-Out Navigation Drawer -->
+  <div id="vc-drawer-backdrop" class="vc-drawer-backdrop" hidden></div>
+  <nav id="vc-nav-drawer" class="vc-nav-drawer" aria-label="Main Navigation" aria-hidden="true">
+    <div class="vc-nav-drawer-header">
+      <h2 class="vc-nav-drawer-title">The Velvet Cup</h2>
+      <button type="button" id="vc-drawer-close" class="vc-nav-drawer-close" aria-label="Close navigation menu">&times;</button>
+    </div>
+    <ul class="vc-nav-drawer-list">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="story.html">Our Story</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="customizer.html">Customizer</a></li>
+      <li><a href="bag.html">Order Bag</a></li>
+      <li><a href="order-tracking.html">Order Tracking</a></li>
+      <li><a href="reward-hub.html">Reward Hub</a></li>
+      <li><a href="redeem-perks.html">Redeem Perks</a></li>
+      <li><a href="subscription.html">Subscription</a></li>
+      <li><a href="reserve.html">Reserve a Table</a></li>
+      <li><a href="reviews.html">Reviews</a></li>
+      <li><a href="account.html">Account</a></li>
+      <li><a href="contact-faq.html">Contact &amp; FAQ</a></li>
+    </ul>
+  </nav>
 
   <main id="main-content">
     <!-- Editorial Gallery Hero -->
@@ -283,5 +465,51 @@
   <script src="../assets/js/gallery.js"></script>
   <script src="../js/app.js" defer></script>
   <script src="../js/animations.js" defer></script>
+  <script>
+    (function () {
+      const logoImg = document.querySelector("header img.brand-mark");
+      if (logoImg) {
+        logoImg.style.setProperty("width", "38px", "important");
+        logoImg.style.setProperty("height", "38px", "important");
+        logoImg.style.setProperty("max-width", "38px", "important");
+        logoImg.style.setProperty("max-height", "38px", "important");
+      }
+
+      const hamburger = document.querySelector(".vc-hamburger");
+      const drawer = document.getElementById("vc-nav-drawer");
+      const backdrop = document.getElementById("vc-drawer-backdrop");
+      const closeBtn = document.getElementById("vc-drawer-close");
+
+      function setDrawerOpen(open) {
+        if (!drawer || !backdrop || !hamburger) return;
+        drawer.classList.toggle("is-open", open);
+        drawer.setAttribute("aria-hidden", String(!open));
+        backdrop.hidden = !open;
+        hamburger.setAttribute("aria-expanded", String(open));
+      }
+
+      if (hamburger) {
+        hamburger.addEventListener("click", function () {
+          const isOpen = drawer && drawer.classList.contains("is-open");
+          setDrawerOpen(!isOpen);
+        });
+      }
+      if (closeBtn) {
+        closeBtn.addEventListener("click", function () {
+          setDrawerOpen(false);
+        });
+      }
+      if (backdrop) {
+        backdrop.addEventListener("click", function () {
+          setDrawerOpen(false);
+        });
+      }
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && drawer && drawer.classList.contains("is-open")) {
+          setDrawerOpen(false);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
