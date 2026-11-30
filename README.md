@@ -73,3 +73,11 @@ A multi-page specialty coffee house web application for **The Velvet Cup**, feat
 | Interactive FAQ accordion with `aria-expanded` states and live keyword search filter | Interaction | `pages/contact-faq.html` | M. Khubaib (`26i-3181`) |
 | Real-time Open/Closed café status calculator and unique inquiry Reference ID generator (`VC-2026-XXXX`) | Logic & Calculation | `pages/location.html`, `pages/contact-faq.html` | M. Khubaib (`26i-3181`) |
 | Responsive desktop/mobile layouts, high-contrast active navbar pill, and accessible hero headings | Responsive & Accessible | `pages/reviews.html`, `pages/location.html`, `pages/contact-faq.html` | M. Khubaib (`26i-3181`) |
+Real-time / step-by-step order preparation and delivery status tracker display | Data & Display | `pages/order-tracking.html` | M Awais Haider (26i-3192) |
+| Velvet Rewards loyalty perks catalog showing point thresholds and reward descriptions | Data & Display | `pages/redeem-perks.html` | M Awais Haider (26i-3192) |
+| Table / café seating reservation form with guest count, date, time slot, and seating preference inputs | Forms & Input | `pages/reserve.html` | M Awais Haider (26i-3192) |
+| Order ID lookup / tracking search input to check active and past orders | Forms & Input | `pages/order-tracking.html` | M Awais Haider (26i-3192) |
+| Persistent order history status, redeemed perk vouchers, and table bookings synced via `localStorage` | State & Memory | `pages/order-tracking.html`, `pages/redeem-perks.html`, `pages/reserve.html` | M Awais Haider (26i-3192) |
+| Interactive perk claim buttons, reward confirmation feedback, and reservation confirmation summary | Interaction | `pages/redeem-perks.html`, `pages/reserve.html` | M Awais Haider (26i-3192) |
+| Automatic Velvet Points balance validation and deduction upon redeeming a reward perk | Logic & Calculation | `pages/redeem-perks.html` | M Awais Haider (26i-3192) |
+| Responsive mobile-friendly layouts and accessible form controls across tracking, rewards, and booking pages | Responsive & Accessible | `pages/order-tracking.html`, `pages/redeem-perks.html`, `pages/reserve.html` | M Awais Haider (26i-3192) |
