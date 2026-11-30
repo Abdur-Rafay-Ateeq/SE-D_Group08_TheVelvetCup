@@ -1,0 +1,140 @@
+I am building "The Velvet Cup" coffee shop website. My 3 pages are in the attached prototype: Order Tracking, Reward Hub, Redeem Perks. Use the attached style code. Give me a separate complete file for each page: order-tracking.html, reward-hub.html, redeem-perks.html, plus one shared style.css and script.js. Requirements: same navigation on all pages with working links, responsive for desktop and mobile, no broken links or images, features data-driven (not hardcoded) with points, order status and vouchers stored in localStorage, an error message when points are not enough, and simple comments in the code so I can explain it.
+
+I have created the five files for The Velvet Cup (order-tracking.html, reward-hub.html, redeem-perks.html, style.css, and script.js) and launched the verification script to check all links, element IDs, and JavaScript syntax. Waiting for the check to complete.
+
+I have created the five files for The Velvet Cup in C:\Users\SaqibSial\.gemini\antigravity\scratch\the-velvet-cup (you can set this folder as your active workspace to preview and manage the project):
+
+Created Files
+
+  
+order-tracking.html — Page 1: Order Tracking
+  
+  
+
+  
+Displays active orders (#VC-104, #VC-103) loaded from localStorage, with an order selector, Order ID lookup form, and a + Place Demo Order button.
+
+  
+Renders the 3-stage progress stepper (Received → Brewing → Ready) with Advance Status / Reset to Received controls saved to localStorage.
+
+  
+Dynamically renders the Item Summary (items, subtotal, 16% GST, total in PKR, points earned) alongside the Pickup Location card with an embedded SVG map and an expandable Need Help? support panel.
+
+  
+
+  
+reward-hub.html — Page 2: Reward Hub
+  
+  
+
+  
+Includes Sign In / Sign Out switching, a live points balance (450 Velvet Points by default), and a 4-tier progress tracker (Bronze, Silver, Gold, Velvet Black) computed from points.
+
+  
+Renders the 8-Cup Stamp Card (6/8 filled initially, "2 more cups = Free Drink!") with a + Collect Stamp (+25 pts) button that unlocks a free drink voucher at 8 stamps, plus a Reset Demo Data button and a data-driven Recent Activity feed.
+
+  
+
+  
+redeem-perks.html — Page 3: Redeem Perks
+  
+  
+
+  
+Implements the full mobile/desktop flow from your prototype: logged-out Sign In to Redeem form, category/points filter pills (All, Under 200 pts, Drinks, Pastries, Merch), data-driven perk cards with embedded SVG artwork, and the My Vouchers list (#my-vouchers) with active/used toggles.
+
+  
+Insufficient Points Error: Clicking Redeem on a perk above your balance (such as the 600 pts Velvet Ceramic Mug when at 450 pts) keeps your balance unchanged and displays an accessible error banner stating your current points, required points, and shortfall (150 more pts needed).
+
+  
+Successful Redemption: Redeeming an affordable perk (such as the 300 pts Signature Velvet Latte) deducts points, saves the voucher code (VELVET300) to localStorage, and shows the confirmation banner with the updated balance.
+
+  
+
+  
+style.css — Preserves your base design tokens, typography, header, cards, buttons, and forms, and adds responsive styles for the steppers, stamp card, filter pills, alert banners, and mobile navigation (<= 768px / <= 900px).
+
+  
+script.js — Preserves VelvetApp cart/account helpers and adds the data catalog (PERKS_CATALOG, REWARD_TIERS, ORDER_STAGES), localStorage persistence (velvetCup_account, velvetCup_orders, velvetCup_vouchers, velvetCup_stamps, velvetCup_activity), inline SVG data-URI images (so no images break offline), and simple comments throughout.
+
+  
+Verification Notes
+
+  
+node --check on script.js passed with exit code 0.
+
+  
+All shared headers, footers, navigation links (order-tracking.html, reward-hub.html, redeem-perks.html, redeem-perks.html#my-vouchers), and embedded SVG assets were checked in the HTML files so there are no broken links or missing images.
+
+  
+Note: The automated Node DOM/logic test run after the final HTML comment fix was not executed because command permission was declined, so please open order-tracking.html in a browser to test the interactive flows end to end.
+
+  
+i have a collected user feeback they have said you have to make the pictures of things more clear anf silver gold should be filled so new file with these changes
+
+I have updated the files in C:\Users\SaqibSial\.gemini\antigravity\scratch\the-velvet-cup based on your user feedback:
+
+What Changed
+
+  
+
+  
+
+Clearer, Detailed Pictures (script.js, order-tracking.html, style.css)
+
+
+  
+
+  
+Rebuilt all perk illustrations in PERK_ART inside script.js (400×300 viewBox, matching the updated 4 / 3 .card-media ratio in style.css) using layered gradients, drop shadows, plates/saucers, latte foam art, flaky croissant folds, icing glaze, ice cubes with whipped cream, embossed stoneware mug, and a gift box (giftbox)—still stored as self-contained inline SVG data URIs so no external image links can break.
+
+  
+Upgraded the pickup location SVG map in order-tracking.html with labeled streets, Gulberg Park, storefront detail, and a PICKUP SHELF B map pin.
+
+  
+
+  
+
+  
+
+  
+
+Bronze, Silver, and Gold Tiers Filled (script.js, style.css, reward-hub.html, redeem-perks.html)
+
+
+  
+
+  
+Updated DEFAULT_ACCOUNT.velvetPoints in script.js to 1450 (matching the Velvet Gold Member — 1,450 Velvet Points state in your prototype) and added CURRENT_DATA_VERSION = "2" in ensureSeededData() so browsers with earlier localStorage data automatically refresh to 1,450 points on next load.
+
+  
+Styled .step-item.is-complete and .step-item.is-current in style.css with solid gold-gradient fills and filled dots (while locked Velvet Black remains dashed/unfilled), so Bronze, Silver, and Gold all appear filled on reward-hub.html.
+
+  
+Added Velvet Pour-Over Gift Box (1,800 pts, Merch) to PERKS_CATALOG in script.js so that even with 1,450 pts, clicking it on redeem-perks.html immediately triggers the insufficient-points error message (350 more pts needed).
+
+  
+
+  
+
+  
+Updated Files
+
+  
+order-tracking.html
+
+  
+reward-hub.html
+
+  
+redeem-perks.html
+
+  
+style.css
+
+  
+script.js
+
+  
+
+(Note: Command-line syntax verification was not run after this update because shell execution was declined; open reward-hub.html and redeem-perks.html in a browser to review the updated artwork and filled Gold/Silver tiers.)
