@@ -5,6 +5,52 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Redeem Perks — The Velvet Cup</title>
   <!-- Shared stylesheet for typography, colors, header, and responsive grids -->
+26i-3192
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Shared Navigation Header (identical across all 3 pages) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top-row">
+        <a class="brand" href="order-tracking.html">
+          <img
+            class="brand-mark"
+            src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23231710'/%3E%3Cpath d='M18 24h24v12a12 12 0 0 1-24 0V24z' fill='%23c69c6d'/%3E%3Cpath d='M42 26h4a5 5 0 0 1 0 10h-4' fill='none' stroke='%23c69c6d' stroke-width='3'/%3E%3Cpath d='M25 18c0-3 3-4 2-7M33 18c0-3 3-4 2-7' stroke='%23faf6f0' stroke-width='2.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"
+            alt="The Velvet Cup Logo"
+          >
+          <span>
+            The Velvet Cup
+            <span class="brand-tagline">Specialty Coffee &amp; Rewards</span>
+          </span>
+        </a>
+
+        <!-- Mobile menu button (toggles .is-open on #primary-nav via script.js) -->
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-controls="primary-nav"
+          aria-expanded="false"
+        >
+          ☰ Menu
+        </button>
+      </div>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Main Navigation">
+        <ul>
+          <li><a href="order-tracking.html">Order Tracking</a></li>
+          <li><a href="reward-hub.html">Reward Hub</a></li>
+          <li><a href="redeem-perks.html">Redeem Perks</a></li>
+          <li><a href="redeem-perks.html#my-vouchers">My Vouchers</a></li>
+          <li>
+            <a class="nav-points-pill" href="reward-hub.html" title="View your Velvet Points">
+              ★ <span data-points-count>450</span> pts
+            </a>
+          </li>
+        </ul>
+      </nav>
+
   <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/animations.css">
 </head>
@@ -26,6 +72,7 @@
         </svg>
         <span class="vc-bag-pill" data-cart-count>0</span>
       </a>
+ main
     </div>
   </header>
 
@@ -169,7 +216,13 @@
       </ul>
     </div>
   </footer>
+26i-3192
+
+  <!-- Shared JavaScript powering localStorage state and interactive UI -->
+  <script src="script.js"></script>
+
   <script src="../js/app.js" defer></script>
   <script src="../js/animations.js" defer></script>
+ main
 </body>
 </html>

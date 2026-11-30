@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -558,6 +558,41 @@
   <script src="js/animations.js" defer></script>
   <script>
     (function () {
+      const hamburger = document.querySelector(".vc-hamburger");
+      const drawer = document.getElementById("vc-nav-drawer");
+      const backdrop = document.getElementById("vc-drawer-backdrop");
+      const closeBtn = document.getElementById("vc-drawer-close");
+
+      function setDrawerOpen(open) {
+        if (!drawer || !backdrop || !hamburger) return;
+        drawer.classList.toggle("is-open", open);
+        drawer.setAttribute("aria-hidden", String(!open));
+        backdrop.hidden = !open;
+        hamburger.setAttribute("aria-expanded", String(open));
+      }
+
+      if (hamburger) {
+        hamburger.addEventListener("click", function () {
+          const isOpen = drawer && drawer.classList.contains("is-open");
+          setDrawerOpen(!isOpen);
+        });
+      }
+      if (closeBtn) {
+        closeBtn.addEventListener("click", function () {
+          setDrawerOpen(false);
+        });
+      }
+      if (backdrop) {
+        backdrop.addEventListener("click", function () {
+          setDrawerOpen(false);
+        });
+      }
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && drawer && drawer.classList.contains("is-open")) {
+          setDrawerOpen(false);
+        }
+      });
+
       function updateLiveStatus() {
         const dot = document.getElementById("liveStatusDot");
         const text = document.getElementById("liveStatusText");
@@ -578,13 +613,13 @@
 
         if (isOvernightWeekend) {
           isOpen = true;
-          statusMsg = "Open Now � Closes at 2:00 AM";
+          statusMsg = "Open Now · Closes at 2:00 AM";
         } else if (mins >= 8 * 60 && mins < closeMin) {
           isOpen = true;
-          statusMsg = "Open Now � Closes at " + closeLabel;
+          statusMsg = "Open Now · Closes at " + closeLabel;
         } else {
           isOpen = false;
-          statusMsg = "Closed � Opens at 8:00 AM";
+          statusMsg = "Closed · Opens at 8:00 AM";
         }
 
         dot.classList.toggle("is-open", isOpen);
