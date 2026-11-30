@@ -15,7 +15,8 @@
     GALLERY_CATEGORY: "velvetCup_galleryCategory",
     GALLERY_LIKES: "velvetCup_galleryLikes",
     BAG_COUNT: "velvetCup_bagCount",
-    BAG_ITEMS: "velvetCup_bagItems"
+    BAG_ITEMS: "velvetCup_bagItems",
+    SHARED_CART: "velvetCup_cart"
   };
 
   const VALID_CATEGORIES = ["All", "Cozy Lounge", "Latte Art", "Roastery", "Pastries"];
@@ -172,7 +173,7 @@
   }
 
   function trapFocus(modalEl, event) {
-    if (event.key !== "Tab") return;
+    if (!modalEl || event.key !== "Tab") return;
     const focusables = getFocusableElements(modalEl);
     if (!focusables.length) return;
 
@@ -303,6 +304,7 @@
   }
 
   function syncCardLikeButtons(momentId) {
+    if (!el.galleryGrid) return;
     const liked = isMomentLiked(momentId);
     const moment = GALLERY_MOMENTS.find(function (m) { return m.id === momentId; });
     const title = moment ? moment.title : "moment";
@@ -394,7 +396,6 @@
       const card = document.createElement("article");
       card.className = "vc-gallery-card";
 
-      // Media wrapper with lightbox trigger + independent bookmark button
       const media = document.createElement("div");
       media.className = "vc-gallery-media";
 
@@ -441,7 +442,6 @@
       media.appendChild(openTrigger);
       media.appendChild(likeBtn);
 
-      // Card Body
       const body = document.createElement("div");
       body.className = "vc-gallery-body";
 
@@ -549,7 +549,7 @@
   }
 
   function updateLightboxContent() {
-    if (activeLightboxIndex < 0 || activeLightboxIndex >= filteredMoments.length) return;
+    if (!el.lightboxImage || activeLightboxIndex < 0 || activeLightboxIndex >= filteredMoments.length) return;
 
     const moment = filteredMoments[activeLightboxIndex];
     el.lightboxImage.src = moment.image;
@@ -561,14 +561,14 @@
       "Moment " + (activeLightboxIndex + 1) + " of " + filteredMoments.length;
 
     const disableNav = filteredMoments.length <= 1;
-    el.lightboxPrevBtn.disabled = disableNav;
-    el.lightboxNextBtn.disabled = disableNav;
+    if (el.lightboxPrevBtn) el.lightboxPrevBtn.disabled = disableNav;
+    if (el.lightboxNextBtn) el.lightboxNextBtn.disabled = disableNav;
 
     syncLightboxLikeButton();
   }
 
   function openLightbox(index, triggerEl) {
-    if (!filteredMoments.length || index < 0 || index >= filteredMoments.length) return;
+    if (!el.lightboxBackdrop || !filteredMoments.length || index < 0 || index >= filteredMoments.length) return;
 
     lastFocusedElement = triggerEl || document.activeElement;
     activeLightboxIndex = index;
@@ -576,7 +576,7 @@
 
     el.lightboxBackdrop.hidden = false;
     document.body.style.overflow = "hidden";
-    el.lightboxCloseBtn.focus();
+    if (el.lightboxCloseBtn) el.lightboxCloseBtn.focus();
   }
 
   function closeLightbox() {
@@ -601,18 +601,25 @@
   function initLightbox() {
     if (!el.lightboxBackdrop || !el.lightboxDialog) return;
 
-    el.lightboxCloseBtn.addEventListener("click", closeLightbox);
-    el.lightboxPrevBtn.addEventListener("click", function () {
-      stepLightbox(-1);
-    });
-    el.lightboxNextBtn.addEventListener("click", function () {
-      stepLightbox(1);
-    });
-
-    el.lightboxLikeBtn.addEventListener("click", function () {
-      if (activeLightboxIndex < 0 || !filteredMoments[activeLightboxIndex]) return;
-      toggleMomentLike(filteredMoments[activeLightboxIndex].id);
-    });
+    if (el.lightboxCloseBtn) {
+      el.lightboxCloseBtn.addEventListener("click", closeLightbox);
+    }
+    if (el.lightboxPrevBtn) {
+      el.lightboxPrevBtn.addEventListener("click", function () {
+        stepLightbox(-1);
+      });
+    }
+    if (el.lightboxNextBtn) {
+      el.lightboxNextBtn.addEventListener("click", function () {
+        stepLightbox(1);
+      });
+    }
+    if (el.lightboxLikeBtn) {
+      el.lightboxLikeBtn.addEventListener("click", function () {
+        if (activeLightboxIndex < 0 || !filteredMoments[activeLightboxIndex]) return;
+        toggleMomentLike(filteredMoments[activeLightboxIndex].id);
+      });
+    }
 
     el.lightboxBackdrop.addEventListener("click", function (event) {
       if (event.target === el.lightboxBackdrop) {
@@ -636,6 +643,22 @@
      Shared Bag Persistence & Bag Summary Modal
      ------------------------------------------------------------------------ */
   function loadBagState() {
+    const rawSharedCart = safeStorageGet(STORAGE_KEYS.SHARED_CART);
+    if (rawSharedCart) {
+      try {
+        const parsedShared = JSON.parse(rawSharedCart);
+        if (Array.isArray(parsedShared) && parsedShared.length > 0) {
+          bagCount = parsedShared.reduce(function (sum, item) {
+            return sum + (Number(item && item.quantity) || 1);
+          }, 0);
+          syncBagUI();
+          return;
+        }
+      } catch (_) {
+        // Fallback to gallery bag keys below
+      }
+    }
+
     const rawItems = safeStorageGet(STORAGE_KEYS.BAG_ITEMS);
     const rawCount = safeStorageGet(STORAGE_KEYS.BAG_COUNT);
 
@@ -680,7 +703,7 @@
   }
 
   function renderBagModalContents() {
-    if (!el.bagItemsList) return;
+    if (!el.bagItemsList || !el.bagEmptyState || !el.bagSubtotalPrice || !el.clearBagBtn) return;
     el.bagItemsList.textContent = "";
     let subtotal = 0;
 
@@ -718,80 +741,3 @@
       li.appendChild(info);
       li.appendChild(price);
       el.bagItemsList.appendChild(li);
-    });
-
-    el.bagSubtotalPrice.textContent = formatCurrency(subtotal);
-  }
-
-  function openBagModal() {
-    lastFocusedElement = el.bagButton;
-    renderBagModalContents();
-    el.bagBackdrop.hidden = false;
-    document.body.style.overflow = "hidden";
-    el.closeBagModal.focus();
-  }
-
-  function closeBagModal() {
-    if (!el.bagBackdrop || el.bagBackdrop.hidden) return;
-    el.bagBackdrop.hidden = true;
-    document.body.style.overflow = "";
-    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
-      lastFocusedElement.focus();
-    }
-  }
-
-  function initBagModal() {
-    if (!el.bagButton || !el.bagBackdrop) return;
-
-    el.bagButton.addEventListener("click", openBagModal);
-    el.closeBagModal.addEventListener("click", closeBagModal);
-    el.doneBagBtn.addEventListener("click", closeBagModal);
-    el.bagBackdrop.addEventListener("click", function (event) {
-      if (event.target === el.bagBackdrop) {
-        closeBagModal();
-      }
-    });
-    el.bagModal.addEventListener("keydown", function (event) {
-      trapFocus(el.bagModal, event);
-    });
-    el.clearBagBtn.addEventListener("click", function () {
-      bagItems = [];
-      bagCount = 0;
-      saveBagState();
-      syncBagUI();
-      renderBagModalContents();
-      showToast("Tasting bag cleared.");
-    });
-  }
-
-  function initGlobalEscapeHandler() {
-    document.addEventListener("keydown", function (event) {
-      if (event.key !== "Escape") return;
-
-      if (el.lightboxBackdrop && !el.lightboxBackdrop.hidden) {
-        closeLightbox();
-      } else if (el.bagBackdrop && !el.bagBackdrop.hidden) {
-        closeBagModal();
-      } else if (el.mobileMenuToggle && el.mobileMenuToggle.getAttribute("aria-expanded") === "true") {
-        setMobileMenuOpen(false);
-        el.mobileMenuToggle.focus();
-      }
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     Init
-     ------------------------------------------------------------------------ */
-  document.addEventListener("DOMContentLoaded", function () {
-    initMobileMenu();
-    loadBagState();
-    initBagModal();
-
-    loadGalleryState();
-    initFilterControls();
-    initLightbox();
-    initGlobalEscapeHandler();
-
-    renderGalleryGrid();
-  });
-})();
