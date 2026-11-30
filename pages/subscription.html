@@ -1,303 +1,16 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Subscribe to The Velvet Cup monthly single-origin bean box and save 15% on fresh roasts delivered to your door.">
   <title>Velvet Monthly Bean Subscription — The Velvet Cup</title>
-  <link rel="icon" href="../images/logo.jpg" type="image/jpeg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/app.js" defer></script>
-  <link rel="stylesheet" href="../css/animations.css">
-  <style>
-    .vc-sub-main {
-      display: flex;
-      flex-direction: column;
-      gap: 1.75rem;
-      padding-top: 2rem;
-      padding-bottom: 3rem;
-    }
-
-    .vc-sub-header {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    .vc-sub-header h1 {
-      font-size: clamp(1.9rem, 3.2vw, 2.6rem);
-      margin-bottom: 0.45rem;
-      color: var(--espresso);
-    }
-
-    .vc-sub-tagline {
-      color: var(--muted);
-      font-size: 1.02rem;
-      margin: 0;
-    }
-
-    .vc-existing-banner .card {
-      border-color: var(--gold);
-      background-color: var(--gold-soft);
-    }
-
-    .vc-step-nav {
-      display: flex;
-      justify-content: center;
-    }
-
-    .vc-step-tabs {
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.4rem;
-      padding: 0.35rem;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .vc-step-tab {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 0.55rem 1.15rem;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      transition: background-color var(--transition), color var(--transition);
-    }
-
-    .vc-step-tab:hover {
-      color: var(--ink);
-      background-color: var(--bg);
-    }
-
-    .vc-step-tab.is-active {
-      background-color: var(--espresso);
-      color: #faf6f0;
-    }
-
-    .vc-error-card {
-      border-color: var(--error);
-      background-color: var(--error-soft);
-      color: var(--error);
-      font-weight: 600;
-    }
-
-    .vc-roast-card {
-      padding: 0;
-      overflow: hidden;
-      border: 2px solid var(--border);
-      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
-    }
-
-    .vc-roast-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--gold);
-    }
-
-    .vc-roast-card.is-selected {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(198, 156, 109, 0.25), var(--shadow-md);
-      background-color: #fffdf9;
-    }
-
-    .vc-roast-btn {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      background: transparent;
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      cursor: pointer;
-      text-align: center;
-      font-family: inherit;
-      color: var(--ink);
-    }
-
-    .vc-roast-title {
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--espresso);
-      line-height: 1.3;
-    }
-
-    .vc-roast-img {
-      width: 100%;
-      max-width: 210px;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .vc-price-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.35rem 0.95rem;
-      border-radius: var(--radius-pill);
-      background-color: var(--gold-soft);
-      color: var(--espresso);
-      border: 1px solid var(--gold);
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-
-    .vc-roast-card.is-selected .vc-price-badge {
-      background-color: var(--espresso);
-      color: #faf6f0;
-      border-color: var(--espresso);
-    }
-
-    .vc-options-section {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1.5rem;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    .vc-option-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .vc-option-label {
-      font-family: "Playfair Display", Georgia, serif;
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--espresso);
-      min-width: 160px;
-    }
-
-    .vc-pill-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    .vc-pill {
-      border: 1.5px solid var(--border);
-      background-color: var(--bg);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 600;
-      padding: 0.55rem 1.2rem;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-
-    .vc-pill:hover {
-      border-color: var(--gold);
-      background-color: var(--gold-soft);
-    }
-
-    .vc-pill.is-selected {
-      background-color: var(--espresso);
-      color: #faf6f0;
-      border-color: var(--espresso);
-    }
-
-    .vc-summary-bar {
-      background: linear-gradient(135deg, #231710 0%, #2c1e16 100%);
-      color: #faf6f0;
-      border: 1.5px solid var(--gold);
-      border-radius: var(--radius-md);
-      padding: 1.25rem 1.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      box-shadow: var(--shadow-md);
-    }
-
-    .vc-summary-text {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: #faf6f0;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .vc-summary-discount {
-      color: var(--gold);
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
-
-    .vc-modal {
-      margin: auto;
-      padding: 0;
-      border: 0;
-      border-radius: var(--radius-md);
-      background: transparent;
-      max-width: 500px;
-      width: calc(100% - 2rem);
-    }
-
-    .vc-modal::backdrop {
-      background: rgba(26, 18, 14, 0.65);
-    }
-
-    .vc-modal-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      margin: 1rem 0 1.25rem;
-      padding: 1rem;
-      background-color: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      font-size: 0.94rem;
-    }
-
-    @media (max-width: 768px) {
-      .vc-option-row {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .vc-summary-bar {
-        flex-direction: column;
-        align-items: stretch;
-        text-align: center;
-      }
-
-      .vc-summary-text {
-        justify-content: center;
-      }
-    }
-  </style>
+<link rel="stylesheet" href="../css/animations.css">
 </head>
 <body>
-  <header class="site-header" style="background: linear-gradient(135deg, #231710 0%, #2c1e16 100%); border-bottom: 2px solid #c69c6d; position: sticky; top: 0; z-index: 1030;">
+  <header class="site-header" style="background: linear-gradient(135deg, #231710 0%, #2c1e16 100%); border-bottom: 2px solid #c69c6d; position: sticky; top: 0; z-index: 100;">
     <div class="header-inner" style="display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 0.85rem; max-width: 1100px; margin: 0 auto; padding: 0.9rem 1.25rem;">
       <button type="button" class="vc-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="vc-nav-drawer">
         <span></span><span></span><span></span>
@@ -416,20 +129,20 @@
     </div>
   </dialog>
 
-  <!-- Deep Espresso Footer -->
-  <footer class="vc-footer" style="background:#1a0f0a;padding:3rem 0 1.5rem;">
-    <div style="max-width:1100px;margin:0 auto;padding:0 1.5rem;">
-      <div style="display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;margin-bottom:2rem;">
-        <div style="min-width:200px;flex:2;">
-          <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.75rem;">
+    <!-- Deep Espresso Footer -->
+  <footer class="vc-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="d-flex align-items-center gap-2 mb-3">
             <img src="../images/logo.jpg" alt="The Velvet Cup logo" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
             <span style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;">The Velvet Cup</span>
           </div>
           <p style="font-size:.85rem;color:#a08070;margin-bottom:.5rem;">Specialty espresso bar, single-origin roastery, and tasting loyalty club.</p>
           <p style="font-size:.85rem;color:#c89d66;margin:0;">F-7 Markaz, Islamabad &mdash; Mon&ndash;Fri: 8 AM&ndash;11:30 PM &middot; Sat&ndash;Sun: 8 AM&ndash;2 AM</p>
         </div>
-        <div style="min-width:140px;flex:1;">
-          <h3 style="font-family:'Playfair Display',serif;font-size:.85rem;font-weight:700;color:#c89d66;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.75rem;">Quick Links</h3>
+        <div class="col-sm-6 col-lg-4">
+          <h3 style="font-family:'Playfair Display',serif;font-size:.9rem;font-weight:700;color:#c89d66;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.75rem;">Quick Links</h3>
           <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.35rem;">
             <li><a href="../index.html" style="color:#a08070;text-decoration:none;font-size:.85rem;">Home</a></li>
             <li><a href="story.html" style="color:#a08070;text-decoration:none;font-size:.85rem;">Our Story</a></li>
@@ -440,16 +153,16 @@
             <li><a href="contact-faq.html" style="color:#a08070;text-decoration:none;font-size:.85rem;">Contact</a></li>
           </ul>
         </div>
-        <div style="min-width:140px;flex:1;">
-          <h3 style="font-family:'Playfair Display',serif;font-size:.85rem;font-weight:700;color:#c89d66;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.75rem;">Visit &amp; Club</h3>
+        <div class="col-sm-6 col-lg-3">
+          <h3 style="font-family:'Playfair Display',serif;font-size:.9rem;font-weight:700;color:#c89d66;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.75rem;">Visit &amp; Club</h3>
           <p style="font-size:.85rem;color:#a08070;margin-bottom:.35rem;">F-7 Markaz, Islamabad</p>
           <p style="font-size:.85rem;color:#a08070;margin-bottom:.75rem;">Member Code: <strong style="color:#c89d66;">VELVET15</strong></p>
           <a href="subscription.html" style="display:inline-block;padding:.4rem .9rem;background:#c89d66;color:#231710;border-radius:999px;font-size:.8rem;font-weight:700;text-decoration:none;">Subscribe</a>
         </div>
       </div>
-      <div style="border-top:1px solid rgba(198,156,109,.18);padding-top:1.25rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;">
+      <div style="border-top:1px solid rgba(198,156,109,.18);margin-top:2rem;padding-top:1.25rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;">
         <span style="font-size:.78rem;color:#6e5a4f;">&copy; 2026 The Velvet Cup. All rights reserved.</span>
-        <span style="font-size:.78rem;color:#6e5a4f;">Image generated by Gemini</span>
+        <span style="font-size:.78rem;color:#6e5a4f;">Images generated with AI</span>
       </div>
     </div>
   </footer>
@@ -466,19 +179,16 @@
         {
           id: "ethiopia-light",
           name: "Ethiopia Light — Floral",
-          image: "../images/roast-ethiopia-light.jpg",
           cardModifier: "vc-roast-card--ethiopia-light"
         },
         {
           id: "velvet-house-medium",
           name: "Velvet House Medium — Balanced",
-          image: "../images/roast-velvet-house-medium.jpg",
           cardModifier: "vc-roast-card--velvet-house-medium"
         },
         {
           id: "espresso-dark",
           name: "Espresso Dark — Bold",
-          image: "../images/roast-espresso-dark.jpg",
           cardModifier: "vc-roast-card--espresso-dark"
         }
       ];
@@ -637,17 +347,14 @@
           title.className = "vc-roast-title";
           title.textContent = roast.name;
 
-          const img = document.createElement("img");
-          img.className = "vc-roast-img";
-          img.src = roast.image;
-          img.alt = roast.name;
+          const sketch = createCoffeeBagSketchSvg();
 
           const priceBadge = document.createElement("span");
           priceBadge.className = "vc-price-badge";
           priceBadge.textContent = formatRs(pricing.finalPrice);
 
           btn.appendChild(title);
-          btn.appendChild(img);
+          btn.appendChild(sketch);
           btn.appendChild(priceBadge);
           card.appendChild(btn);
 

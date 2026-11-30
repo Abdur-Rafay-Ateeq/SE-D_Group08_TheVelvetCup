@@ -51,7 +51,7 @@ body {
   flex-direction: column;
   background-color: var(--bg);
   color: var(--ink);
-  font-family: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
   font-size: 1rem;
   line-height: 1.65;
 }
@@ -82,7 +82,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-family: Georgia, "Times New Roman", serif;
   color: var(--ink);
   font-weight: 700;
   line-height: 1.25;
@@ -1354,4 +1354,21 @@ footer a:hover {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+/* Hard lock header logo size so it never expands full-screen */
+header .brand-mark,
+header .brand img,
+.site-header img.brand-mark,
+.site-header .brand img,
+.header-inner img.brand-mark,
+.header-inner .brand img {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  min-height: 38px !important;
+  max-width: 38px !important;
+  max-height: 38px !important;
+  flex: 0 0 38px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
 }
