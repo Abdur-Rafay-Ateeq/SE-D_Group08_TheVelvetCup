@@ -17,13 +17,132 @@
   <!-- Brand Stylesheet -->
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="css/animations.css" />
+
+  <style>
+    .site-header {
+      background: linear-gradient(135deg, #231710 0%, #2c1e16 100%);
+      border-bottom: 2px solid #c69c6d;
+      position: sticky;
+      top: 0;
+      z-index: 1030;
+    }
+
+    .site-header .header-inner {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+    }
+
+    .site-header .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-right: auto;
+      text-decoration: none;
+    }
+
+    .site-header img.brand-mark {
+      width: 40px;
+      height: 40px;
+      max-width: 40px;
+      max-height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #c69c6d;
+      flex-shrink: 0;
+    }
+
+    .vc-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 11, 7, 0.6);
+      z-index: 1040;
+    }
+
+    .vc-nav-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 280px;
+      max-width: 85vw;
+      height: 100vh;
+      background: #231710;
+      color: #f7f2eb;
+      border-right: 2px solid #c69c6d;
+      z-index: 1050;
+      padding: 1.25rem;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      overflow-y: auto;
+    }
+
+    .vc-nav-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .vc-nav-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid rgba(198, 156, 109, 0.3);
+    }
+
+    .vc-nav-drawer-title {
+      margin: 0;
+      font-size: 1.05rem;
+      color: #f7f2eb;
+    }
+
+    .vc-nav-drawer-close {
+      background: transparent;
+      color: #f7f2eb;
+      border: 1px solid rgba(198, 156, 109, 0.5);
+      border-radius: 6px;
+      width: 32px;
+      height: 32px;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .vc-nav-drawer-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .vc-nav-drawer-list a {
+      display: block;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      color: #f7f2eb;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .vc-nav-drawer-list a:hover,
+    .vc-nav-drawer-list a:focus-visible {
+      background: rgba(198, 156, 109, 0.18);
+      color: #f3d2a6;
+    }
+  </style>
 </head>
 <body>
   <a class="vc-skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Top Navigation Header -->
-  <header class="site-header" style="background: linear-gradient(135deg, #231710 0%, #2c1e16 100%); border-bottom: 2px solid #c69c6d; position: sticky; top: 0; z-index: 100;">
-    <div class="header-inner" style="display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 0.85rem; max-width: 1100px; margin: 0 auto; padding: 0.9rem 1.25rem;">
+  <header class="site-header">
+    <div class="header-inner">
       <button
         type="button"
         class="vc-hamburger"
@@ -54,6 +173,31 @@
       </a>
     </div>
   </header>
+
+  <!-- Slide-Out Navigation Drawer -->
+  <div id="vc-drawer-backdrop" class="vc-drawer-backdrop" hidden></div>
+  <nav id="vc-nav-drawer" class="vc-nav-drawer" aria-label="Main Navigation" aria-hidden="true">
+    <div class="vc-nav-drawer-header">
+      <h2 class="vc-nav-drawer-title">The Velvet Cup</h2>
+      <button type="button" id="vc-drawer-close" class="vc-nav-drawer-close" aria-label="Close navigation menu">&times;</button>
+    </div>
+    <ul class="vc-nav-drawer-list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="pages/story.html">Our Story</a></li>
+      <li><a href="pages/gallery.html">Gallery</a></li>
+      <li><a href="pages/menu.html">Menu</a></li>
+      <li><a href="pages/customizer.html">Customizer</a></li>
+      <li><a href="pages/bag.html">Order Bag</a></li>
+      <li><a href="pages/order-tracking.html">Order Tracking</a></li>
+      <li><a href="pages/reward-hub.html">Reward Hub</a></li>
+      <li><a href="pages/redeem-perks.html">Redeem Perks</a></li>
+      <li><a href="pages/subscription.html">Subscription</a></li>
+      <li><a href="pages/reserve.html">Reserve a Table</a></li>
+      <li><a href="pages/reviews.html">Reviews</a></li>
+      <li><a href="pages/account.html">Account</a></li>
+      <li><a href="pages/contact-faq.html">Contact &amp; FAQ</a></li>
+    </ul>
+  </nav>
 
   <main id="main-content">
     <!-- 1. Editorial Hero & Live Status Badge -->
@@ -208,254 +352,4 @@
                       required
                     >
                       <option value="">Choose your favourite roast...</option>
-                      <option value="House Velvet Blend">House Velvet Blend</option>
-                      <option value="Ethiopia Yirgacheffe">Ethiopia Yirgacheffe</option>
-                      <option value="Colombia Huila">Colombia Huila</option>
-                      <option value="Sumatra Mandheling">Sumatra Mandheling</option>
-                    </select>
-                    <p id="roastError" class="vc-error-msg" aria-live="polite"></p>
-                  </div>
-
-                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-1">
-                    <button type="submit" class="vc-btn vc-btn-espresso">Request Invite</button>
-                    <span style="font-size: 0.82rem; color: var(--vc-muted);">
-                      Instant digital pass · No spam
-                    </span>
-                  </div>
-                </form>
-
-                <!-- Confirmed VIP Member Pass (Rendered when saved in localStorage) -->
-                <div id="vipPassContainer" class="vc-vip-pass" hidden aria-live="polite">
-                  <div class="vc-vip-pass-top">
-                    <span class="vc-vip-badge">VIP Member Pass</span>
-                    <span class="vc-vip-saved">&#10003; Saved to Device</span>
-                  </div>
-
-                  <p id="vipSummaryLine" class="vc-vip-summary">
-                    Member Name · Code: VELVET15 · Selected Roast · Saved to Device
-                  </p>
-
-                  <div class="vc-vip-grid">
-                    <div class="vc-vip-cell">
-                      <span class="vc-vip-cell-label">Member Name</span>
-                      <span id="vipMemberName" class="vc-vip-cell-val">—</span>
-                    </div>
-                    <div class="vc-vip-cell">
-                      <span class="vc-vip-cell-label">Privilege Code</span>
-                      <span class="vc-vip-cell-val">VELVET15</span>
-                    </div>
-                    <div class="vc-vip-cell">
-                      <span class="vc-vip-cell-label">Selected Roast</span>
-                      <span id="vipSelectedRoast" class="vc-vip-cell-val">—</span>
-                    </div>
-                    <div class="vc-vip-cell">
-                      <span class="vc-vip-cell-label">Status</span>
-                      <span class="vc-vip-cell-val">Saved to Device</span>
-                    </div>
-                  </div>
-
-                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-                    <span id="vipEmailCaption" style="font-size: 0.82rem; color: rgba(247, 242, 235, 0.78);"></span>
-                    <button type="button" id="resetPassBtn" class="vc-btn vc-btn-gold vc-btn-sm">
-                      Reset / Register Another
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Customize Drink Modal -->
-  <div id="customizeModalBackdrop" class="vc-modal-backdrop" hidden>
-    <div
-      id="customizeModal"
-      class="vc-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="customizeModalTitle"
-      aria-describedby="customizeModalDesc"
-    >
-      <div class="vc-modal-header">
-        <div>
-          <p class="vc-modal-eyebrow">Customize Your Pour</p>
-          <h3 id="customizeModalTitle" class="vc-modal-title">Drink Name</h3>
-        </div>
-        <button type="button" id="closeCustomizeModal" class="vc-modal-close" aria-label="Close customize modal">&times;</button>
-      </div>
-
-      <form id="customizeForm">
-        <div class="vc-modal-body">
-          <p id="customizeModalDesc" class="mb-3" style="font-size: 0.92rem; color: var(--vc-muted);"></p>
-
-          <fieldset class="vc-fieldset">
-            <legend class="vc-legend">1. Choose Cup Size</legend>
-            <div id="sizeOptionsGrid" class="vc-option-grid"></div>
-          </fieldset>
-
-          <fieldset class="vc-fieldset mb-0">
-            <legend class="vc-legend">2. Choose Milk Pairing</legend>
-            <div id="milkOptionsGrid" class="vc-option-grid"></div>
-          </fieldset>
-        </div>
-
-        <div class="vc-modal-footer">
-          <div>
-            <span class="vc-total-label">Total Price</span>
-            <span id="customizeTotalPrice" class="vc-total-price">Rs. 850</span>
-          </div>
-          <div class="d-flex gap-2">
-            <button type="button" id="cancelCustomizeBtn" class="vc-btn vc-btn-outline-dark vc-btn-sm">Cancel</button>
-            <button type="submit" class="vc-btn vc-btn-gold">Add to Bag</button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Bag Summary Modal -->
-  <div id="bagModalBackdrop" class="vc-modal-backdrop" hidden>
-    <div
-      id="bagModal"
-      class="vc-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="bagModalTitle"
-    >
-      <div class="vc-modal-header">
-        <div>
-          <p class="vc-modal-eyebrow">Your Tasting Selection</p>
-          <h3 id="bagModalTitle" class="vc-modal-title">Coffee Bag</h3>
-        </div>
-        <button type="button" id="closeBagModal" class="vc-modal-close" aria-label="Close bag summary">&times;</button>
-      </div>
-
-      <div class="vc-modal-body">
-        <div id="bagEmptyState" class="text-center py-3">
-          <p class="mb-2" style="color: var(--vc-muted);">Your tasting bag is currently empty.</p>
-          <p class="mb-0" style="font-size: 0.85rem; color: var(--vc-muted);">Select any Signature Pour to customize and add it here.</p>
-        </div>
-        <ul id="bagItemsList" class="vc-bag-list"></ul>
-      </div>
-
-      <div class="vc-modal-footer">
-        <div>
-          <span class="vc-total-label">Bag Subtotal</span>
-          <span id="bagSubtotalPrice" class="vc-total-price">Rs. 0</span>
-        </div>
-        <div class="d-flex gap-2">
-          <button type="button" id="clearBagBtn" class="vc-btn vc-btn-outline-dark vc-btn-sm">Clear Bag</button>
-          <button type="button" id="doneBagBtn" class="vc-btn vc-btn-gold vc-btn-sm">Continue</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Live Toast Feedback -->
-  <div id="vcToast" class="vc-toast" role="status" aria-live="polite" hidden></div>
-
-  <!-- Consistent Deep Espresso Footer -->
-  <footer class="vc-footer">
-    <div class="container">
-      <div class="row g-4">
-        <div class="col-lg-5">
-          <div class="d-flex align-items-center gap-2 mb-3">
-            <svg class="vc-brand-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="2" y="2" width="44" height="44" rx="12" fill="#261B15" stroke="#C89D66" stroke-width="2"/>
-              <path d="M13 18H31V25C31 30.5228 26.5228 35 21 35C16.0294 35 13 30.5228 13 25V18Z" stroke="#C89D66" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M31 20H34C35.6569 20 37 21.3431 37 23C37 24.6569 35.6569 26 34 26H31" stroke="#C89D66" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M17.5 21L22 29.5L26.5 21" stroke="#F7F2EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M11 38H33" stroke="#C89D66" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-            <span class="vc-serif fs-4 fw-bold text-white">The Velvet Cup</span>
-          </div>
-          <p class="vc-footer-note mb-2">
-            Specialty espresso bar, single-origin roastery, and tasting loyalty club.
-          </p>
-          <p class="vc-footer-note mb-0" style="color: var(--vc-gold);">
-            F-7 Markaz, Islamabad · Open Daily 8 AM – 11 PM PKT
-          </p>
-        </div>
-
-        <div class="col-sm-6 col-lg-4">
-          <h3 class="vc-footer-title">Quick Links</h3>
-          <ul class="vc-footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="pages/story.html">Our Story</a></li>
-            <li><a href="pages/gallery.html">Gallery</a></li>
-            <li><a href="pages/menu.html">Menu</a></li>
-            <li><a href="pages/reward-hub.html">Rewards</a></li>
-            <li><a href="pages/reserve.html">Reserve</a></li>
-            <li><a href="pages/contact-faq.html">Contact</a></li>
-          </ul>
-        </div>
-
-        <div class="col-sm-6 col-lg-3">
-          <h3 class="vc-footer-title">Visit &amp; Club</h3>
-          <p class="vc-footer-note mb-2">F-7 Markaz, Islamabad</p>
-          <p class="vc-footer-note mb-3">Member Code: <strong style="color: var(--vc-gold);">VELVET15</strong></p>
-          <a href="#tasting-club" class="vc-btn vc-btn-gold vc-btn-sm">Join Club</a>
-        </div>
-      </div>
-
-      <div class="vc-footer-bottom">
-        <span>&copy; 2026 The Velvet Cup. All rights reserved.</span>
-        <span>Images generated with AI</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Page Script -->
-  <script src="assets/js/home.js"></script>
-  <script src="js/app.js" defer></script>
-  <script src="js/animations.js" defer></script>
-  <script>
-    (function () {
-      function updateLiveStatus() {
-        const dot = document.getElementById("liveStatusDot");
-        const text = document.getElementById("liveStatusText");
-        if (!dot || !text) return;
-
-        const now = new Date();
-        const day = now.getDay(); // 0=Sun, 1=Mon ... 6=Sat
-        const mins = now.getHours() * 60 + now.getMinutes();
-
-        // Overnight window (00:00 - 01:59): Sat->Sun (day 0) and Sun->Mon (day 1)
-        const isOvernightWeekend = mins < 2 * 60 && (day === 0 || day === 1);
-        const isWeekend = day === 0 || day === 6;
-        const closeMin = isWeekend ? 26 * 60 : 23 * 60 + 30;
-        const closeLabel = isWeekend ? "2:00 AM" : "11:30 PM";
-
-        let isOpen = false;
-        let statusMsg = "";
-
-        if (isOvernightWeekend) {
-          isOpen = true;
-          statusMsg = "Open Now � Closes at 2:00 AM";
-        } else if (mins >= 8 * 60 && mins < closeMin) {
-          isOpen = true;
-          statusMsg = "Open Now � Closes at " + closeLabel;
-        } else {
-          isOpen = false;
-          statusMsg = "Closed � Opens at 8:00 AM";
-        }
-
-        dot.classList.toggle("is-open", isOpen);
-        dot.classList.toggle("is-closed", !isOpen);
-        dot.style.backgroundColor = isOpen ? "#3fb950" : "#e05d44";
-        text.textContent = statusMsg;
-      }
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", updateLiveStatus);
-      } else {
-        updateLiveStatus();
-      }
-      window.setInterval(updateLiveStatus, 60000);
-    })();
-  </script>
-</body>
-</html>
+                      <option value="House Velvet
