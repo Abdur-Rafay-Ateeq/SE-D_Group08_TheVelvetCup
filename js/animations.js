@@ -7,6 +7,11 @@
   "use strict";
 
   function initAnimations() {
+    if (document.documentElement.dataset.vcAnimationsInit === "true") {
+      return;
+    }
+    document.documentElement.dataset.vcAnimationsInit = "true";
+
     const reducedMotion =
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -67,6 +72,7 @@
         function (entries, obs) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
+              entry.target.classList.remove("vc-reveal-pending");
               entry.target.classList.add("vc-reveal-visible");
               obs.unobserve(entry.target);
             }
@@ -80,12 +86,16 @@
         if (rect.top > window.innerHeight * 0.94) {
           el.classList.add("vc-reveal-pending");
           observer.observe(el);
+        } else {
+          el.classList.add("vc-reveal-visible");
         }
       });
 
       // Safety fallback: never leave any element hidden
       window.setTimeout(function () {
+        observer.disconnect();
         revealTargets.forEach(function (el) {
+          el.classList.remove("vc-reveal-pending");
           el.classList.add("vc-reveal-visible");
         });
       }, 1600);

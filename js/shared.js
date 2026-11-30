@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const isInPagesDir = window.location.pathname.includes("/pages/");
+  const isInPagesDir = /(?:^|[\\/])pages(?:[\\/]|$)/i.test(window.location.pathname);
   const rootPrefix = isInPagesDir ? "../" : "";
   const pagesPrefix = isInPagesDir ? "" : "pages/";
 
@@ -89,27 +89,36 @@
     }
 
     hamburgers.forEach(function (btn) {
+      if (btn.dataset.vcDrawerBound === "true") return;
+      btn.dataset.vcDrawerBound = "true";
       btn.addEventListener("click", function () {
         const willOpen = !drawer.classList.contains("is-open");
         setOpen(willOpen);
       });
     });
 
-    if (closeBtn) {
+    if (closeBtn && closeBtn.dataset.vcDrawerBound !== "true") {
+      closeBtn.dataset.vcDrawerBound = "true";
       closeBtn.addEventListener("click", function () {
         setOpen(false);
       });
     }
 
-    backdrop.addEventListener("click", function () {
-      setOpen(false);
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && drawer.classList.contains("is-open")) {
+    if (backdrop.dataset.vcDrawerBound !== "true") {
+      backdrop.dataset.vcDrawerBound = "true";
+      backdrop.addEventListener("click", function () {
         setOpen(false);
-      }
-    });
+      });
+    }
+
+    if (!document.documentElement.dataset.vcEscBound) {
+      document.documentElement.dataset.vcEscBound = "true";
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && drawer.classList.contains("is-open")) {
+          setOpen(false);
+        }
+      });
+    }
   }
 
   function syncBagCount() {
