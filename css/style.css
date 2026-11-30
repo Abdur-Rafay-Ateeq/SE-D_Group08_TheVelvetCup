@@ -1355,3 +1355,20 @@ footer a:hover {
     animation-iteration-count: 1 !important;
   }
 }
+/* Hard lock header logo size so it never expands full-screen */
+header .brand-mark,
+header .brand img,
+.site-header img.brand-mark,
+.site-header .brand img,
+.header-inner img.brand-mark,
+.header-inner .brand img {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  min-height: 38px !important;
+  max-width: 38px !important;
+  max-height: 38px !important;
+  flex: 0 0 38px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+}
