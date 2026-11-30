@@ -51,4 +51,12 @@ A multi-page specialty coffee house web application for **The Velvet Cup**, feat
 | Real-time unit/total `PKR` calculation with animated counter (`requestAnimationFrame`) | Logic & Calculation | `pages/customizer.html` | Abdur Rafay Ateeq (`26i-3177`) |
 | Distance-based Islamabad delivery fee (`PKR 100`–`300`), `5% GST`, `VELVET10`/`FIRSTCUP` promos, and Velvet Points | Logic & Calculation | `pages/bag.html` | Abdur Rafay Ateeq (`26i-3177`) |
 | Strict checkout validation (`isValidPersonName`, `isValidPakPhone`, `isValidCardNumber`, `isValidExpiry`) | Logic & Calculation | `pages/bag.html` | Abdur Rafay Ateeq (`26i-3177`) |
-| Responsive CSS Grid/Flexbox layouts (`1100px` container), mobile nav toggle, and `prefers-reduced-motion` | Responsive
+| Responsive CSS Grid/Flexbox layouts (`1100px` container), mobile nav toggle, and `prefers-reduced-motion` | Responsive |
+| Feature | Category | Page | Member |
+| --- | --- | --- | --- |
+| Data-driven customer reviews grid with star ratings and category/rating filter | Data & Display | `pages/reviews.html` | M. Khubaib (`26i-3181`) |
+| Contact Us form with live inline validation, email check, and `0 / 500` character counter | Forms & Input | `pages/contact-faq.html` | M. Khubaib (`26i-3181`) |
+| Persistent user-submitted reviews and contact inquiry submissions saved in `localStorage` | State & Memory | `pages/reviews.html`, `pages/contact-faq.html` | M. Khubaib (`26i-3181`) |
+| Interactive FAQ accordion with `aria-expanded` states and live keyword search filter | Interaction | `pages/contact-faq.html` | M. Khubaib (`26i-3181`) |
+| Real-time Open/Closed café status calculator and unique inquiry Reference ID generator (`VC-2026-XXXX`) | Logic & Calculation | `pages/location.html`, `pages/contact-faq.html` | M. Khubaib (`26i-3181`) |
+| Responsive desktop/mobile layouts, high-contrast active navbar pill, and accessible hero headings | Responsive & Accessible | `pages/reviews.html`, `pages/location.html`, `pages/contact-faq.html` | M. Khubaib (`26i-3181`) |
