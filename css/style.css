@@ -225,12 +225,15 @@ body > header > .container {
 
 .brand-mark,
 .brand img {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
+  max-width: 36px;
+  max-height: 36px;
   border-radius: 50%;
   object-fit: cover;
   border: 1.5px solid var(--gold);
   flex-shrink: 0;
+  background-color: var(--espresso);
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
 }
 
@@ -238,7 +241,6 @@ body > header > .container {
 .brand:hover img {
   transform: scale(1.06) rotate(-3deg);
   box-shadow: 0 0 0 3px rgba(198, 156, 109, 0.28);
-  background-color: var(--espresso);
 }
 
 .brand-tagline {
@@ -346,7 +348,7 @@ header nav a[aria-current="page"]::after {
   background: transparent;
   border: 1px solid rgba(198, 156, 109, 0.55);
   color: var(--bg);
-  padding: 0.4rem 0.75rem;
+  padding: 0.42rem 0.75rem;
   border-radius: var(--radius-sm);
   font-size: 0.9rem;
   font-weight: 600;
@@ -668,7 +670,6 @@ header nav a[aria-current="page"]::after {
   border-color: var(--border);
 }
 
-
 .card-media {
   width: 100%;
   aspect-ratio: 16 / 10;
@@ -813,10 +814,17 @@ header nav a[aria-current="page"]::after {
   border-color: var(--gold);
 }
 
-btn-gold:hover {
+.btn-gold:hover {
   background-color: #b58958;
   border-color: #b58958;
   color: var(--espresso);
+  box-shadow: 0 6px 18px rgba(198, 156, 109, 0.32);
+}
+
+.btn.is-added {
+  background-color: var(--espresso);
+  border-color: var(--gold);
+  color: var(--gold);
 }
 
 .btn-sm {
@@ -825,7 +833,7 @@ btn-gold:hover {
 }
 
 /* --------------------------------------------------------------------------
-   7. Forms & Inputs
+7. Forms & Inputs (Orders, Reservations, Contact, Newsletter)
    -------------------------------------------------------------------------- */
 .form-group {
   display: flex;
@@ -887,7 +895,7 @@ textarea {
 }
 
 /* --------------------------------------------------------------------------
-   8. Subtle Footer
+8. Subtle Footer
    -------------------------------------------------------------------------- */
 .site-footer,
 footer.site-footer,
@@ -929,10 +937,8 @@ footer a:hover {
 }
 
 /* --------------------------------------------------------------------------
-   9. Page Components: Order Tracking, Reward Hub & Redeem Perks
+9. Page Components: Order Tracking, Reward Hub & Redeem Perks
    -------------------------------------------------------------------------- */
-
-/* Status Stepper (Order Tracking & Reward Tiers) */
 .stepper {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
@@ -1001,7 +1007,6 @@ footer a:hover {
   color: var(--muted);
 }
 
-/* Item Summary & Activity List */
 .summary-list {
   list-style: none;
   display: flex;
@@ -1034,7 +1039,6 @@ footer a:hover {
   color: var(--ink);
 }
 
-/* Map Box & Help Box */
 .map-frame {
   width: 100%;
   border-radius: var(--radius-sm);
@@ -1051,7 +1055,6 @@ footer a:hover {
   border: 1px solid var(--border);
 }
 
-/* Reward Hub: Points Progress & 8-Cup Stamp Card */
 .points-display {
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(1.75rem, 3vw, 2.35rem);
@@ -1105,7 +1108,6 @@ footer a:hover {
   color: var(--bg);
 }
 
-/* Redeem Perks: Filters, Alerts, Voucher Unlocked Card */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1191,8 +1193,63 @@ footer a:hover {
 }
 
 /* --------------------------------------------------------------------------
-   10. Responsive Breakpoints & Accessibility
+10. Animations, Responsive Breakpoints & Accessibility
    -------------------------------------------------------------------------- */
+@keyframes velvetFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes velvetNavSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes velvetCartPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.35);
+    color: var(--gold);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+[data-cart-count] {
+  display: inline-block;
+}
+
+.cart-pop {
+  animation: velvetCartPop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-pending.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @media (max-width: 900px) {
   .grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1202,8 +1259,9 @@ footer a:hover {
 @media (max-width: 768px) {
   .header-inner,
   body > header > .container {
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
   }
 
   .nav-toggle {
@@ -1223,17 +1281,29 @@ footer a:hover {
     display: none;
   }
 
-  .site-nav ul,
-  header nav ul {
+  .site-nav.has-nav-toggle.is-open,
+  header nav.has-nav-toggle.is-open {
+    animation: velvetNavSlide 0.22s ease-out both;
+  }
+
+  .site-nav.has-nav-toggle ul,
+  header nav.has-nav-toggle ul {
     flex-direction: column;
     align-items: stretch;
     width: 100%;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(198, 156, 109, 0.25);
   }
 
-  .site-nav a,
-  header nav a {
+  .site-nav.has-nav-toggle a,
+  header nav.has-nav-toggle a {
     display: block;
     width: 100%;
+  }
+
+  .site-nav a::after,
+  header nav a::after {
+    display: none;
   }
 
   .grid-2,
@@ -1261,10 +1331,27 @@ footer a:hover {
     scroll-behavior: auto;
   }
 
+  .reveal-pending {
+    opacity: 1;
+    transform: none;
+  }
+
+  .vc-drawer,
+  .vc-drawer-backdrop {
+    transition-duration: 0.01ms !important;
+  }
+
+  .vc-drawer.is-open .vc-drawer-link {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
