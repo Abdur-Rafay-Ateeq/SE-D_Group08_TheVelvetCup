@@ -26,7 +26,7 @@ A multi-page specialty coffee house web application for **The Velvet Cup**, feat
 | --- | --- | --- | --- |
 | Abdur Rafay Ateeq | `26i-3177` | `pages/menu.html`, `pages/customizer.html`, `pages/bag.html` *(plus shared `css/style.css`, `js/app.js`)* | 15-item searchable/filterable/sortable menu, 6-step drink customizer with live SVG cup preview, `localStorage` cart & checkout with distance-based delivery, promo codes, and digital receipt modal |
 | Areeba Riaz | `26i-3301` | `index.html`, `pages/gallery.html`, `pages/story.html` | Open/Closed shop hours badge, drink customizer popup, Tasting Club signup with VIP pass, gallery category buttons, search bar & fullscreen photo popup, coffee bean tabs, team cards, mobile menu |
-| M Awais Haider | `26i-3192` | `[TBD]` | `[TBD]` |
+| M Awais Haider | `26i-3192` | `[pages/order-tracking.html, pages/redeem-perks.html, pages/reserve.html]` | `[Order status progress tracker, Velvet Rewards perks catalog & points redemption, and interactive table and reward system]` |
 | Ahmed Ali Bhatti | `[TBD]` | `[TBD]` | `[TBD]` |
 | M. Khubaib | `26i-3181` | `pages/reviews.html`, `pages/location.html`, `pages/contact-faq.html` | Data-driven customer reviews with rating filter & `localStorage` submission, live Open/Closed status & weekly hours with map, validated contact form with character counter & reference ID generator, and live-searchable FAQ accordion |
 
