@@ -460,245 +460,136 @@
   }
 
   /* ------------------------------------------------------------------------
-     Global Right-Aligned Brand + 3-Line Hamburger Drawer (All 9 Pages)
+     Shared Prototype Header & Footer
      ------------------------------------------------------------------------ */
-  function initGlobalDrawer() {
-    if (!document.body) return;
-
-    if (!document.getElementById("velvet-drawer-styles")) {
-      const style = document.createElement("style");
-      style.id = "velvet-drawer-styles";
-      style.textContent = [
-        "header .header-inner, header > .container, nav.navbar > .container { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 0.85rem !important; }",
-        "header .site-nav, header nav:not(.vc-drawer), nav.navbar .navbar-collapse, nav.navbar .navbar-toggler, .nav-toggle { display: none !important; }",
-        "header .brand, nav.navbar .brand { display: inline-flex !important; align-items: center !important; gap: 0.65rem !important; color: #faf6f0 !important; font-family: Georgia, 'Times New Roman', serif !important; font-size: 1.35rem !important; font-weight: 700 !important; letter-spacing: 0.02em !important; text-decoration: none !important; white-space: nowrap !important; line-height: 1.2 !important; }",
-        "header .brand:hover, nav.navbar .brand:hover { color: #c69c6d !important; }",
-        "header .brand-mark, nav.navbar .brand-mark { width: 34px !important; height: 34px !important; border-radius: 50% !important; object-fit: cover !important; border: 1.5px solid #c69c6d !important; flex-shrink: 0 !important; }",
-        "header .brand-tagline, nav.navbar .brand-tagline { display: block !important; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif !important; font-size: 0.7rem !important; font-weight: 500 !important; letter-spacing: 0.1em !important; text-transform: uppercase !important; color: #c69c6d !important; }",
-        ".vc-hamburger { display: inline-flex !important; flex-direction: column !important; justify-content: center !important; align-items: stretch !important; gap: 5px !important; width: 42px !important; height: 42px !important; padding: 9px !important; border-radius: 8px !important; border: 1px solid rgba(198,156,109,0.55) !important; background: #231710 !important; cursor: pointer !important; flex-shrink: 0 !important; visibility: visible !important; opacity: 1 !important; }",
-        ".vc-hamburger:hover { border-color: #c69c6d !important; background: #2c1e16 !important; }",
-        ".vc-hamburger span { display: block !important; width: 100% !important; height: 2px !important; background: #faf6f0 !important; border-radius: 2px !important; }",
-        ".vc-drawer-backdrop { position: fixed; inset: 0; background: rgba(26,18,14,0.62); z-index: 9990; opacity: 0; pointer-events: none; transition: opacity 0.22s ease; }",
-        ".vc-drawer-backdrop.is-open { opacity: 1; pointer-events: auto; }",
-        ".vc-drawer { position: fixed; top: 0; left: 0; bottom: 0; width: min(300px, 84vw); background: #1a120e; color: #faf6f0; border-right: 2px solid #c69c6d; z-index: 9995; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; transform: translateX(-100%); transition: transform 0.26s cubic-bezier(0.22,1,0.36,1); overflow-y: auto; }",
-        ".vc-drawer.is-open { transform: translateX(0); }",
-        ".vc-drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.85rem; margin-bottom: 0.4rem; border-bottom: 1px solid rgba(198,156,109,0.28); }",
-        ".vc-drawer-title { font-family: Georgia, serif; font-size: 1.1rem; font-weight: 700; color: #c69c6d; }",
-        ".vc-drawer-close { background: transparent; border: 1px solid rgba(198,156,109,0.45); color: #faf6f0; width: 32px; height: 32px; border-radius: 6px; font-size: 1.1rem; cursor: pointer; }",
-        ".vc-drawer-link { display: flex; align-items: center; justify-content: space-between; padding: 0.62rem 0.85rem; border-radius: 8px; color: rgba(250,246,240,0.9); text-decoration: none; font-size: 0.94rem; font-weight: 500; transition: background-color 0.18s ease, color 0.18s ease; }",
-        ".vc-drawer-link:hover { background: rgba(198,156,109,0.16); color: #ffffff; }",
-        ".vc-drawer-link.is-active { background: #c69c6d; color: #1a120e; font-weight: 700; }",
-        ".vc-drawer-badge { background: #6f4e37; color: #faf6f0; padding: 0.12rem 0.5rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }",
-        ".vc-header-bag { margin-left: auto !important; display: inline-flex !important; align-items: center !important; gap: 0.5rem !important; padding: 0.42rem 0.65rem !important; border-radius: 10px !important; border: 1.5px solid rgba(198,156,109,0.65) !important; background: linear-gradient(135deg, #2a1c14 0%, #1a120e 100%) !important; color: #faf6f0 !important; text-decoration: none !important; box-shadow: 0 4px 12px rgba(0,0,0,0.22) !important; transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important; }",
-        ".vc-header-bag:hover { transform: translateY(-2px) !important; border-color: #c69c6d !important; box-shadow: 0 6px 16px rgba(198,156,109,0.25) !important; color: #c69c6d !important; }",
-        ".vc-bag-icon { width: 18px !important; height: 18px !important; flex-shrink: 0 !important; stroke: #c69c6d !important; }",
-        ".vc-bag-pill { min-width: 22px !important; height: 22px !important; padding: 0 6px !important; border-radius: 999px !important; background: #c69c6d !important; color: #1a120e !important; font-size: 0.76rem !important; font-weight: 800 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; line-height: 1 !important; }"
-      ].join("");
-      document.head.appendChild(style);
-    }
-
-    const headerContainer = document.querySelector(
-      "header .header-inner, header > .container, nav.navbar > .container"
-    );
-    const inPages = /\/pages\//i.test(window.location.pathname);
-    const rootPrefix = inPages ? "../" : "";
-    const pagesPrefix = inPages ? "" : "pages/";
-
-    if (headerContainer) {
-      const legacyBrand = headerContainer.querySelector(".navbar-brand:not(.brand)");
-      if (legacyBrand) {
-        legacyBrand.className = "brand";
-        legacyBrand.setAttribute("href", rootPrefix + "index.html");
-        legacyBrand.innerHTML =
-          '<img class="brand-mark" src="' + rootPrefix + 'images/logo.jpg" alt="The Velvet Cup logo" />' +
-          '<span>The Velvet Cup<span class="brand-tagline">Specialty Coffee House</span></span>';
-      }
-
-      if (!headerContainer.querySelector(".vc-hamburger")) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "vc-hamburger";
-        btn.setAttribute("aria-label", "Open navigation menu");
-        btn.setAttribute("aria-expanded", "false");
-        btn.setAttribute("aria-controls", "vc-nav-drawer");
-        btn.innerHTML = "<span></span><span></span><span></span>";
-        headerContainer.insertBefore(btn, headerContainer.firstChild);
-      }
-    }
-
-    if (!document.getElementById("vc-nav-drawer")) {
-      const currentFile = normalizePath(window.location.href);
-
-      const links = [
-        { label: "Home Page", href: rootPrefix + "index.html" },
-        { label: "Full Menu", href: pagesPrefix + "menu.html" },
-        { label: "Drink Customizer", href: pagesPrefix + "customizer.html" },
-        { label: "Order Bag", href: pagesPrefix + "bag.html", isBag: true },
-        { label: "Gallery & Ambience", href: pagesPrefix + "gallery.html" },
-        { label: "Our Story Page", href: pagesPrefix + "story.html" },
-        { label: "Customer Reviews", href: pagesPrefix + "reviews.html" },
-        { label: "Location & Opening Hours", href: pagesPrefix + "location.html" },
-        { label: "Contact Us & FAQ's", href: pagesPrefix + "contact-faq.html" },
-        { label: "Velvet Subscription", href: "#" },
-        { label: "Table & Event Reservation", href: "#" },
-        { label: "Manage Account", href: "#" },
-        { label: "Pickup & Order Track", href: "#" },
-        { label: "Loyalty Reward Hub", href: "#" },
-        { label: "Redeem Page", href: "#" },
-      ];
-
-      const backdrop = document.createElement("div");
-      backdrop.id = "vc-drawer-backdrop";
-      backdrop.className = "vc-drawer-backdrop";
-
-      const drawer = document.createElement("aside");
-      drawer.id = "vc-nav-drawer";
-      drawer.className = "vc-drawer";
-      drawer.setAttribute("aria-label", "Site navigation");
-
-      const head = document.createElement("div");
-      head.className = "vc-drawer-head";
-      head.innerHTML =
-        '<span class="vc-drawer-title">The Velvet Cup</span>' +
-        '<button type="button" class="vc-drawer-close" aria-label="Close navigation menu">&times;</button>';
-      drawer.appendChild(head);
-
-      links.forEach(function (item) {
-        const a = document.createElement("a");
-        a.className = "vc-drawer-link";
-        a.href = item.href;
-        const isCurrent = normalizePath(item.href) === currentFile;
-        if (isCurrent) {
-          a.classList.add("is-active");
-          a.setAttribute("aria-current", "page");
-        }
-        const text = document.createElement("span");
-        text.textContent = item.label;
-        a.appendChild(text);
-
-        if (item.isBag) {
-          const badge = document.createElement("span");
-          badge.className = "vc-drawer-badge";
-          badge.setAttribute("data-cart-count", "");
-          badge.textContent = "0";
-          a.appendChild(badge);
-        }
-        drawer.appendChild(a);
-      });
-
-      document.body.appendChild(backdrop);
-      document.body.appendChild(drawer);
-
-      const toggleBtn = document.querySelector(".vc-hamburger");
-      const closeBtn = drawer.querySelector(".vc-drawer-close");
-
-      function setOpen(open) {
-        drawer.classList.toggle("is-open", open);
-        backdrop.classList.toggle("is-open", open);
-        if (toggleBtn) toggleBtn.setAttribute("aria-expanded", String(open));
-      }
-
-      if (toggleBtn) {
-        toggleBtn.addEventListener("click", function (e) {
-          e.stopPropagation();
-          setOpen(!drawer.classList.contains("is-open"));
-        });
-      }
-
-      closeBtn.addEventListener("click", function () {
-        setOpen(false);
-        if (toggleBtn) toggleBtn.focus();
-      });
-
-      backdrop.addEventListener("click", function () {
-        setOpen(false);
-      });
-
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && drawer.classList.contains("is-open")) {
-          setOpen(false);
-          if (toggleBtn) toggleBtn.focus();
-        }
-      });
-    }
+  function isInPagesDirectory() {
+    const path = String(window.location.pathname || "").replace(/\\/g, "/");
+    return path.indexOf("/pages/") !== -1;
   }
 
-  function renderGlobalFooter() {
-    const footer = document.querySelector("footer");
-    if (!footer) return;
+  function resolvePageHref(fileName) {
+    if (fileName === "index.html") {
+      return isInPagesDirectory() ? "../index.html" : "index.html";
+    }
+    return isInPagesDirectory() ? fileName : "pages/" + fileName;
+  }
 
-    const inPages = /\/pages\//i.test(window.location.pathname);
-    const rootPrefix = inPages ? "../" : "";
-    const pagesPrefix = inPages ? "" : "pages/";
+  function renderSharedHeader() {
+    if (!document.body) return;
 
-    const groups = [
-      {
-        title: "Explore & Order",
-        items: [
-          { label: "Home Page", href: rootPrefix + "index.html" },
-          { label: "Full Menu", href: pagesPrefix + "menu.html" },
-          { label: "Drink Customizer", href: pagesPrefix + "customizer.html" },
-          { label: "Order Bag", href: pagesPrefix + "bag.html" },
-        ],
-      },
-      {
-        title: "Visit & Stories",
-        items: [
-          { label: "Gallery & Ambience", href: pagesPrefix + "gallery.html" },
-          { label: "Our Story Page", href: pagesPrefix + "story.html" },
-          { label: "Customer Reviews", href: pagesPrefix + "reviews.html" },
-          { label: "Location & Opening Hours", href: pagesPrefix + "location.html" },
-          { label: "Contact Us & FAQ's", href: pagesPrefix + "contact-faq.html" },
-        ],
-      },
-      {
-        title: "Membership & Rewards",
-        items: [
-          { label: "Velvet Subscription", href: "#" },
-          { label: "Table & Event Reservation", href: "#" },
-          { label: "Manage Account", href: "#" },
-          { label: "Pickup & Order Track", href: "#" },
-          { label: "Loyalty Reward Hub", href: "#" },
-          { label: "Redeem Page", href: "#" },
-        ],
-      },
+    let header = document.querySelector("header.site-header, body > header");
+    if (!header) {
+      header = document.createElement("header");
+      document.body.insertBefore(header, document.body.firstChild);
+    }
+
+    header.className = "site-header vc-header";
+
+    const navItems = [
+      { label: "Home", href: resolvePageHref("index.html") },
+      { label: "Our Story", href: resolvePageHref("our-story.html") },
+      { label: "Gallery", href: resolvePageHref("gallery.html") },
+      { label: "Menu", href: resolvePageHref("menu.html") },
+      { label: "Rewards", href: resolvePageHref("subscription.html"), isRewards: true },
+      { label: "Reserve", href: resolvePageHref("reserve.html") },
+      { label: "Contact", href: resolvePageHref("contact.html") },
     ];
 
-    footer.className = "site-footer";
-    footer.style.cssText = "background:#ffffff;border-top:1px solid #e5dacb;color:#6e5a4f;font-size:0.88rem;padding:2rem 1.25rem;";
-    footer.innerHTML =
-      '<div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;">' +
-      '<div><strong style="color:#2c1e16;font-family:Georgia,serif;font-size:1.05rem;">The Velvet Cup</strong><br/>F-7 Markaz, Islamabad<br/>Open Daily 8:00 AM – 11:30 PM<br/><small>&copy; 2026 The Velvet Cup. All rights reserved.</small></div>' +
-      groups
-        .map(function (g) {
+    const navLinksHtml = navItems
+      .map(function (item) {
+        if (item.isRewards) {
           return (
-            '<div><strong style="color:#2c1e16;display:block;margin-bottom:0.45rem;">' +
-            g.title +
-            '</strong><ul style="list-style:none;padding:0;margin:0;display:grid;gap:0.28rem;">' +
-            g.items
-              .map(function (it) {
-                return (
-                  '<li><a href="' +
-                  it.href +
-                  '" style="color:#6e5a4f;text-decoration:none;">' +
-                  it.label +
-                  "</a></li>"
-                );
-              })
-              .join("") +
-            "</ul></div>"
+            '<li><a href="' +
+            item.href +
+            '">' +
+            item.label +
+            ' <span class="points-badge vc-points-badge" data-points-count aria-label="Velvet Points">0</span></a></li>'
           );
-        })
-        .join("") +
-      "</div>";
+        }
+        return '<li><a href="' + item.href + '">' + item.label + "</a></li>";
+      })
+      .join("");
+
+    header.innerHTML = [
+      '<div class="container vc-header-inner">',
+      '  <a class="brand vc-brand" href="' + resolvePageHref("index.html") + '">',
+      '    <svg class="vc-logo" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true" focusable="false">',
+      '      <path d="M20 14.5C20 14.5 15.2 11.4 15.2 8.4C15.2 6.7 16.6 5.5 18.2 5.5C19.2 5.5 19.8 6.1 20 6.5C20.2 6.1 20.8 5.5 21.8 5.5C23.4 5.5 24.8 6.7 24.8 8.4C24.8 11.4 20 14.5 20 14.5Z" fill="var(--vc-gold, #c9a24e)"/>',
+      '      <path d="M9.5 15.5C11 24.5 15 31 20 34.5C16.5 28.5 14.2 22.5 13.5 16.5" fill="none" stroke="var(--vc-cream-text, #f3e7cf)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>',
+      '      <path d="M30.5 15.5C29 24.5 25 31 20 34.5C23.5 28.5 25.8 22.5 26.5 16.5" fill="none" stroke="var(--vc-gold, #c9a24e)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>',
+      '      <path d="M8.8 17.5C6.8 17.5 6.8 21.2 9.2 21.2" fill="none" stroke="var(--vc-cream-text, #f3e7cf)" stroke-width="1.6" stroke-linecap="round"/>',
+      '      <path d="M31.2 17.5C33.2 17.5 33.2 21.2 30.8 21.2" fill="none" stroke="var(--vc-gold, #c9a24e)" stroke-width="1.6" stroke-linecap="round"/>',
+      "    </svg>",
+      '    <span class="vc-wordmark">THE VELVET CUP</span>',
+      "  </a>",
+      '  <button type="button" class="nav-toggle vc-hamburger" data-nav-toggle aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation menu">',
+      '    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">',
+      '      <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+      "    </svg>",
+      "  </button>",
+      '  <nav id="primary-navigation" class="site-nav vc-nav" aria-label="Primary Navigation">',
+      "    <ul>" + navLinksHtml + "</ul>",
+      "  </nav>",
+      '  <div class="vc-header-actions">',
+      '    <a class="vc-bag-link" href="' + resolvePageHref("order.html") + '" aria-label="Order bag">',
+      '      <svg class="vc-bag-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">',
+      '        <path d="M6 8h12l1 12H5L6 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+      '        <path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+      "      </svg>",
+      '      <span class="cart-badge vc-cart-count" data-cart-count>0</span>',
+      "    </a>",
+      '    <a class="btn btn-gold vc-join-btn" href="' + resolvePageHref("subscription.html") + '">Join Club</a>',
+      "  </div>",
+      "</div>",
+    ].join("\n");
+  }
+
+  function renderSharedFooter() {
+    if (!document.body) return;
+
+    let footer = document.querySelector("footer.site-footer, body > footer");
+    if (!footer) {
+      footer = document.createElement("footer");
+      document.body.appendChild(footer);
+    }
+
+    footer.className = "site-footer vc-footer";
+
+    footer.innerHTML = [
+      '<div class="container vc-footer-inner">',
+      '  <div class="vc-footer-col">',
+      "    <h3>Quick Links</h3>",
+      '    <ul class="footer-links vc-quick-links">',
+      '      <li><a href="' + resolvePageHref("index.html") + '">Home</a></li>',
+      '      <li><a href="' + resolvePageHref("subscription.html") + '">Rewards</a></li>',
+      '      <li><a href="' + resolvePageHref("gallery.html") + '">Gallery</a></li>',
+      '      <li><a href="' + resolvePageHref("contact.html") + '">Contact</a></li>',
+      "    </ul>",
+      "  </div>",
+      '  <div class="vc-footer-col">',
+      "    <h3>Islamabad</h3>",
+      '    <p class="vc-location-line">',
+      '      <svg class="vc-pin-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">',
+      '        <path d="M12 21s-6-5.5-6-10.5a6 6 0 1 1 12 0C18 15.5 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+      '        <circle cx="12" cy="10.5" r="2.2" fill="currentColor"/>',
+      "      </svg>",
+      "      <span>F-7 Markaz, Islamabad</span>",
+      "    </p>",
+      "  </div>",
+      '  <div class="vc-footer-meta">',
+      '    <p class="vc-ai-note">Images generated with AI</p>',
+      "  </div>",
+      "</div>",
+    ].join("\n");
+  }
   }
 
   /* ------------------------------------------------------------------------
      Initialization & Public API
      ------------------------------------------------------------------------ */
   function init() {
-    initGlobalDrawer();
-    renderGlobalFooter();
+    renderSharedHeader();
+    renderSharedFooter();
     highlightActiveNav();
     initMobileMenu();
     updateCartBadge();
@@ -728,6 +619,8 @@
     updatePointsBadge: updatePointsBadge,
     // UI Helpers
     formatPKR: formatPKR,
+    renderSharedHeader: renderSharedHeader,
+    renderSharedFooter: renderSharedFooter,
     highlightActiveNav: highlightActiveNav,
     initMobileMenu: initMobileMenu,
     showToast: showToast,
