@@ -102,7 +102,16 @@
     const key = buildItemKey(item);
     const cart = getCart();
     const existing = cart.find(function (entry) {
-      return entry.key === key || (entry.id && item.id && entry.id === item.id && !item.size && !item.milk && !entry.size && !entry.milk);
+      return (
+        entry.key === key ||
+        (entry.id &&
+          item.id &&
+          entry.id === item.id &&
+          !item.size &&
+          !item.milk &&
+          !entry.size &&
+          !entry.milk)
+      );
     });
 
     if (existing) {
@@ -361,7 +370,7 @@
 
   function highlightActiveNav() {
     const currentFile = normalizePath(window.location.href);
-    const links = document.querySelectorAll("header nav a, .site-nav a");
+    const links = document.querySelectorAll("header nav a, .site-nav a, #vc-nav-drawer a");
 
     links.forEach(function (link) {
       const href = link.getAttribute("href");
@@ -381,25 +390,31 @@
 
   function initMobileMenu() {
     const toggle = document.querySelector(".nav-toggle, [data-nav-toggle]");
-    const nav = document.querySelector(".site-nav, header nav");
+    const nav = document.querySelector(".site-nav");
     if (!toggle || !nav) return;
 
     nav.classList.add("has-nav-toggle");
     ensureToastStyles();
     toggle.setAttribute("aria-expanded", "false");
 
-    toggle.addEventListener("click", function () {
-      const isOpen = nav.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", String(isOpen));
-    });
+    if (toggle.dataset.vcMobileBound !== "true") {
+      toggle.dataset.vcMobileBound = "true";
+      toggle.addEventListener("click", function () {
+        const isOpen = nav.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
 
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && nav.classList.contains("is-open")) {
-        nav.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.focus();
-      }
-    });
+    if (!document.documentElement.dataset.vcMobileEscBound) {
+      document.documentElement.dataset.vcMobileEscBound = "true";
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && nav.classList.contains("is-open")) {
+          nav.classList.remove("is-open");
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.focus();
+        }
+      });
+    }
   }
 
   function ensureToastStyles() {
@@ -464,7 +479,7 @@
      ------------------------------------------------------------------------ */
   function isInPagesDirectory() {
     var path = String(window.location.pathname || "").replace(/\\/g, "/");
-    return path.indexOf("/pages/") !== -1;
+    return /(?:^|\/)pages(?:\/|$)/i.test(path);
   }
 
   function resolvePageHref(fileName) {
@@ -475,27 +490,24 @@
   }
 
   /* ------------------------------------------------------------------------
-     Global Navigation Drawer (Hamburger ☰ → full-page link list)
-     Works on EVERY page automatically — no HTML edits needed.
+     Global Navigation Drawer (Hamburger -> full-page link list)
      ------------------------------------------------------------------------ */
-
-  /** All 15 site pages in display order */
   var DRAWER_LINKS = [
-    { label: "Home Page",                file: "index.html"         },
-    { label: "Full Menu",                file: "menu.html"          },
-    { label: "Drink Customizer",         file: "customizer.html"    },
-    { label: "Order Bag",                file: "bag.html",   isBag: true },
-    { label: "Gallery & Ambience",       file: "gallery.html"       },
-    { label: "Our Story",               file: "story.html"         },
-    { label: "Customer Reviews",         file: "reviews.html"       },
-    { label: "Location & Opening Hours", file: "location.html"      },
-    { label: "Contact Us & FAQ's",       file: "contact-faq.html"   },
-    { label: "Velvet Subscription",      file: "subscription.html"  },
-    { label: "Table & Event Reservation",file: "reserve.html"       },
-    { label: "Manage Account",           file: "account.html"       },
-    { label: "Pickup & Order Track",     file: "order-tracking.html"},
-    { label: "Loyalty Reward Hub",       file: "reward-hub.html"    },
-    { label: "Redeem Perks",             file: "redeem-perks.html"  },
+    { label: "Home Page",                 file: "index.html"          },
+    { label: "Full Menu",                 file: "menu.html"           },
+    { label: "Drink Customizer",          file: "customizer.html"     },
+    { label: "Order Bag",                 file: "bag.html", isBag: true },
+    { label: "Gallery & Ambience",        file: "gallery.html"        },
+    { label: "Our Story",                 file: "story.html"          },
+    { label: "Customer Reviews",          file: "reviews.html"        },
+    { label: "Location & Opening Hours",  file: "location.html"       },
+    { label: "Contact Us & FAQ's",        file: "contact-faq.html"    },
+    { label: "Velvet Subscription",       file: "subscription.html"   },
+    { label: "Table & Event Reservation", file: "reserve.html"        },
+    { label: "Manage Account",            file: "account.html"        },
+    { label: "Pickup & Order Track",      file: "order-tracking.html" },
+    { label: "Loyalty Reward Hub",        file: "reward-hub.html"     },
+    { label: "Redeem Perks",              file: "redeem-perks.html"   },
   ];
 
   function ensureDrawerStyles() {
@@ -503,7 +515,7 @@
     var s = document.createElement("style");
     s.id = "vc-drawer-styles";
     s.textContent = [
-      /* Hamburger button */
+      "header img.brand-mark,header .brand img,.site-header img.brand-mark,.site-header .brand img{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;max-width:38px!important;max-height:38px!important;flex:0 0 38px!important;border-radius:50%!important;object-fit:cover!important}",
       ".vc-hamburger{display:inline-flex!important;visibility:visible!important;opacity:1!important;flex-direction:column;justify-content:center;align-items:center;gap:4.5px;width:36px;height:36px;padding:6px;border:1.5px solid rgba(198,156,109,.55);border-radius:6px;background:transparent;cursor:pointer;flex-shrink:0;z-index:210;transition:border-color .25s ease,background-color .25s ease}",
       ".vc-hamburger:hover{background-color:rgba(198,156,109,.18);border-color:#c69c6d}",
       ".vc-hamburger span{display:block;width:20px;height:2px;background-color:#faf6f0;border-radius:1px;transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .2s ease;transform-origin:center}",
@@ -511,215 +523,4 @@
       ".vc-hamburger.is-open span:nth-child(2){opacity:0;transform:scaleX(0)}",
       ".vc-hamburger.is-open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}",
       ".vc-hamburger.is-open{border-color:#c69c6d;background-color:rgba(198,156,109,.12)}",
-      /* Backdrop */
-      ".vc-drawer-backdrop{position:fixed;inset:0;z-index:199;background:rgba(26,18,14,.55);opacity:0;pointer-events:none;transition:opacity .35s ease}",
-      ".vc-drawer-backdrop.is-open{opacity:1;pointer-events:auto}",
-      /* Drawer panel */
-      ".vc-drawer{position:fixed;top:0;left:0;width:min(320px,85vw);height:100vh;height:100dvh;z-index:200;background:linear-gradient(180deg,#231710 0%,#2c1e16 100%);border-right:2px solid #c69c6d;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:2px;padding:5rem 0 2rem;transform:translateX(-101%);transition:transform .38s cubic-bezier(.22,1,.36,1);box-shadow:8px 0 32px rgba(26,18,14,.4)}",
-      ".vc-drawer.is-open{transform:translateX(0)}",
-      /* Links */
-      ".vc-drawer-link{display:flex;align-items:center;justify-content:space-between;padding:.72rem 1.6rem;color:rgba(250,246,240,.88);font-size:.95rem;font-weight:500;text-decoration:none;border-left:3px solid transparent;transition:background-color .2s ease,color .2s ease,border-color .2s ease,padding-left .2s ease}",
-      ".vc-drawer-link:hover{background-color:rgba(198,156,109,.14);color:#faf6f0;border-left-color:rgba(198,156,109,.5);padding-left:1.85rem}",
-      ".vc-drawer-link.is-active{background-color:rgba(198,156,109,.22);color:#c69c6d;font-weight:700;border-left-color:#c69c6d}",
-      /* Badges */
-      ".vc-drawer-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background-color:#c69c6d;color:#231710;font-size:.72rem;font-weight:700;line-height:1}",
-      ".vc-header-bag{position:relative;display:inline-flex;align-items:center;justify-content:center;margin-left:auto;color:#faf6f0;transition:color .2s ease,transform .2s ease;flex-shrink:0}",
-      ".vc-header-bag:hover{color:#c69c6d;transform:scale(1.08)}",
-      ".vc-bag-icon{display:inline-block;vertical-align:middle}",
-      ".vc-bag-pill{position:absolute;top:-6px;right:-8px;display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background-color:#c69c6d;color:#231710;font-size:.68rem;font-weight:700;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.25)}",
-      /* Staggered link animation */
-      ".vc-drawer.is-open .vc-drawer-link{animation:vcDLI .35s cubic-bezier(.22,1,.36,1) both}",
-      ".vc-drawer.is-open .vc-drawer-link:nth-child(1){animation-delay:.04s}",
-      ".vc-drawer.is-open .vc-drawer-link:nth-child(2){animation-delay:.07s}",
-      ".vc-drawer.is-open .vc-drawer-link:nth-child(3){animation-delay:.10s}",
-      ".vc-drawer.is-open .vc-drawer-link:nth-child(4){animation-delay:.13s}",
-      ".vc-drawer.is-open .vc-drawer-link:nth-child(5){animation-delay:.16s}",
-      ".vc-drawer.is-open .vc-drawer-link:nth-child(6){animation-delay:.19s}",
-      ".vc-drawer.is-open .vc-drawer-link:nth-child(7){animation-delay:.22s}",
-      ".vc-drawer.is-open .vc-drawer-link:nth-child(8){animation-delay:.25s}",
-      ".vc-drawer.is-open .vc-drawer-link:nth-child(9){animation-delay:.28s}",
-      ".vc-drawer.is-open .vc-drawer-link:nth-child(10){animation-delay:.31s}",
-      ".vc-drawer.is-open .vc-drawer-link:nth-child(11){animation-delay:.34s}",
-      ".vc-drawer.is-open .vc-drawer-link:nth-child(12){animation-delay:.37s}",
-      ".vc-drawer.is-open .vc-drawer-link:nth-child(13){animation-delay:.40s}",
-      ".vc-drawer.is-open .vc-drawer-link:nth-child(14){animation-delay:.43s}",
-      ".vc-drawer.is-open .vc-drawer-link:nth-child(15){animation-delay:.46s}",
-      "@keyframes vcDLI{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}",
-      /* Reduced motion */
-      "@media(prefers-reduced-motion:reduce){.vc-drawer,.vc-drawer-backdrop{transition-duration:.01ms!important}.vc-drawer.is-open .vc-drawer-link{animation:none!important;opacity:1;transform:none}}"
-    ].join("");
-    document.head.appendChild(s);
-  }
-
-  function initGlobalDrawer() {
-    if (!document.body) return;
-
-    /* ---- 0. Inject drawer CSS (works even without style.css) ---- */
-    ensureDrawerStyles();
-
-    /* ---- 1. Find or create <header> ---- */
-    var header = document.querySelector("header.site-header, body > header");
-    if (!header) {
-      header = document.createElement("header");
-      header.className = "site-header";
-      document.body.insertBefore(header, document.body.firstChild);
-    }
-
-    /* ---- 2. Find or create .header-inner ---- */
-    var inner = header.querySelector(".header-inner");
-    if (!inner) {
-      inner = document.createElement("div");
-      inner.className = "header-inner";
-      /* Migrate existing header children into the wrapper */
-      while (header.firstChild) inner.appendChild(header.firstChild);
-      header.appendChild(inner);
-    }
-
-    /* ---- 3. Inject ☰ button if missing ---- */
-    var hamburger = inner.querySelector(".vc-hamburger");
-    if (!hamburger) {
-      hamburger = document.createElement("button");
-      hamburger.type = "button";
-      hamburger.className = "vc-hamburger";
-      hamburger.setAttribute("aria-label", "Open navigation menu");
-      hamburger.setAttribute("aria-expanded", "false");
-      hamburger.setAttribute("aria-controls", "vc-nav-drawer");
-      hamburger.innerHTML = "<span></span><span></span><span></span>";
-      inner.insertBefore(hamburger, inner.firstChild);
-    }
-
-    /* ---- 4. Inject bag badge if missing ---- */
-    if (!inner.querySelector(".vc-header-bag")) {
-      var bagLink = document.createElement("a");
-      bagLink.className = "vc-header-bag";
-      bagLink.href = resolvePageHref("bag.html");
-      bagLink.setAttribute("aria-label", "Order Bag");
-      bagLink.innerHTML =
-        '<svg class="vc-bag-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-        '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>' +
-        '<line x1="3" y1="6" x2="21" y2="6"></line>' +
-        '<path d="M16 10a4 4 0 0 1-8 0"></path>' +
-        '</svg>' +
-        '<span class="vc-bag-pill" data-cart-count>0</span>';
-      inner.appendChild(bagLink);
-    }
-
-    /* ---- 5. Build drawer panel ---- */
-    var existing = document.getElementById("vc-nav-drawer");
-    if (existing) existing.parentNode.removeChild(existing);
-
-    var drawer = document.createElement("nav");
-    drawer.id = "vc-nav-drawer";
-    drawer.className = "vc-drawer";
-    drawer.setAttribute("aria-label", "Site Navigation");
-
-    var currentFile = normalizePath(window.location.href);
-    var linksHtml = "";
-    DRAWER_LINKS.forEach(function (item) {
-      var href = resolvePageHref(item.file);
-      var isActive = normalizePath(href) === currentFile;
-      var cls = "vc-drawer-link" + (isActive ? " is-active" : "");
-      var badge = item.isBag
-        ? ' <span class="vc-drawer-badge" data-cart-count>0</span>'
-        : "";
-      linksHtml += '<a class="' + cls + '" href="' + href + '">' + item.label + badge + "</a>";
-    });
-    drawer.innerHTML = linksHtml;
-
-    /* ---- 6. Build backdrop ---- */
-    var backdrop = document.createElement("div");
-    backdrop.className = "vc-drawer-backdrop";
-
-    document.body.appendChild(backdrop);
-    document.body.appendChild(drawer);
-
-    /* ---- 7. Toggle logic ---- */
-    var isOpen = false;
-
-    function openDrawer() {
-      isOpen = true;
-      drawer.classList.add("is-open");
-      backdrop.classList.add("is-open");
-      hamburger.classList.add("is-open");
-      hamburger.setAttribute("aria-expanded", "true");
-    }
-
-    function closeDrawer() {
-      isOpen = false;
-      drawer.classList.remove("is-open");
-      backdrop.classList.remove("is-open");
-      hamburger.classList.remove("is-open");
-      hamburger.setAttribute("aria-expanded", "false");
-    }
-
-    hamburger.addEventListener("click", function (e) {
-      e.stopPropagation();
-      if (isOpen) closeDrawer(); else openDrawer();
-    });
-
-    backdrop.addEventListener("click", closeDrawer);
-
-    drawer.addEventListener("click", function (e) {
-      if (e.target.closest(".vc-drawer-link")) closeDrawer();
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && isOpen) {
-        closeDrawer();
-        hamburger.focus();
-      }
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     Initialization & Public API
-     ------------------------------------------------------------------------ */
-  function init() {
-    initGlobalDrawer();
-    highlightActiveNav();
-    initMobileMenu();
-    updateCartBadge();
-    updatePointsBadge();
-  }
-
-  var VelvetApp = {
-    STORAGE_KEYS: STORAGE_KEYS,
-    DEFAULT_TAX_RATE: DEFAULT_TAX_RATE,
-    // Cart
-    getCart: getCart,
-    addToCart: addToCart,
-    removeFromCart: removeFromCart,
-    updateQuantity: updateQuantity,
-    clearCart: clearCart,
-    getCartTotals: getCartTotals,
-    updateCartBadge: updateCartBadge,
-    // Loyalty & Account
-    getAccount: getAccount,
-    updateAccount: updateAccount,
-    getVelvetPoints: getVelvetPoints,
-    addVelvetPoints: addVelvetPoints,
-    redeemVelvetPoints: redeemVelvetPoints,
-    setSubscriptionTier: setSubscriptionTier,
-    getOrderHistory: getOrderHistory,
-    placeOrder: placeOrder,
-    updatePointsBadge: updatePointsBadge,
-    // UI Helpers
-    formatPKR: formatPKR,
-    initGlobalDrawer: initGlobalDrawer,
-    highlightActiveNav: highlightActiveNav,
-    initMobileMenu: initMobileMenu,
-    showToast: showToast,
-    init: init,
-    // Path helpers
-    isInPagesDirectory: isInPagesDirectory,
-    resolvePageHref: resolvePageHref,
-  };
-
-  window.VelvetApp = VelvetApp;
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
-})(window, document);
+      ".vc-drawer-backdrop{position:fixed;inset:0;z-index:199;background:rgba(26,18,14,.55);opacity:0;pointer-events:none;transition:opacity
