@@ -4,58 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Order Tracking — The Velvet Cup</title>
-  <!-- Shared stylesheet for typography, colors, header, and responsive grids -->
- 26i-3192
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <!-- Shared Navigation Header (identical across all 3 pages) -->
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="header-top-row">
-        <a class="brand" href="order-tracking.html">
-          <img
-            class="brand-mark"
-            src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23231710'/%3E%3Cpath d='M18 24h24v12a12 12 0 0 1-24 0V24z' fill='%23c69c6d'/%3E%3Cpath d='M42 26h4a5 5 0 0 1 0 10h-4' fill='none' stroke='%23c69c6d' stroke-width='3'/%3E%3Cpath d='M25 18c0-3 3-4 2-7M33 18c0-3 3-4 2-7' stroke='%23faf6f0' stroke-width='2.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"
-            alt="The Velvet Cup Logo"
-          >
-          <span>
-            The Velvet Cup
-            <span class="brand-tagline">Specialty Coffee &amp; Rewards</span>
-          </span>
-        </a>
-
-        <!-- Mobile menu button (toggles .is-open on #primary-nav via script.js) -->
-        <button
-          class="nav-toggle"
-          type="button"
-          data-nav-toggle
-          aria-controls="primary-nav"
-          aria-expanded="false"
-        >
-          ☰ Menu
-        </button>
-      </div>
-
-      <nav id="primary-nav" class="site-nav" aria-label="Main Navigation">
-        <ul>
-          <li><a href="order-tracking.html">Order Tracking</a></li>
-          <li><a href="reward-hub.html">Reward Hub</a></li>
-          <li><a href="redeem-perks.html">Redeem Perks</a></li>
-          <li><a href="redeem-perks.html#my-vouchers">My Vouchers</a></li>
-          <li>
-            <a class="nav-points-pill" href="reward-hub.html" title="View your Velvet Points">
-              ★ <span data-points-count>450</span> pts
-            </a>
-          </li>
-        </ul>
-      </nav>
-
+  <link rel="icon" href="../images/logo.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css">
-<link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/animations.css">
 </head>
 <body>
-  <header class="site-header" style="background: linear-gradient(135deg, #231710 0%, #2c1e16 100%); border-bottom: 2px solid #c69c6d; position: sticky; top: 0; z-index: 100;">
+  <header class="site-header" style="background: linear-gradient(135deg, #231710 0%, #2c1e16 100%); border-bottom: 2px solid #c69c6d; position: sticky; top: 0; z-index: 1030;">
     <div class="header-inner" style="display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 0.85rem; max-width: 1100px; margin: 0 auto; padding: 0.9rem 1.25rem;">
       <button type="button" class="vc-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="vc-nav-drawer">
         <span></span><span></span><span></span>
@@ -72,7 +29,6 @@
         </svg>
         <span class="vc-bag-pill" data-cart-count>0</span>
       </a>
- main
     </div>
   </header>
 
@@ -230,25 +186,44 @@
     </section>
   </main>
 
-  <!-- Shared Footer (identical across all 3 pages) -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <p>&copy; 2026 The Velvet Cup. Freshly roasted daily.</p>
-      <ul class="footer-links">
-        <li><a href="order-tracking.html">Order Tracking</a></li>
-        <li><a href="reward-hub.html">Reward Hub</a></li>
-        <li><a href="redeem-perks.html">Redeem Perks</a></li>
-        <li><a href="order-tracking.html#pickup-help">Need Help?</a></li>
-      </ul>
+  <footer class="vc-footer" style="background:#1a0f0a;padding:3rem 0 1.5rem;">
+    <div style="max-width:1100px;margin:0 auto;padding:0 1.5rem;">
+      <div style="display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;margin-bottom:2rem;">
+        <div style="min-width:200px;flex:2;">
+          <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.75rem;">
+            <img src="../images/logo.jpg" alt="The Velvet Cup logo" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+            <span style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;">The Velvet Cup</span>
+          </div>
+          <p style="font-size:.85rem;color:#a08070;margin-bottom:.5rem;">Specialty espresso bar, single-origin roastery, and tasting loyalty club.</p>
+          <p style="font-size:.85rem;color:#c89d66;margin:0;">F-7 Markaz, Islamabad &mdash; Mon&ndash;Fri: 8 AM&ndash;11:30 PM &middot; Sat&ndash;Sun: 8 AM&ndash;2 AM</p>
+        </div>
+        <div style="min-width:140px;flex:1;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:.85rem;font-weight:700;color:#c89d66;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.75rem;">Quick Links</h3>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.35rem;">
+            <li><a href="../index.html" style="color:#a08070;text-decoration:none;font-size:.85rem;">Home</a></li>
+            <li><a href="story.html" style="color:#a08070;text-decoration:none;font-size:.85rem;">Our Story</a></li>
+            <li><a href="gallery.html" style="color:#a08070;text-decoration:none;font-size:.85rem;">Gallery</a></li>
+            <li><a href="menu.html" style="color:#a08070;text-decoration:none;font-size:.85rem;">Menu</a></li>
+            <li><a href="reward-hub.html" style="color:#a08070;text-decoration:none;font-size:.85rem;">Rewards</a></li>
+            <li><a href="contact-faq.html" style="color:#a08070;text-decoration:none;font-size:.85rem;">Contact</a></li>
+          </ul>
+        </div>
+        <div style="min-width:140px;flex:1;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:.85rem;font-weight:700;color:#c89d66;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.75rem;">Visit &amp; Club</h3>
+          <p style="font-size:.85rem;color:#a08070;margin-bottom:.35rem;">F-7 Markaz, Islamabad</p>
+          <p style="font-size:.85rem;color:#a08070;margin-bottom:.75rem;">Member Code: <strong style="color:#c89d66;">VELVET15</strong></p>
+          <a href="subscription.html" style="display:inline-block;padding:.4rem .9rem;background:#c89d66;color:#231710;border-radius:999px;font-size:.8rem;font-weight:700;text-decoration:none;">Subscribe</a>
+        </div>
+      </div>
+      <div style="border-top:1px solid rgba(198,156,109,.18);padding-top:1.25rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;">
+        <span style="font-size:.78rem;color:#6e5a4f;">&copy; 2026 The Velvet Cup. All rights reserved.</span>
+        <span style="font-size:.78rem;color:#6e5a4f;">Image generated by Gemini</span>
+      </div>
     </div>
   </footer>
- 26i-3192
-
-  <!-- Shared JavaScript powering localStorage state and interactive UI -->
-  <script src="script.js"></script>
 
   <script src="../js/app.js" defer></script>
+  <script src="../js/rewards-orders.js" defer></script>
   <script src="../js/animations.js" defer></script>
- main
 </body>
 </html>
