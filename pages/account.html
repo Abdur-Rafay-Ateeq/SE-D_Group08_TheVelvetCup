@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Your Account — The Velvet Cup</title>
+
+  <!-- Shared stylesheet & script (exactly like subscription.html & reserve.html) -->
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/app.js" defer></script>
+
+  <!-- Page‑specific styles (all in one <style> block) -->
+  <style>
+    /* Layout & sizing – use the existing --vc‑* tokens */
+    .acc-main {
+      min-height: calc(100vh - var(--vc-header-h, 60px) - var(--vc-footer-h, 140px));
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 1vh, 12px);
+    }
+
+    .acc-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: clamp(12px, 2vh, 24px); /* space below shared header */
+    }
+
+    .acc-title-row h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.2rem, 3vw, 2.8rem);
+      margin: 0;
+      color: var(--vc-ink);
+    }
+
+    .acc-badge {
+      background-color: var(--vc-gold);
+      color: var(--vc-ink);
+      border-radius: var(--radius-pill);
+      padding: 0.22rem 0.65rem;
+      font-size: 0.9rem;
+    }
+
+    .acc-logout-btn {
+      background-color: var(--surface);
+      color: var(--vc-ink);
+      border: 1px solid var(--vc-gold);
+      border-radius: var(--radius-pill);
+      padding: 0.35rem 0.9rem;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .acc-grid {
+      display: grid;
+      gap: clamp(12px, 1.5vh, 20px);
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @media (max-width: 768px) {
+      .acc-grid { grid-template-columns: 1fr; }
+    }
+
+    .acc-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: clamp(0.8rem, 1.2vh, 1.2rem);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 1vh, 12px);
+    }
+
+    .acc-card h2 {
+      text-align: center;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(1.4rem, 2vw, 1.6rem);
+      margin: 0;
+    }
+
+    .acc-form-group label {
+      font-size: 0.9rem;
+      color: var(--vc-ink);
+    }
+
+    .acc-form-group input {
+      height: 42px;
+      border: 1px solid var(--vc-cream);
+      border-radius: var(--radius-sm);
+      background-color: var(--vc-cream-light);
+      padding: 0.5rem;
+    }
+
+    .acc-toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .acc-toggle-label {
+      font-size: 0.9rem;
+      color: var(--vc-ink);
+    }
+
+    /* Pill‑shaped toggle */
+    .acc-toggle {
+      position: relative;
+      width: 44px;
+      height: 24px;
+    }
+
+    .acc-toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .acc-toggle .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: var(--vc-cream);
+      border: 1px solid var(--vc-gold);
+      border-radius: var(--radius-pill);
+      transition: var(--transition);
+    }
+
+    .acc-toggle .slider:before {
+      content: "";
+      position: absolute;
+      height: 20px;
+      width: 20px;
+      left: 2px;
+      bottom: 2px;
+      background-color: white;
+      border-radius: 50%;
+      transition: var(--transition);
+    }
+
+    .acc-toggle input:checked + .slider {
+      background-color: var(--vc-gold);
+    }
+
+    .acc-toggle input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    .acc-save-btn {
+      background-color: var(--vc-gold);
+      color: var(--vc-ink);
+      border: 1px solid var(--vc-gold);
+      border-radius: var(--radius-pill);
+      height: 44px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .acc-sub-info {
+      text-align: center;
+      margin: 0.3rem 0;
+      font-size: 0.95rem;
+    }
+
+    .acc-sub-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .acc-btn {
+      flex: 1;
+      height: 38px;
+      font-size: 0.9rem;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+
+    .acc-btn-gold {
+      background-color: var(--vc-gold);
+      color: var(--vc-ink);
+      border: 1px solid var(--vc-gold);
+    }
+
+    .acc-btn-outline {
+      background-color: white;
+      color: var(--vc-ink);
+      border: 1px solid var(--vc-gold);
+    }
+
+    .acc-booking-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding: 4px 0;
+    }
+
+    .acc-cancel-link {
+      color: brown;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .acc-modal {
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: var(--vc-cream-light);
+      border: 2px solid var(--vc-gold);
+      padding: 1rem;
+      z-index: 1000;
+      display: none;
+    }
+
+    .acc-modal.show { display: block; }
+
+    .acc-logout-msg {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: var(--vc-ink);
+    }
+  </style>
+<link rel="stylesheet" href="../css/animations.css">
+</head>
+
+<body>
+  <header class="site-header" style="background: linear-gradient(135deg, #231710 0%, #2c1e16 100%); border-bottom: 2px solid #c69c6d; position: sticky; top: 0; z-index: 100;">
+    <div class="header-inner" style="display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 0.85rem; max-width: 1100px; margin: 0 auto; padding: 0.9rem 1.25rem;">
+      <button type="button" class="vc-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="vc-nav-drawer">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="brand" href="../index.html">
+        <img class="brand-mark" src="../images/logo.jpg" alt="The Velvet Cup logo" />
+        <span>The Velvet Cup<span class="brand-tagline">Specialty Coffee House</span></span>
+      </a>
+      <a class="vc-header-bag" href="bag.html" aria-label="Order Bag">
+        <svg class="vc-bag-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span class="vc-bag-pill" data-cart-count>0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container acc-main">
+
+    <!-- 1️⃣ Title row -->
+    <section class="acc-title-row">
+      <h1>Manage Your Account</h1>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="acc-badge" id="acc-profile-badge">Guest • Velvet Gold</span>
+        <button class="acc-logout-btn" id="acc-logout-btn">Log Out</button>
+      </div>
+    </section>
+
+    <!-- Message area for logout confirmation -->
+    <div id="acc-logout-msg" class="acc-logout-msg" style="display:none;"></div>
+
+    <!-- 2️⃣ Two‑column grid -->
+    <section class="acc-grid">
+
+      <!-- LEFT column -->
+      <div class="acc-left">
+        <div class="acc-card">
+          <h2>Profile &amp; Preferences</h2>
+
+          <div class="acc-form-group">
+            <label for="acc-fullname">Full Name</label>
+            <input type="text" id="acc-fullname" placeholder="Ali Khan">
+            <div class="acc-error" id="acc-error-fullname" style="color:red;display:none;">Name is required.</div>
+          </div>
+
+          <div class="acc-form-group">
+            <label for="acc-email">Email</label>
+            <input type="email" id="acc-email" placeholder="ali@velvetcup.pk">
+            <div class="acc-error" id="acc-error-email" style="color:red;display:none;">Enter a valid email.</div>
+          </div>
+
+          <div class="acc-form-group">
+            <label for="acc-drink">Favorite Drink</label>
+            <input type="text" id="acc-drink" placeholder="Oat Velvet Latte">
+            <div class="acc-error" id="acc-error-drink" style="color:red;display:none;">Drink is required.</div>
+          </div>
+
+          <div class="acc-toggle-row">
+            <span class="acc-toggle-label" id="acc-darkmode-label">Espresso Dark Mode: ON</span>
+            <label class="acc-toggle">
+              <input type="checkbox" id="acc-darkmode-toggle" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <button class="acc-save-btn" id="acc-save-btn">Save Changes</button>
+        </div>
+      </div>
+
+      <!-- RIGHT column -->
+      <div class="acc-right">
+
+        <!-- Active Subscription card -->
+        <div class="acc-card acc-sub-card">
+          <h2>Active Subscription</h2>
+          <div id="acc-sub-content"></div>
+        </div>
+
+        <!-- Bookings & Orders card -->
+        <div class="acc-card acc-bookings-card" style="margin-top:16px;">
+          <h2>My Bookings &amp; Orders</h2>
+
+          <div id="acc-bookings-list"></div>
+
+          <div id="acc-orders-list"></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Cancel confirmation modal -->
+  <div class="acc-modal" id="acc-cancel-modal" role="dialog" aria-modal="true">
+    <p>Cancel this booking?</p>
+    <button id="acc-confirm-cancel" class="acc-btn acc-btn-gold">Yes, cancel</button>
+    <button id="acc-keep-cancel" class="acc-btn acc-btn-outline">Keep it</button>
+  </div>
+
+  <!-- Page‑specific script (vanilla JS, all in one block) -->
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_SUB = "velvetSubscription";
+      const STORAGE_BOOK = "velvetBookings";
+      const STORAGE_PROFILE = "velvetProfile";
+      const STORAGE_DARK = "velvetDarkMode";
+
+      const $ = (id) => document.getElementById(id);
+
+      /* ---------- Profile ---------- */
+      function loadProfile() {
+        const raw = localStorage.getItem(STORAGE_PROFILE);
+        if (raw) {
+          try {
+            const data = JSON.parse(raw);
+            if (data.name) $("acc-fullname").value = data.name;
+            if (data.email) $("acc-email").value = data.email;
+            if (data.drink) $("acc-drink").value = data.drink;
+            updateBadge(data.name);
+          } catch (e) { }
+        } else {
+          updateBadge("Guest");
+        }
+      }
+
+      function updateBadge(name) {
+        $("acc-profile-badge").textContent = (name || "Guest") + " • Velvet Gold";
+      }
+
+      /* ---------- Dark mode ---------- */
+      function loadDarkMode() {
+        const val = localStorage.getItem(STORAGE_DARK);
+        const enabled = val === null || val === "true";
+        $("acc-darkmode-toggle").checked = enabled;
+        applyDarkMode(enabled);
+      }
+
+      function applyDarkMode(enabled) {
+        document.body.style.backgroundColor = enabled ? "var(--vc-cream)" : "white";
+        $("acc-darkmode-label").textContent = "Espresso Dark Mode: " + (enabled ? "ON" : "OFF");
+        localStorage.setItem(STORAGE_DARK, enabled);
+      }
+
+      $("acc-darkmode-toggle").addEventListener("change", function () {
+        applyDarkMode(this.checked);
+      });
+
+      /* ---------- Subscription ---------- */
+      function loadSubscription() {
+        const raw = localStorage.getItem(STORAGE_SUB);
+        let sub = null;
+        if (raw) {
+          try { sub = JSON.parse(raw); } catch (e) { }
+        }
+
+        const container = $("acc-sub-content");
+        container.innerHTML = "";
+
+        // Determine values
+        const roast = (sub && sub.roast) ? sub.roast : "Velvet House Medium";
+        const freq = (sub && sub.frequency) ? sub.frequency : "Monthly";
+        const next = (sub && sub.nextBoxDate) ? sub.nextBoxDate : "Dec 5";
+        const paused = sub && sub.paused;
+
+        // Paused line if needed
+        if (paused) {
+          const pausedEl = document.createElement("p");
+          pausedEl.className = "acc-sub-info";
+          pausedEl.textContent = "Paused";
+          container.appendChild(pausedEl);
+        }
+
+        const plan = document.createElement("p");
+        plan.className = "acc-sub-info";
+        plan.textContent = `${roast} • ${freq}`;
+        container.appendChild(plan);
+
+        const nextEl = document.createElement("p");
+        nextEl.className = "acc-sub-info";
+        nextEl.textContent = "Next Box: " + next;
+        container.appendChild(nextEl);
+
+        const actions = document.createElement("div");
+        actions.className = "acc-sub-actions";
+
+        const pauseBtn = document.createElement("button");
+        pauseBtn.className = "acc-btn acc-btn-gold";
+        pauseBtn.id = "acc-pause-btn";
+        pauseBtn.textContent = paused ? "Resume" : "Pause";
+        pauseBtn.addEventListener("click", function () {
+          if (!sub) sub = {};
+          sub.paused = !sub.paused;
+          localStorage.setItem(STORAGE_SUB, JSON.stringify(sub));
+          loadSubscription();
+        });
+
+        const editBtn = document.createElement("button");
+        editBtn.className = "acc-btn acc-btn-outline";
+        editBtn.id = "acc-editplan-btn";
+        editBtn.textContent = "Edit Plan";
+        editBtn.addEventListener("click", () => { location.href = "subscription.html"; });
+
+        actions.appendChild(pauseBtn);
+        actions.appendChild(editBtn);
+        container.appendChild(actions);
+      }
+
+      /* ---------- Bookings ---------- */
+      function formatBookingDate(dateStr, timeStr) {
+        const d = new Date(dateStr + " " + timeStr);
+        if (isNaN(d)) return `${dateStr}, ${timeStr}`;
+        const options = { year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" };
+        return d.toLocaleString(undefined, options);
+      }
+
+      function loadBookings() {
+        const listEl = $("acc-bookings-list");
+        listEl.innerHTML = "";
+        const raw = localStorage.getItem(STORAGE_BOOK);
+        let bookings = [];
+        if (raw) {
+          try { bookings = JSON.parse(raw); } catch (e) { }
+        }
+
+        if (Array.isArray(bookings) && bookings.length) {
+          bookings.forEach((b, i) => {
+            const row = document.createElement("div");
+            row.className = "acc-booking-row";
+
+            const txt = document.createElement("span");
+            const zone = b.zone || "Study Pod";
+            const table = b.table || "T2";
+            const dateFormatted = formatBookingDate(b.date || new Date().toISOString().split('T')[0], b.time || "6:00 PM");
+            txt.textContent = `${zone} ${table} — ${dateFormatted}`;
+
+            const cancel = document.createElement("a");
+            cancel.href = "#";
+            cancel.className = "acc-cancel-link";
+            cancel.textContent = "Cancel";
+            cancel.dataset.idx = i;
+            cancel.addEventListener("click", function (e) {
+              e.preventDefault();
+              openCancelModal(parseInt(this.dataset.idx, 10));
+            });
+
+            row.appendChild(txt);
+            row.appendChild(cancel);
+            listEl.appendChild(row);
+          });
+        } else {
+          const row = document.createElement("div");
+          row.className = "acc-booking-row";
+
+          const txt = document.createElement("span");
+          txt.textContent = "No bookings yet";
+
+          const link = document.createElement("a");
+          link.href = "reserve.html";
+          link.textContent = "Make a reservation";
+          link.style.marginLeft = "0.5rem";
+
+          row.appendChild(txt);
+          row.appendChild(link);
+          listEl.appendChild(row);
+        }
+      }
+
+      /* ---------- Orders ---------- */
+      function loadOrders() {
+        const orders = ["Order #VC-104 — Completed"];
+        const el = $("acc-orders-list");
+        el.innerHTML = "";
+        orders.forEach(o => {
+          const p = document.createElement("p");
+          p.textContent = o;
+          p.style.color = "var(--vc-ink)"; // same colour as bookings
+          el.appendChild(p);
+        });
+      }
+
+      /* ---------- Cancel modal ---------- */
+      let cancelIdx = null;
+      function openCancelModal(idx) {
+        cancelIdx = idx;
+        $("acc-cancel-modal").classList.add("show");
+      }
+      function closeCancelModal() {
+        $("acc-cancel-modal").classList.remove("show");
+        cancelIdx = null;
+      }
+
+      $("acc-confirm-cancel").addEventListener("click", function () {
+        if (cancelIdx !== null) {
+          const raw = localStorage.getItem(STORAGE_BOOK);
+          let bookings = [];
+          if (raw) {
+            try { bookings = JSON.parse(raw); } catch (e) { }
+          }
+          bookings.splice(cancelIdx, 1);
+          localStorage.setItem(STORAGE_BOOK, JSON.stringify(bookings));
+          loadBookings();
+        }
+        closeCancelModal();
+      });
+
+      $("acc-keep-cancel").addEventListener("click", closeCancelModal);
+
+      /* ---------- Save profile ---------- */
+      $("acc-save-btn").addEventListener("click", function () {
+        let valid = true;
+        const name = $("acc-fullname").value.trim();
+        const email = $("acc-email").value.trim();
+        const drink = $("acc-drink").value.trim();
+
+        if (!name) { $("acc-error-fullname").style.display = "block"; valid = false; } else { $("acc-error-fullname").style.display = "none"; }
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) { $("acc-error-email").style.display = "block"; valid = false; } else { $("acc-error-email").style.display = "none"; }
+        if (!drink) { $("acc-error-drink").style.display = "block"; valid = false; } else { $("acc-error-drink").style.display = "none"; }
+        if (!valid) return;
+        const profile = { name, email, drink };
+        localStorage.setItem(STORAGE_PROFILE, JSON.stringify(profile));
+        updateBadge(name);
+        if (window.VelvetApp && typeof window.VelvetApp.showToast === "function") {
+          window.VelvetApp.showToast("Profile saved.", "success");
+        } else { alert("Profile saved."); }
+      });
+
+      /* ---------- Log out ---------- */
+      $("acc-logout-btn").addEventListener("click", function () {
+        localStorage.removeItem(STORAGE_PROFILE);
+        updateBadge("Guest");
+        const msgDiv = $("acc-logout-msg");
+        msgDiv.innerHTML = "You have been logged out. <a href=\"../index.html\">Return to Home</a>";
+        msgDiv.style.display = "block";
+      });
+
+      /* ---------- Initialise ---------- */
+      loadProfile();
+      loadDarkMode();
+      loadSubscription();
+      loadBookings();
+      loadOrders();
+
+    })();
+  </script>
+  <script src="../js/animations.js" defer></script>
+</body>
+</html>

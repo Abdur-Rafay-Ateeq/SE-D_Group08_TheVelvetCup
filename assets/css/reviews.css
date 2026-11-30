@@ -1,0 +1,787 @@
+/* ==========================================================================
+   The Velvet Cup — Brand Theme & Customer Reviews Stylesheet
+   Colors: Deep Espresso (#1A120E), Velvet Gold (#C89D66), Warm Parchment (#F7F2EB)
+   ========================================================================== */
+
+:root {
+  --espresso: #1A120E;
+  --espresso-soft: #291D17;
+  --gold: #C89D66;
+  --gold-dark: #A97D45;
+  --gold-soft: rgba(200, 157, 102, 0.16);
+  --parchment: #F7F2EB;
+  --parchment-deep: #EDE3D5;
+  --surface: #FFFFFF;
+  --ink: #1A120E;
+  --muted: #5C4B43;
+  --border: #DFD2C0;
+  --error: #B91C1C;
+  --error-bg: #FEF2F2;
+  --success: #166534;
+  --success-bg: #F0FDF4;
+  --shadow-sm: 0 2px 10px rgba(26, 18, 14, 0.06);
+  --shadow-md: 0 10px 28px rgba(26, 18, 14, 0.12);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+  --transition: 0.2s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background-color: var(--parchment);
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-serif {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  color: var(--espresso);
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 2000;
+  background: var(--gold);
+  color: var(--espresso);
+  font-weight: 700;
+  padding: 0.65rem 1.1rem;
+  border-radius: 0 0 var(--radius-sm) 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Top Navigation Bar (Deep Espresso & Velvet Gold)
+   -------------------------------------------------------------------------- */
+.vc-navbar {
+  background-color: var(--espresso);
+  border-bottom: 2px solid rgba(200, 157, 102, 0.45);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.vc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--parchment);
+  transition: opacity var(--transition);
+}
+
+.vc-brand:hover {
+  color: var(--gold);
+}
+
+.vc-logo-img {
+  height: 52px;
+  width: auto;
+  max-width: 64px;
+  display: block;
+  object-fit: contain;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  mix-blend-mode: lighten;
+  filter: brightness(0.9) contrast(1.45);
+  flex-shrink: 0;
+}
+
+.vc-footer .vc-logo-img {
+  height: 56px;
+}
+
+@media (max-width: 575.98px) {
+  .vc-logo-img {
+    height: 48px;
+  }
+}
+
+.vc-brand-title {
+  display: block;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--parchment);
+}
+
+.vc-brand-subtitle {
+  display: block;
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.vc-nav-links .nav-link {
+  color: rgba(247, 242, 235, 0.86);
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.vc-nav-links .nav-link:hover,
+.vc-nav-links .nav-link:focus-visible {
+  color: var(--gold);
+  background-color: rgba(200, 157, 102, 0.12);
+}
+
+.vc-nav-links .nav-link.active,
+.vc-nav-links .nav-link[aria-current="page"] {
+  color: #1A120E !important;
+  background-color: var(--gold);
+  font-weight: 600;
+  padding: 6px 14px;
+}
+
+.vc-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.vc-bag-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 157, 102, 0.45);
+  color: var(--parchment);
+  background-color: rgba(255, 255, 255, 0.04);
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.vc-bag-btn:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+  background-color: rgba(200, 157, 102, 0.14);
+}
+
+.vc-bag-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background-color: var(--gold);
+  color: var(--espresso);
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.btn-velvet-gold {
+  background-color: var(--gold);
+  color: var(--espresso);
+  border: 1px solid var(--gold);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.5rem 1.15rem;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.btn-velvet-gold:hover {
+  background-color: #D7AF7B;
+  border-color: #D7AF7B;
+  color: var(--espresso);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(200, 157, 102, 0.32);
+}
+
+.btn-velvet-espresso {
+  background-color: var(--espresso);
+  color: var(--parchment);
+  border: 1px solid var(--espresso);
+  font-weight: 600;
+  padding: 0.65rem 1.4rem;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.btn-velvet-espresso:hover {
+  background-color: var(--espresso-soft);
+  color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.vc-navbar-toggler {
+  border: 1px solid rgba(200, 157, 102, 0.55);
+  color: var(--parchment);
+  background: transparent;
+  border-radius: var(--radius-sm);
+  padding: 0.42rem 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vc-navbar-toggler:hover {
+  background-color: rgba(200, 157, 102, 0.14);
+  color: var(--gold);
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   Deep Espresso Footer
+   -------------------------------------------------------------------------- */
+.vc-footer {
+  background-color: var(--espresso);
+  color: rgba(247, 242, 235, 0.82);
+  border-top: 2px solid rgba(200, 157, 102, 0.45);
+  margin-top: auto;
+}
+
+.vc-footer-heading {
+  font-family: "Playfair Display", Georgia, serif;
+  color: var(--gold);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.9rem;
+}
+
+.vc-footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 1.25rem;
+}
+
+.vc-footer-links a {
+  color: rgba(247, 242, 235, 0.8);
+  font-size: 0.9rem;
+  transition: color var(--transition);
+}
+
+.vc-footer-links a:hover {
+  color: var(--gold);
+}
+
+.vc-footer-links a[aria-current="page"] {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.vc-footer-meta {
+  border-top: 1px solid rgba(200, 157, 102, 0.22);
+  padding-top: 1.15rem;
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  color: rgba(247, 242, 235, 0.7);
+}
+
+.vc-ai-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(200, 157, 102, 0.35);
+  background-color: rgba(200, 157, 102, 0.08);
+  color: var(--gold);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.vc-toast-region {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1080;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 340px;
+  pointer-events: none;
+}
+
+.vc-toast {
+  pointer-events: auto;
+  background-color: var(--espresso);
+  color: var(--parchment);
+  border: 1px solid var(--gold);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 1rem;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.vc-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   Customer Reviews Page Components
+   ========================================================================== */
+
+.reviews-eyebrow {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+
+.text-muted-vc {
+  color: var(--muted);
+}
+
+.text-danger-vc {
+  color: var(--error);
+}
+
+/* --------------------------------------------------------------------------
+   1. Rating Summary Banner
+   -------------------------------------------------------------------------- */
+.reviews-banner {
+  background: linear-gradient(135deg, var(--espresso) 0%, #2C1E17 100%);
+  color: var(--parchment);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(200, 157, 102, 0.35);
+  box-shadow: var(--shadow-md);
+}
+
+.reviews-banner h1 {
+  color: var(--parchment);
+}
+
+.reviews-banner-lead {
+  color: rgba(247, 242, 235, 0.84);
+  font-size: 1.02rem;
+  max-width: 54ch;
+}
+
+.rating-summary-card {
+  background-color: rgba(247, 242, 235, 0.06);
+  border: 1px solid rgba(200, 157, 102, 0.42);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(4px);
+}
+
+.rating-summary-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.rating-score-big {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--parchment);
+}
+
+.rating-score-scale {
+  font-size: 1.05rem;
+  color: rgba(247, 242, 235, 0.7);
+  font-weight: 600;
+}
+
+.summary-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--gold);
+}
+
+.rating-count-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(247, 242, 235, 0.9);
+}
+
+.rating-breakdown {
+  border-top: 1px solid rgba(200, 157, 102, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.breakdown-row {
+  display: grid;
+  grid-template-columns: 44px 1fr 30px;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  color: rgba(247, 242, 235, 0.85);
+}
+
+.breakdown-track {
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(247, 242, 235, 0.14);
+  overflow: hidden;
+}
+
+.breakdown-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background-color: var(--gold);
+  transition: width 0.3s ease;
+}
+
+/* --------------------------------------------------------------------------
+   2. Category Filter Pills
+   -------------------------------------------------------------------------- */
+.filter-pills-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.filter-pill {
+  appearance: none;
+  background-color: var(--surface);
+  color: var(--espresso);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 0.48rem 1.05rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.filter-pill:hover {
+  border-color: var(--gold);
+  background-color: var(--gold-soft);
+}
+
+.filter-pill.is-active,
+.filter-pill[aria-pressed="true"] {
+  background-color: var(--espresso);
+  color: var(--gold);
+  border-color: var(--espresso);
+  box-shadow: var(--shadow-sm);
+}
+
+/* --------------------------------------------------------------------------
+   3. Review Cards Grid & Empty State
+   -------------------------------------------------------------------------- */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+
+.review-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.4rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.review-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--gold);
+}
+
+.review-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.reviewer-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.reviewer-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--espresso);
+  color: var(--gold);
+  border: 1.5px solid var(--gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: 0.98rem;
+  flex-shrink: 0;
+}
+
+.reviewer-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--espresso);
+}
+
+.review-date {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.review-category-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--parchment);
+  border: 1px solid var(--border);
+  color: var(--espresso);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.review-stars-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.review-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  color: var(--gold);
+}
+
+.star-muted {
+  color: #DDD2C3;
+}
+
+.review-rating-num {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--espresso);
+}
+
+.review-body {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0;
+  line-height: 1.65;
+}
+
+.review-verified-foot {
+  margin-top: auto;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--parchment-deep);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--gold-dark);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.empty-state-card {
+  background-color: var(--surface);
+  border: 1px dashed var(--gold);
+  border-radius: var(--radius-md);
+}
+
+.empty-state-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--gold-soft);
+  color: var(--espresso);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --------------------------------------------------------------------------
+   4. Write a Review Form & Interactive Star Selector
+   -------------------------------------------------------------------------- */
+.review-form-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--gold);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 5.25rem;
+}
+
+@media (max-width: 991.98px) {
+  .review-form-card {
+    position: static;
+  }
+}
+
+.star-selector {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--parchment);
+}
+
+.star-selector.is-invalid {
+  border-color: var(--error);
+  background-color: var(--error-bg);
+}
+
+.star-btn {
+  background: transparent;
+  border: 0;
+  padding: 0.2rem;
+  border-radius: 6px;
+  color: #CFC3B4;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.star-btn:hover,
+.star-btn.is-hovered,
+.star-btn.is-selected {
+  color: var(--gold);
+}
+
+.star-btn:hover {
+  transform: scale(1.1);
+}
+
+.star-selection-text {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.vc-input {
+  border-color: var(--border);
+  background-color: var(--parchment);
+  color: var(--espresso);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.85rem;
+}
+
+.vc-input:focus {
+  border-color: var(--gold);
+  background-color: var(--surface);
+  box-shadow: 0 0 0 0.2rem rgba(200, 157, 102, 0.25);
+  color: var(--espresso);
+}
+
+.vc-input.is-invalid {
+  border-color: var(--error);
+  background-color: var(--error-bg);
+}
+
+.vc-input.is-invalid:focus {
+  box-shadow: 0 0 0 0.2rem rgba(185, 28, 28, 0.18);
+}
+
+.inline-error-msg {
+  color: var(--error);
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-top: 0.35rem;
+  margin-bottom: 0;
+  min-height: 1.1em;
+}
+
+.form-success-banner {
+  background-color: var(--success-bg);
+  color: var(--success);
+  border: 1px solid #BBF7D0;
+  border-left: 4px solid var(--success);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}

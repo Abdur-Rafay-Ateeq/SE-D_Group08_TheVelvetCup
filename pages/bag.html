@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Order Bag & Checkout at The Velvet Cup — review your curated drinks, apply promo codes, earn Velvet Points, and receive your digital barista ticket."
+  />
+  <title>Order Bag &amp; Checkout — The Velvet Cup</title>
+  <link rel="icon" href="../images/logo.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    :root {
+      --espresso-lux: #1a120e;
+      --slate-lux: #2b1e17;
+      --gold-lux: #c89d66;
+      --parchment-lux: #f7f2eb;
+      --cream-lux: #ffffff;
+      --ease-craft: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      background-color: var(--parchment-lux);
+      color: var(--espresso-lux);
+      font-family: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+      color: var(--espresso-lux);
+    }
+
+    .site-header {
+      background: linear-gradient(135deg, var(--espresso-lux) 0%, var(--slate-lux) 100%);
+      border-bottom: 2px solid var(--gold-lux);
+    }
+
+    .site-nav a.active,
+    .site-nav a[aria-current="page"] {
+      background-color: rgba(200, 157, 102, 0.16);
+      color: var(--gold-lux);
+    }
+
+    .site-nav a.active::after,
+    .site-nav a[aria-current="page"]::after {
+      display: block;
+      transform: scaleX(1);
+      background-color: var(--gold-lux);
+      height: 2px;
+    }
+
+    /* Editorial Hero & 3-Step Progress Stepper */
+    .bag-hero {
+      background: radial-gradient(circle at top right, rgba(200, 157, 102, 0.2), transparent 55%),
+        linear-gradient(135deg, var(--espresso-lux) 0%, var(--slate-lux) 100%);
+      border: 1px solid rgba(200, 157, 102, 0.45);
+      border-radius: var(--radius-md);
+      padding: clamp(1.5rem, 3vw, 2.4rem);
+      margin-bottom: 2rem;
+      color: var(--parchment-lux);
+      animation: bagFadeUp 0.45s var(--ease-craft) both;
+    }
+
+    .bag-hero h1 {
+      color: var(--parchment-lux);
+      margin-bottom: 0.45rem;
+    }
+
+    .bag-hero p {
+      color: rgba(247, 242, 235, 0.84);
+      margin-bottom: 1.4rem;
+    }
+
+    .order-stepper {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(200, 157, 102, 0.25);
+    }
+
+    .stepper-step {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: rgba(247, 242, 235, 0.78);
+    }
+
+    .stepper-step.is-current {
+      color: var(--gold-lux);
+    }
+
+    .stepper-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background-color: rgba(200, 157, 102, 0.2);
+      border: 1px solid var(--gold-lux);
+      color: var(--gold-lux);
+      flex-shrink: 0;
+    }
+
+    .stepper-step.is-current .stepper-dot {
+      background-color: var(--gold-lux);
+      color: var(--espresso-lux);
+    }
+
+    /* Asymmetric 62% / 38% Checkout Layout */
+    .bag-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+      gap: 1.85rem;
+      align-items: start;
+    }
+
+    .bag-left {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .panel-card {
+      background-color: var(--cream-lux);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-sm);
+      animation: bagFadeUp 0.45s var(--ease-craft) both;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .panel-head h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0;
+    }
+
+    /* Empty Bag State */
+    .empty-bag {
+      text-align: center;
+      padding: 2.4rem 1.25rem;
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-md);
+      background-color: var(--parchment-lux);
+    }
+
+    .empty-bag[hidden] {
+      display: none;
+    }
+
+    .empty-bag-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    /* Itemized Bag Cards */
+    .bag-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .bag-item {
+      display: grid;
+      grid-template-columns: 88px 1fr auto;
+      gap: 1rem;
+      align-items: start;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--parchment-lux);
+      transition: opacity 0.26s ease, transform 0.26s var(--ease-craft), border-color 0.2s ease;
+    }
+
+    .bag-item:hover {
+      border-color: var(--gold-lux);
+    }
+
+    .bag-item.is-removing {
+      opacity: 0;
+      transform: translateX(-18px);
+    }
+
+    .bag-item-img {
+      width: 88px;
+      height: 88px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--espresso-lux);
+    }
+
+    .bag-item-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--espresso-lux);
+      margin-bottom: 0.25rem;
+    }
+
+    .bag-item-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .spec-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--cream-lux);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .bag-item-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 0.4rem;
+    }
+
+    .edit-link {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .bag-item-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.55rem;
+    }
+
+    .line-price {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--espresso-lux);
+      white-space: nowrap;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--cream-lux);
+      overflow: hidden;
+    }
+
+    .qty-stepper button {
+      width: 30px;
+      height: 30px;
+      border: 0;
+      background: transparent;
+      color: var(--espresso-lux);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .qty-stepper button:hover {
+      background-color: rgba(200, 157, 102, 0.22);
+    }
+
+    .qty-stepper button:active {
+      transform: scale(0.92);
+    }
+
+    .qty-stepper span {
+      min-width: 28px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .remove-btn {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .remove-btn:hover {
+      color: #a33b28;
+    }
+
+    /* Undo Remove Toast Bar */
+    .undo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.7rem 1rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--espresso-lux);
+      color: var(--parchment-lux);
+      border-left: 4px solid var(--gold-lux);
+      font-size: 0.86rem;
+      margin-top: 0.85rem;
+    }
+
+    .undo-bar[hidden] {
+      display: none;
+    }
+
+    .undo-bar button {
+      background: var(--gold-lux);
+      color: var(--espresso-lux);
+      border: 0;
+      border-radius: var(--radius-sm);
+      padding: 0.32rem 0.72rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Upsell Strip */
+    .upsell-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .upsell-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--parchment-lux);
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: transform 0.2s var(--ease-craft), border-color 0.2s ease;
+    }
+
+    .upsell-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-lux);
+    }
+
+    .upsell-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 4px;
+      background-color: var(--espresso-lux);
+    }
+
+    .upsell-name {
+      font-weight: 700;
+      font-size: 0.86rem;
+      line-height: 1.25;
+    }
+
+    .upsell-foot {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .upsell-price {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Fulfillment Segmented Toggle */
+    .mode-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 0.28rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--parchment-lux);
+      border: 1.5px solid var(--border);
+      margin-bottom: 1.1rem;
+    }
+
+    .mode-slider {
+      position: absolute;
+      top: 0.28rem;
+      left: 0.28rem;
+      bottom: 0.28rem;
+      width: calc((100% - 0.56rem) / 2);
+      border-radius: var(--radius-pill);
+      background-color: var(--espresso-lux);
+      transition: transform 0.3s var(--ease-craft);
+      z-index: 0;
+    }
+
+    .mode-btn {
+      position: relative;
+      z-index: 1;
+      border: 0;
+      background: transparent;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--espresso-lux);
+      cursor: pointer;
+      transition: color 0.22s ease;
+    }
+
+    .mode-btn.is-selected {
+      color: var(--parchment-lux);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .table-select-wrap[hidden] {
+      display: none;
+    }
+
+    /* Right Column: Sticky Glass-Trimmed Summary Card */
+    .summary-card {
+      position: sticky;
+      top: 5.5rem;
+      background-color: var(--cream-lux);
+      border: 1.5px solid rgba(200, 157, 102, 0.55);
+      border-radius: var(--radius-md);
+      padding: 1.45rem;
+      box-shadow: 0 14px 34px rgba(26, 18, 14, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      animation: bagFadeUp 0.5s var(--ease-craft) both;
+    }
+
+    .summary-rows {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-rows li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      color: var(--muted);
+    }
+
+    .summary-rows strong {
+      color: var(--espresso-lux);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-grand {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .summary-grand-amount {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--espresso-lux);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Promo Code Box */
+    .promo-row {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .promo-row.is-shake {
+      animation: promoShake 0.35s ease;
+    }
+
+    .promo-feedback {
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 0.35rem;
+    }
+
+    .promo-feedback.is-valid {
+      color: #2f6b3d;
+    }
+
+    .promo-feedback.is-error {
+      color: #a33b28;
+    }
+
+    /* Velvet Rewards Preview */
+    .rewards-box {
+      background-color: var(--parchment-lux);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+      font-size: 0.84rem;
+    }
+
+    .rewards-bar-track {
+      height: 7px;
+      border-radius: var(--radius-pill);
+      background-color: var(--border);
+      overflow: hidden;
+      margin-top: 0.45rem;
+    }
+
+    .rewards-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--gold-lux) 100%);
+      transition: width 0.4s var(--ease-craft);
+    }
+
+    /* Payment Radio Cards */
+    .payment-options {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .payment-card {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 0.8rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--parchment-lux);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .payment-card:has(input:checked) {
+      border-color: var(--espresso-lux);
+      background-color: var(--cream-lux);
+      box-shadow: 0 0 0 1px var(--gold-lux);
+    }
+
+    .payment-subpanel {
+      margin-top: 0.55rem;
+      padding: 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--parchment-lux);
+      display: grid;
+      gap: 0.65rem;
+      animation: bagFadeUp 0.24s var(--ease-craft) both;
+    }
+
+    .payment-subpanel[hidden] {
+      display: none;
+    }
+
+    .wallet-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .wallet-pill {
+      padding: 0.34rem 0.72rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background-color: var(--cream-lux);
+      color: var(--espresso-lux);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .wallet-pill.is-selected {
+      background-color: var(--espresso-lux);
+      border-color: var(--espresso-lux);
+      color: var(--parchment-lux);
+    }
+
+    .pay-field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+
+    .pay-field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .input-invalid {
+      border-color: #c0392b !important;
+      box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.16) !important;
+      animation: promoShake 0.32s ease;
+    }
+
+    .field-error {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #a33b28;
+      margin-top: 0.25rem;
+      min-height: 1em;
+    }
+
+    .field-error[hidden] {
+      display: none;
+    }
+
+    /* Gold Shimmer Primary CTA */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      background: linear-gradient(135deg, var(--espresso-lux) 0%, #3a271d 100%);
+      color: var(--parchment-lux);
+      border-color: var(--gold-lux);
+    }
+
+    .btn-shimmer::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(200, 157, 102, 0.35), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s var(--ease-craft);
+    }
+
+    .btn-shimmer:hover::after {
+      left: 140%;
+    }
+
+    .btn-shimmer:hover {
+      color: var(--gold-lux);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Digital Barista Ticket Modal */
+    .ticket-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 18, 14, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 1000;
+    }
+
+    .ticket-backdrop[hidden] {
+      display: none;
+    }
+
+    .ticket-modal {
+      width: 100%;
+      max-width: 500px;
+      background-color: var(--cream-lux);
+      border: 2px solid var(--gold-lux);
+      border-radius: var(--radius-md);
+      padding: 1.6rem;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+      animation: bagFadeUp 0.35s var(--ease-craft) both;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .ticket-divider {
+      border: 0;
+      border-top: 2px dashed var(--border);
+      margin: 1rem 0;
+    }
+
+    .ticket-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+    }
+
+    .ticket-items li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    @keyframes bagFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes promoShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    @media (max-width: 960px) {
+      .bag-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .order-stepper,
+      .upsell-grid,
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .bag-item {
+        grid-template-columns: 72px 1fr;
+      }
+
+      .bag-item-img {
+        width: 72px;
+        height: 72px;
+      }
+
+      .bag-item-controls {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bag-hero,
+      .panel-card,
+      .summary-card,
+      .ticket-modal,
+      .promo-row.is-shake {
+        animation: none !important;
+      }
+
+      .bag-item,
+      .upsell-card,
+      .mode-slider,
+      .rewards-bar-fill,
+      .btn-shimmer::after {
+        transition: none !important;
+      }
+    }
+
+    @media print {
+      header, footer, main {
+        display: none !important;
+      }
+
+      .ticket-backdrop {
+        position: static;
+        background: none;
+        padding: 0;
+      }
+
+      .ticket-modal {
+        box-shadow: none;
+        border: 1px solid #000;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../css/animations.css" />
+</head>
+<body>
+  <header class="site-header" style="background: linear-gradient(135deg, #231710 0%, #2c1e16 100%); border-bottom: 2px solid #c69c6d; position: sticky; top: 0; z-index: 100;">
+    <div class="header-inner" style="display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 0.85rem; max-width: 1100px; margin: 0 auto; padding: 0.9rem 1.25rem;">
+      <button
+        type="button"
+        class="vc-hamburger"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="vc-nav-drawer"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <a class="brand" href="../index.html">
+        <img
+          class="brand-mark"
+          src="../images/logo.jpg"
+          alt="The Velvet Cup logo"
+        />
+        <span>
+          The Velvet Cup
+          <span class="brand-tagline">Specialty Coffee House</span>
+        </span>
+      </a>
+      <a class="vc-header-bag" href="bag.html" aria-label="Order Bag">
+        <svg class="vc-bag-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span class="vc-bag-pill" data-cart-count>0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="bag-hero">
+      <span class="eyebrow" style="color: var(--gold-lux);">Your Curated Order</span>
+      <h1>Order Bag &amp; Checkout</h1>
+      <p>
+        Review your custom pours, pair with freshly baked pastries, apply Velvet
+        promo codes, and send your ticket straight to the espresso bar.
+      </p>
+
+      <div class="order-stepper" aria-label="Order progress">
+        <div class="stepper-step">
+          <span class="stepper-dot">&#10003;</span>
+          <span>01. Menu Selection</span>
+        </div>
+        <div class="stepper-step">
+          <span class="stepper-dot">&#10003;</span>
+          <span>02. Craft &amp; Customize</span>
+        </div>
+        <div class="stepper-step is-current">
+          <span class="stepper-dot">03</span>
+          <span>03. Bag &amp; Checkout</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="bag-layout" aria-label="Order bag and checkout">
+      <!-- Left Column (62%) -->
+      <div class="bag-left">
+        <!-- Bag Items -->
+        <article class="panel-card">
+          <div class="panel-head">
+            <h2>Your Order Bag</h2>
+            <span id="bag-items-count" style="font-size: 0.88rem; color: var(--muted); font-weight: 600;">0 items</span>
+          </div>
+
+          <div id="empty-bag" class="empty-bag" hidden>
+            <h3>Your Order Bag is Empty</h3>
+            <p>
+              Explore our menu, craft a custom pour, or load a sample tasting
+              bag to preview checkout.
+            </p>
+            <div class="empty-bag-actions">
+              <a class="btn btn-primary btn-sm" href="menu.html">Explore Menu</a>
+              <button type="button" id="load-sample-btn" class="btn btn-gold btn-sm">
+                Load Sample Tasting Bag
+              </button>
+            </div>
+          </div>
+
+          <div id="bag-items-list" class="bag-items-list"></div>
+
+          <div id="undo-bar" class="undo-bar" role="status" aria-live="polite" hidden>
+            <span id="undo-text">Item removed from bag.</span>
+            <button type="button" id="undo-btn">Undo Remove</button>
+          </div>
+        </article>
+
+        <!-- Pair With Your Pour -->
+        <article class="panel-card">
+          <div class="panel-head">
+            <h2>Pair With Your Pour</h2>
+            <span class="badge">Freshly Baked</span>
+          </div>
+          <div id="upsell-grid" class="upsell-grid"></div>
+        </article>
+
+        <!-- Fulfillment & Guest Preferences -->
+        <article class="panel-card">
+          <div class="panel-head">
+            <h2>Fulfillment &amp; Guest Preferences</h2>
+          </div>
+
+          <div class="mode-track" role="radiogroup" aria-label="Fulfillment mode">
+            <div id="mode-slider" class="mode-slider" aria-hidden="true"></div>
+            <button type="button" class="mode-btn is-selected" data-mode="pickup" role="radio" aria-checked="true">
+              Caf&eacute; Pickup (F-7 Bar &middot; Free)
+            </button>
+            <button type="button" class="mode-btn" data-mode="delivery" role="radio" aria-checked="false">
+              Home Delivery (By Distance)
+            </button>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="guest-name">Guest Name *</label>
+              <input id="guest-name" type="text" placeholder="e.g., Ayesha Khan" required />
+              <div id="err-guest-name" class="field-error" hidden></div>
+            </div>
+
+            <div class="form-group">
+              <label for="pickup-time">Preferred Time</label>
+              <select id="pickup-time">
+                <option value="ASAP · 10–15 mins">ASAP &middot; 10&ndash;15 mins</option>
+                <option value="In 30 mins">In 30 mins</option>
+                <option value="In 1 hour">In 1 hour</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="delivery-panel" class="payment-subpanel" style="margin-bottom: 1rem;" hidden>
+            <div class="form-grid-2">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="delivery-sector">Islamabad Sector / Area *</label>
+                <select id="delivery-sector">
+                  <option value="">Select sector...</option>
+                  <option value="F-6">F-6</option>
+                  <option value="F-7">F-7</option>
+                  <option value="F-8">F-8</option>
+                  <option value="F-10">F-10</option>
+                  <option value="F-11">F-11</option>
+                  <option value="G-6">G-6</option>
+                  <option value="G-7">G-7</option>
+                  <option value="G-8">G-8</option>
+                  <option value="G-9">G-9</option>
+                  <option value="G-10">G-10</option>
+                  <option value="G-11">G-11</option>
+                  <option value="I-8">I-8</option>
+                  <option value="E-7">E-7</option>
+                </select>
+                <div id="err-delivery-sector" class="field-error" hidden></div>
+                <small id="delivery-distance-info" style="display: block; margin-top: 0.25rem; color: var(--accent); font-weight: 600; font-size: 0.76rem;" hidden></small>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="delivery-phone">Recipient Phone *</label>
+                <input id="delivery-phone" type="text" inputmode="numeric" maxlength="12" placeholder="03XX-XXXXXXX" />
+                <div id="err-delivery-phone" class="field-error" hidden></div>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="delivery-address">Complete Street / House / Hostel Address *</label>
+              <input id="delivery-address" type="text" placeholder="e.g., House 14, Street 22, F-7/2" />
+              <div id="err-delivery-address" class="field-error" hidden></div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="delivery-landmark">Rider Note / Landmark (Optional)</label>
+              <input id="delivery-landmark" type="text" placeholder="e.g., Near Gol Market, call on arrival" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="guest-contact">Email (Optional)</label>
+            <input id="guest-contact" type="text" placeholder="you@example.com" />
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="allergy-note">Packaging or Allergy Note (Optional)</label>
+            <input id="allergy-note" type="text" placeholder="e.g., Nut allergy, wooden stirrers only..." />
+          </div>
+        </article>
+      </div>
+
+      <!-- Right Column (38%): Sticky Summary & Receipt -->
+      <aside class="summary-card" aria-label="Order summary">
+        <h2 style="font-size: 1.3rem; margin-bottom: 0;">Order Summary</h2>
+
+        <ul class="summary-rows">
+          <li><span>Subtotal</span><strong id="sum-subtotal">PKR 0</strong></li>
+          <li id="promo-row-line" hidden><span>Promo Discount</span><strong id="sum-discount" style="color: #2f6b3d;">-PKR 0</strong></li>
+          <li><span>Delivery Fee</span><strong id="sum-delivery">PKR 0</strong></li>
+          <li><span>GST (5%)</span><strong id="sum-tax">PKR 0</strong></li>
+        </ul>
+
+        <div class="summary-grand">
+          <span style="font-weight: 700;">Grand Total</span>
+          <span id="sum-grand" class="summary-grand-amount">PKR 0</span>
+        </div>
+
+        <div>
+          <label for="promo-input" style="font-size: 0.84rem; display: block; margin-bottom: 0.35rem;">
+            Promo Code (Try <code>VELVET10</code> or <code>FIRSTCUP</code>)
+          </label>
+          <div id="promo-row" class="promo-row">
+            <input id="promo-input" type="text" placeholder="Enter promo code" />
+            <button type="button" id="apply-promo-btn" class="btn btn-secondary btn-sm">Apply</button>
+          </div>
+          <div id="promo-feedback" class="promo-feedback" aria-live="polite"></div>
+        </div>
+
+        <div class="rewards-box">
+          <div style="display: flex; justify-content: space-between; font-weight: 600;">
+            <span>Velvet Rewards Earned</span>
+            <span id="points-earned" style="color: var(--accent);">+0 pts</span>
+          </div>
+          <div class="rewards-bar-track">
+            <div id="rewards-bar-fill" class="rewards-bar-fill"></div>
+          </div>
+          <small id="rewards-caption" style="display: block; margin-top: 0.35rem; color: var(--muted);">
+            150 pts unlocks a complimentary signature pour.
+          </small>
+        </div>
+
+        <div>
+          <span style="font-size: 0.84rem; font-weight: 700; display: block; margin-bottom: 0.45rem;">
+            Payment Method
+          </span>
+          <div class="payment-options">
+            <label class="payment-card">
+              <input type="radio" name="payment" value="counter" checked />
+              <span>Cash on Pickup / Delivery</span>
+            </label>
+
+            <label class="payment-card">
+              <input type="radio" name="payment" value="wallet" />
+              <span>Advance Payment &mdash; Raast / JazzCash / EasyPaisa</span>
+            </label>
+            <div id="wallet-subpanel" class="payment-subpanel" hidden>
+              <div>
+                <span style="font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 0.35rem;">Select Wallet</span>
+                <div class="wallet-pills" role="radiogroup" aria-label="Digital wallet">
+                  <button type="button" class="wallet-pill is-selected" data-wallet="JazzCash">JazzCash</button>
+                  <button type="button" class="wallet-pill" data-wallet="EasyPaisa">EasyPaisa</button>
+                  <button type="button" class="wallet-pill" data-wallet="Raast ID">Raast ID</button>
+                </div>
+              </div>
+              <div class="pay-field">
+                <label for="wallet-number">Mobile Wallet / Account Number</label>
+                <input id="wallet-number" type="text" inputmode="numeric" maxlength="14" placeholder="03XX-XXXXXXX" />
+                <div id="err-wallet-number" class="field-error" hidden></div>
+              </div>
+              <div class="pay-field">
+                <label for="wallet-holder">Account Title / Holder Name</label>
+                <input id="wallet-holder" type="text" placeholder="e.g., Ayesha Khan" />
+                <div id="err-wallet-holder" class="field-error" hidden></div>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: flex-start; gap: 0.5rem; flex-wrap: wrap;">
+                <button type="button" id="verify-wallet-btn" class="btn btn-secondary btn-sm">
+                  Check / Continue
+                </button>
+              </div>
+              <div id="wallet-otp-box" style="padding: 0.75rem; border-radius: var(--radius-sm); border: 1px dashed var(--gold-lux); background-color: var(--cream-lux); display: grid; gap: 0.5rem;" hidden>
+                <div>
+                  <label for="wallet-tx-method" style="font-size: 0.78rem; font-weight: 700; display: block; margin-bottom: 0.25rem;">
+                    Online Transaction Method
+                  </label>
+                  <select id="wallet-tx-method">
+                    <option value="In-App Payment Push / MPIN Approval">In-App Payment Push / MPIN Approval</option>
+                    <option value="4-Digit Transaction PIN / OTP">4-Digit Transaction PIN / OTP</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="wallet-otp-input" style="font-size: 0.78rem; font-weight: 700; display: block; margin-bottom: 0.25rem;">
+                    Enter 4-Digit Transaction PIN / OTP (Demo: <code>1234</code>)
+                  </label>
+                  <div style="display: flex; gap: 0.45rem;">
+                    <input id="wallet-otp-input" type="text" inputmode="numeric" maxlength="4" placeholder="1234" />
+                    <button type="button" id="confirm-otp-btn" class="btn btn-primary btn-sm">Authorize</button>
+                  </div>
+                </div>
+                <small style="display: block; color: var(--muted); font-size: 0.72rem;">
+                  Online wallet gateway &amp; transaction authorization are simulated for this prototype.
+                </small>
+                <div id="err-wallet-otp" class="field-error" hidden></div>
+              </div>
+              <div id="err-wallet-verify" class="field-error" hidden></div>
+            </div>
+
+            <label class="payment-card">
+              <input type="radio" name="payment" value="card" />
+              <span>Advance Payment &mdash; Credit / Debit Card</span>
+            </label>
+            <div id="card-subpanel" class="payment-subpanel" hidden>
+              <div class="pay-field">
+                <label for="card-holder">Cardholder Name</label>
+                <input id="card-holder" type="text" placeholder="Name on card" />
+                <div id="err-card-holder" class="field-error" hidden></div>
+              </div>
+              <div class="pay-field">
+                <label for="card-number">Card Number</label>
+                <input id="card-number" type="text" inputmode="numeric" maxlength="19" placeholder="XXXX XXXX XXXX XXXX" />
+                <div id="err-card-number" class="field-error" hidden></div>
+              </div>
+              <div class="pay-field-row">
+                <div class="pay-field">
+                  <label for="card-expiry">Expiry (MM/YY)</label>
+                  <input id="card-expiry" type="text" inputmode="numeric" maxlength="5" placeholder="MM/YY" />
+                  <div id="err-card-expiry" class="field-error" hidden></div>
+                </div>
+                <div class="pay-field">
+                  <label for="card-cvv">CVV</label>
+                  <input id="card-cvv" type="password" inputmode="numeric" maxlength="4" placeholder="123" />
+                  <div id="err-card-cvv" class="field-error" hidden></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="place-order-btn" class="btn btn-shimmer">
+          Place Order &middot; PKR 0
+        </button>
+      </aside>
+    </section>
+  </main>
+
+  <!-- Digital Barista Ticket Modal -->
+  <div id="ticket-backdrop" class="ticket-backdrop" hidden>
+    <div class="ticket-modal" role="dialog" aria-modal="true" aria-labelledby="ticket-title">
+      <span class="badge">Digital Barista Ticket</span>
+      <h2 id="ticket-title" style="margin-top: 0.45rem; margin-bottom: 0.25rem;">
+        Order Confirmed
+      </h2>
+      <p id="ticket-meta" style="font-size: 0.88rem;"></p>
+
+      <hr class="ticket-divider" />
+      <ul id="ticket-items" class="ticket-items"></ul>
+      <hr class="ticket-divider" />
+
+      <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.05rem;">
+        <span>Total Paid</span>
+        <span id="ticket-total">PKR 0</span>
+      </div>
+      <p id="ticket-payment" style="font-size: 0.84rem; color: var(--muted); font-weight: 600; margin-top: 0.35rem;"></p>
+      <p id="ticket-points" style="font-size: 0.84rem; color: var(--accent); font-weight: 600; margin-top: 0.25rem;"></p>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.25rem;">
+        <button type="button" id="print-ticket-btn" class="btn btn-secondary btn-sm">
+          Print / Save Receipt
+        </button>
+        <a class="btn btn-primary btn-sm" href="menu.html">
+          Explore More on Menu
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>The Velvet Cup</strong> — F-7 Markaz, Islamabad · Open Daily
+        8:00 AM – 11:30 PM
+        <br />
+        <small>&copy; 2026 The Velvet Cup. All rights reserved.</small>
+      </div>
+
+      <ul class="footer-links">
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="customizer.html">Drink Customizer</a></li>
+        <li><a href="bag.html">Order Bag</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../js/app.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const CART_KEY = "velvetCup_cart";
+      const GST_RATE = 0.05;
+
+      const UPSELLS = [
+        {
+          id: "almond-butter-croissant",
+          name: "Almond Butter Croissant",
+          price: 420,
+          image: "../images/almond-pastry.jpg",
+        },
+        {
+          id: "cardamom-pistachio-biscotti",
+          name: "Cardamom Pistachio Biscotti",
+          price: 340,
+          image: "../images/butter-croissant.jpg",
+        },
+        {
+          id: "dark-chocolate-tart",
+          name: "Dark Chocolate Tart",
+          price: 680,
+          image: "../images/dark-choc-tart.jpg",
+        },
+      ];
+
+      const bagListEl = document.getElementById("bag-items-list");
+      const emptyBagEl = document.getElementById("empty-bag");
+      const bagCountEl = document.getElementById("bag-items-count");
+      const undoBar = document.getElementById("undo-bar");
+      const undoText = document.getElementById("undo-text");
+      const upsellGrid = document.getElementById("upsell-grid");
+
+      const sumSubtotalEl = document.getElementById("sum-subtotal");
+      const promoLineEl = document.getElementById("promo-row-line");
+      const sumDiscountEl = document.getElementById("sum-discount");
+      const sumTaxEl = document.getElementById("sum-tax");
+      const sumGrandEl = document.getElementById("sum-grand");
+      const placeOrderBtn = document.getElementById("place-order-btn");
+
+      const promoRow = document.getElementById("promo-row");
+      const promoInput = document.getElementById("promo-input");
+      const promoFeedback = document.getElementById("promo-feedback");
+
+      const pointsEarnedEl = document.getElementById("points-earned");
+      const rewardsBarFill = document.getElementById("rewards-bar-fill");
+
+      const modeSlider = document.getElementById("mode-slider");
+      const modeBtns = document.querySelectorAll(".mode-btn");
+      const tableWrap = document.getElementById("table-select-wrap");
+
+      const ticketBackdrop = document.getElementById("ticket-backdrop");
+      const ticketMeta = document.getElementById("ticket-meta");
+      const ticketItems = document.getElementById("ticket-items");
+      const ticketTotal = document.getElementById("ticket-total");
+      const ticketPoints = document.getElementById("ticket-points");
+
+      let activePromo = null;
+      let fulfillmentMode = "pickup";
+      let lastRemoved = null;
+      let undoTimer = null;
+
+      function formatPKR(amount) {
+        if (window.VelvetApp && typeof window.VelvetApp.formatPKR === "function") {
+          return window.VelvetApp.formatPKR(amount);
+        }
+        return "PKR " + Math.round(amount).toLocaleString("en-PK");
+      }
+
+      function readCart() {
+        if (window.VelvetApp && typeof window.VelvetApp.getCart === "function") {
+          return window.VelvetApp.getCart();
+        }
+        try {
+          const raw = localStorage.getItem(CART_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function syncNavBadges(count) {
+        if (window.VelvetApp && typeof window.VelvetApp.updateCartBadge === "function") {
+          window.VelvetApp.updateCartBadge();
+        }
+        document.querySelectorAll("[data-cart-count]").forEach(function (el) {
+          el.textContent = String(count);
+        });
+      }
+
+      function renderUpsells() {
+        upsellGrid.innerHTML = "";
+        UPSELLS.forEach(function (item) {
+          const card = document.createElement("div");
+          card.className = "upsell-card";
+
+          const img = document.createElement("img");
+          img.className = "upsell-img";
+          img.src = item.image;
+          img.alt = item.name;
+          img.loading = "lazy";
+          img.onerror = function () {
+            img.onerror = null;
+            img.src = "../images/logo.jpg";
+          };
+
+          const title = document.createElement("div");
+          title.className = "upsell-name";
+          title.textContent = item.name;
+
+          const foot = document.createElement("div");
+          foot.className = "upsell-foot";
+
+          const price = document.createElement("span");
+          price.className = "upsell-price";
+          price.textContent = formatPKR(item.price);
+
+          const addBtn = document.createElement("button");
+          addBtn.type = "button";
+          addBtn.className = "btn btn-primary btn-sm";
+          addBtn.textContent = "+ Add";
+          addBtn.addEventListener("click", function () {
+            if (window.VelvetApp) {
+              window.VelvetApp.addToCart(item, 1);
+            }
+            renderBag();
+          });
+
+          foot.appendChild(price);
+          foot.appendChild(addBtn);
+
+          card.appendChild(img);
+          card.appendChild(title);
+          card.appendChild(foot);
+          upsellGrid.appendChild(card);
+        });
+      }
+
+      function renderBag() {
+        const cart = readCart();
+        const totalQty = cart.reduce(function (sum, it) {
+          return sum + (Number(it.quantity) || 1);
+        }, 0);
+
+        syncNavBadges(totalQty);
+        bagCountEl.textContent = totalQty + (totalQty === 1 ? " item" : " items");
+        emptyBagEl.hidden = cart.length > 0;
+        bagListEl.innerHTML = "";
+
+        let subtotal = 0;
+
+        cart.forEach(function (item) {
+          const qty = Math.max(1, Number(item.quantity) || 1);
+          const unitPrice = Math.max(0, Number(item.price) || 0);
+          const lineTotal = qty * unitPrice;
+          subtotal += lineTotal;
+
+          const itemKey = item.key || item.id;
+          const row = document.createElement("div");
+          row.className = "bag-item";
+
+          const img = document.createElement("img");
+          img.className = "bag-item-img";
+          img.src = item.image || "../images/logo.jpg";
+          img.alt = item.name || "Coffee item";
+          img.onerror = function () {
+            img.onerror = null;
+            img.src = "../images/logo.jpg";
+          };
+
+          const info = document.createElement("div");
+          const title = document.createElement("div");
+          title.className = "bag-item-title";
+          title.textContent = item.name || "Specialty Drink";
+          info.appendChild(title);
+
+          const specs = document.createElement("div");
+          specs.className = "bag-item-specs";
+          if (item.size) {
+            const s = document.createElement("span");
+            s.className = "spec-tag";
+            s.textContent = item.size;
+            specs.appendChild(s);
+          }
+          if (item.milk) {
+            const m = document.createElement("span");
+            m.className = "spec-tag";
+            m.textContent = item.milk;
+            specs.appendChild(m);
+          }
+          if (specs.children.length > 0) {
+            info.appendChild(specs);
+          }
+
+          if (item.notes) {
+            const noteEl = document.createElement("div");
+            noteEl.className = "bag-item-note";
+            noteEl.textContent = item.notes;
+            info.appendChild(noteEl);
+          }
+
+          const editLink = document.createElement("a");
+          editLink.className = "edit-link";
+          editLink.href = "customizer.html?item=" + encodeURIComponent(item.id || "velvet-latte");
+          editLink.textContent = "Edit in Customizer \u2192";
+          info.appendChild(editLink);
+
+          const controls = document.createElement("div");
+          controls.className = "bag-item-controls";
+
+          const priceEl = document.createElement("span");
+          priceEl.className = "line-price";
+          priceEl.textContent = formatPKR(lineTotal);
+
+          const stepper = document.createElement("div");
+          stepper.className = "qty-stepper";
+
+          const minusBtn = document.createElement("button");
+          minusBtn.type = "button";
+          minusBtn.setAttribute("aria-label", "Decrease quantity");
+          minusBtn.textContent = "\u2212";
+          minusBtn.addEventListener("click", function () {
+            if (window.VelvetApp) {
+              window.VelvetApp.updateQuantity(itemKey, qty - 1);
+            }
+            renderBag();
+          });
+
+          const qtySpan = document.createElement("span");
+          qtySpan.textContent = String(qty);
+
+          const plusBtn = document.createElement("button");
+          plusBtn.type = "button";
+          plusBtn.setAttribute("aria-label", "Increase quantity");
+          plusBtn.textContent = "+";
+          plusBtn.addEventListener("click", function () {
+            if (window.VelvetApp) {
+              window.VelvetApp.updateQuantity(itemKey, qty + 1);
+            }
+            renderBag();
+          });
+
+          stepper.appendChild(minusBtn);
+          stepper.appendChild(qtySpan);
+          stepper.appendChild(plusBtn);
+
+          const removeBtn = document.createElement("button");
+          removeBtn.type = "button";
+          removeBtn.className = "remove-btn";
+          removeBtn.textContent = "Remove";
+          removeBtn.addEventListener("click", function () {
+            lastRemoved = Object.assign({}, item);
+            row.classList.add("is-removing");
+            window.setTimeout(function () {
+              if (window.VelvetApp) {
+                window.VelvetApp.removeFromCart(itemKey);
+              }
+              renderBag();
+              undoText.textContent = "Removed " + (lastRemoved.name || "item") + ".";
+              undoBar.hidden = false;
+              if (undoTimer) window.clearTimeout(undoTimer);
+              undoTimer = window.setTimeout(function () {
+                undoBar.hidden = true;
+                lastRemoved = null;
+              }, 5000);
+            }, 220);
+          });
+
+          controls.appendChild(priceEl);
+          controls.appendChild(stepper);
+          controls.appendChild(removeBtn);
+
+          row.appendChild(img);
+          row.appendChild(info);
+          row.appendChild(controls);
+          bagListEl.appendChild(row);
+        });
+
+        updateSummary(subtotal);
+      }
+
+      const SECTOR_RATES = {
+        "F-7": { km: 1.0, fee: 100, eta: "15–20 mins" },
+        "F-6": { km: 2.2, fee: 100, eta: "15–20 mins" },
+        "F-8": { km: 2.5, fee: 100, eta: "15–20 mins" },
+        "E-7": { km: 2.8, fee: 100, eta: "15–20 mins" },
+        "G-7": { km: 3.4, fee: 160, eta: "25–30 mins" },
+        "G-6": { km: 3.8, fee: 160, eta: "25–30 mins" },
+        "G-8": { km: 4.6, fee: 180, eta: "25–35 mins" },
+        "F-10": { km: 5.2, fee: 190, eta: "25–35 mins" },
+        "G-9": { km: 5.8, fee: 200, eta: "30–35 mins" },
+        "F-11": { km: 6.8, fee: 220, eta: "30–35 mins" },
+        "G-10": { km: 7.4, fee: 250, eta: "35–45 mins" },
+        "G-11": { km: 8.6, fee: 280, eta: "35–45 mins" },
+        "I-8": { km: 9.2, fee: 300, eta: "35–45 mins" },
+      };
+
+      function getDeliveryInfo() {
+        if (fulfillmentMode !== "delivery") return null;
+        const sec = document.getElementById("delivery-sector").value;
+        return SECTOR_RATES[sec] || null;
+      }
+
+      function updateSummary(subtotal) {
+        let discount = 0;
+        if (activePromo === "VELVET10") {
+          discount = Math.round(subtotal * 0.1);
+        } else if (activePromo === "FIRSTCUP" && subtotal > 0) {
+          discount = Math.min(200, subtotal);
+        }
+
+        const discounted = Math.max(0, subtotal - discount);
+        const delInfo = getDeliveryInfo();
+        const deliveryFee = fulfillmentMode === "delivery" && subtotal > 0 && delInfo ? delInfo.fee : 0;
+        const tax = Math.round(discounted * GST_RATE);
+        const grand = discounted + tax + deliveryFee;
+
+        const distInfoEl = document.getElementById("delivery-distance-info");
+        if (distInfoEl) {
+          if (fulfillmentMode === "delivery" && delInfo) {
+            distInfoEl.textContent =
+              "~" + delInfo.km.toFixed(1) + " km from F-7 Markaz · Est. " + delInfo.eta + " · Fee: " + formatPKR(delInfo.fee);
+            distInfoEl.hidden = false;
+          } else {
+            distInfoEl.hidden = true;
+          }
+        }
+
+        sumSubtotalEl.textContent = formatPKR(subtotal);
+        promoLineEl.hidden = discount <= 0;
+        sumDiscountEl.textContent = "-" + formatPKR(discount);
+        document.getElementById("sum-delivery").textContent = formatPKR(deliveryFee);
+        sumTaxEl.textContent = formatPKR(tax);
+        sumGrandEl.textContent = formatPKR(grand);
+        placeOrderBtn.textContent = "Place Order \u00B7 " + formatPKR(grand);
+
+        const pts = Math.floor(grand / 10);
+        pointsEarnedEl.textContent = "+" + pts + " pts";
+        const pct = Math.min(100, Math.round((pts / 150) * 100));
+        rewardsBarFill.style.width = pct + "%";
+      }
+
+      document.getElementById("undo-btn").addEventListener("click", function () {
+        if (!lastRemoved) return;
+        if (window.VelvetApp) {
+          window.VelvetApp.addToCart(lastRemoved, lastRemoved.quantity || 1);
+        }
+        lastRemoved = null;
+        undoBar.hidden = true;
+        renderBag();
+      });
+
+      document.getElementById("load-sample-btn").addEventListener("click", function () {
+        if (!window.VelvetApp) return;
+        window.VelvetApp.addToCart(
+          {
+            id: "velvet-latte",
+            name: "Velvet Latte (Custom)",
+            price: 970,
+            size: "Medium 12oz",
+            milk: "Oat Milk",
+            notes: "House Velvet Blend · Standard Double · Vanilla Bean · Hot Steamed",
+            image: "../images/velvet-latte.jpg",
+          },
+          1
+        );
+        window.VelvetApp.addToCart(
+          {
+            id: "butter-croissant",
+            name: "Butter Croissant",
+            price: 520,
+            image: "../images/butter-croissant.jpg",
+          },
+          1
+        );
+        renderBag();
+      });
+
+      document.getElementById("apply-promo-btn").addEventListener("click", function () {
+        const code = promoInput.value.trim().toUpperCase();
+        promoRow.classList.remove("is-shake");
+
+        if (code === "VELVET10" || code === "FIRSTCUP") {
+          activePromo = code;
+          promoFeedback.textContent =
+            code === "VELVET10"
+              ? "VELVET10 applied — 10% off your order!"
+              : "FIRSTCUP applied — PKR 200 off your order!";
+          promoFeedback.className = "promo-feedback is-valid";
+          renderBag();
+        } else {
+          activePromo = null;
+          promoFeedback.textContent = "Invalid code. Try VELVET10 or FIRSTCUP.";
+          promoFeedback.className = "promo-feedback is-error";
+          void promoRow.offsetWidth;
+          promoRow.classList.add("is-shake");
+          renderBag();
+        }
+      });
+
+      const deliveryPanel = document.getElementById("delivery-panel");
+      const deliverySectorEl = document.getElementById("delivery-sector");
+      const deliveryPhoneEl = document.getElementById("delivery-phone");
+      const deliveryAddressEl = document.getElementById("delivery-address");
+      const guestNameInput = document.getElementById("guest-name");
+
+      modeBtns.forEach(function (btn, idx) {
+        btn.addEventListener("click", function () {
+          fulfillmentMode = btn.dataset.mode;
+          modeBtns.forEach(function (b) {
+            const sel = b === btn;
+            b.classList.toggle("is-selected", sel);
+            b.setAttribute("aria-checked", String(sel));
+          });
+          modeSlider.style.transform = "translateX(" + idx * 100 + "%)";
+          deliveryPanel.hidden = fulfillmentMode !== "delivery";
+          renderBag();
+        });
+      });
+
+      guestNameInput.addEventListener("input", function () {
+        if (guestNameInput.value.trim().length >= 2) {
+          clearFieldError(guestNameInput, "err-guest-name");
+        }
+      });
+
+      deliverySectorEl.addEventListener("change", function () {
+        if (deliverySectorEl.value) {
+          clearFieldError(deliverySectorEl, "err-delivery-sector");
+        }
+        renderBag();
+      });
+
+      deliveryAddressEl.addEventListener("input", function () {
+        if (deliveryAddressEl.value.trim().length >= 5) {
+          clearFieldError(deliveryAddressEl, "err-delivery-address");
+        }
+      });
+
+      deliveryPhoneEl.addEventListener("input", function () {
+        const digits = deliveryPhoneEl.value.replace(/\D/g, "");
+        if (/^03\d{9}$/.test(digits)) {
+          clearFieldError(deliveryPhoneEl, "err-delivery-phone");
+        }
+      });
+
+      const walletSubpanel = document.getElementById("wallet-subpanel");
+      const cardSubpanel = document.getElementById("card-subpanel");
+      const paymentRadios = document.querySelectorAll('input[name="payment"]');
+      const walletPills = document.querySelectorAll(".wallet-pill");
+      const walletNumInput = document.getElementById("wallet-number");
+      const walletHolderInput = document.getElementById("wallet-holder");
+      const cardHolderInput = document.getElementById("card-holder");
+      const cardNumInput = document.getElementById("card-number");
+      const cardExpiryInput = document.getElementById("card-expiry");
+      const cardCvvInput = document.getElementById("card-cvv");
+      const ticketPayment = document.getElementById("ticket-payment");
+
+      let selectedWallet = "JazzCash";
+
+      function clearFieldError(inputEl, errId) {
+        if (inputEl) inputEl.classList.remove("input-invalid");
+        const errEl = document.getElementById(errId);
+        if (errEl) {
+          errEl.textContent = "";
+          errEl.hidden = true;
+        }
+      }
+
+      function setFieldError(inputEl, errId, message) {
+        if (inputEl) {
+          inputEl.classList.remove("input-invalid");
+          void inputEl.offsetWidth;
+          inputEl.classList.add("input-invalid");
+        }
+        const errEl = document.getElementById(errId);
+        if (errEl) {
+          errEl.textContent = message;
+          errEl.hidden = false;
+        }
+      }
+
+      paymentRadios.forEach(function (radio) {
+        radio.addEventListener("change", function () {
+          const val = radio.value;
+          walletSubpanel.hidden = val !== "wallet";
+          cardSubpanel.hidden = val !== "card";
+        });
+      });
+
+      const verifyWalletBtn = document.getElementById("verify-wallet-btn");
+      const walletOtpBox = document.getElementById("wallet-otp-box");
+      const walletOtpInput = document.getElementById("wallet-otp-input");
+      const confirmOtpBtn = document.getElementById("confirm-otp-btn");
+
+      let walletRegistered = false;
+      let walletVerified = false;
+
+      function isRegisteredWalletNumber(raw) {
+        const digits = raw.replace(/[\s\-]/g, "");
+        if (/^(03000000000|03111111111|03222222222|03333333333)$/.test(digits)) return false;
+        if (/(0000|9999)$/.test(digits)) return false;
+        return true;
+      }
+
+      function resetWalletVerification() {
+        walletRegistered = false;
+        walletVerified = false;
+        walletOtpBox.hidden = true;
+        walletOtpInput.value = "";
+        verifyWalletBtn.disabled = false;
+        verifyWalletBtn.textContent = "Check / Continue";
+        clearFieldError(walletOtpInput, "err-wallet-otp");
+        clearFieldError(null, "err-wallet-verify");
+      }
+
+      walletPills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          selectedWallet = pill.dataset.wallet || "JazzCash";
+          walletPills.forEach(function (p) {
+            p.classList.toggle("is-selected", p === pill);
+          });
+          resetWalletVerification();
+        });
+      });
+
+      verifyWalletBtn.addEventListener("click", function () {
+        const rawNum = walletNumInput.value.trim();
+        const digits = rawNum.replace(/[\s\-]/g, "");
+        const validFormat =
+          selectedWallet === "Raast ID"
+            ? /^03[0-9]{9}$/.test(digits) || /^PK[0-9]{2}[A-Z]{4}[A-Z0-9]{16}$/i.test(digits)
+            : /^03[0-9]{9}$/.test(digits);
+        const validHolder = isValidPersonName(walletHolderInput.value);
+
+        if (!validFormat) {
+          setFieldError(
+            walletNumInput,
+            "err-wallet-number",
+            selectedWallet === "Raast ID"
+              ? "Enter a valid 11-digit mobile number (03XXXXXXXXX) or 24-char PK IBAN."
+              : "Please enter a valid 11-digit JazzCash/EasyPaisa mobile number (03XXXXXXXXX)."
+          );
+        } else {
+          clearFieldError(walletNumInput, "err-wallet-number");
+        }
+
+        if (!validHolder) {
+          setFieldError(
+            walletHolderInput,
+            "err-wallet-holder",
+            "Enter a valid account holder name (letters and spaces only)."
+          );
+        } else {
+          clearFieldError(walletHolderInput, "err-wallet-holder");
+        }
+
+        if (!validFormat || !validHolder) return;
+
+        verifyWalletBtn.disabled = true;
+        verifyWalletBtn.textContent = "Checking wallet registration...";
+        clearFieldError(null, "err-wallet-verify");
+
+        window.setTimeout(function () {
+          verifyWalletBtn.disabled = false;
+          verifyWalletBtn.textContent = "Check / Continue";
+
+          if (!isRegisteredWalletNumber(rawNum)) {
+            walletRegistered = false;
+            walletVerified = false;
+            walletOtpBox.hidden = true;
+            setFieldError(
+              walletNumInput,
+              "err-wallet-verify",
+              "User / Number not registered on " + selectedWallet + "."
+            );
+            return;
+          }
+
+          walletRegistered = true;
+          walletOtpBox.hidden = false;
+          walletOtpInput.focus();
+        }, 350);
+      });
+
+      confirmOtpBtn.addEventListener("click", function () {
+        if (!walletRegistered) return;
+        if (walletOtpInput.value.trim() === "1234") {
+          walletVerified = true;
+          walletOtpBox.hidden = true;
+          clearFieldError(walletOtpInput, "err-wallet-otp");
+          clearFieldError(null, "err-wallet-verify");
+          if (window.VelvetApp) {
+            window.VelvetApp.showToast(selectedWallet + " transaction authorized!", "success");
+          }
+        } else {
+          setFieldError(walletOtpInput, "err-wallet-otp", "Invalid PIN/OTP. Enter 1234 to authorize.");
+        }
+      });
+
+      cardNumInput.addEventListener("input", function () {
+        const digits = cardNumInput.value.replace(/\D/g, "").slice(0, 16);
+        cardNumInput.value = digits.replace(/(.{4})/g, "$1 ").trim();
+        if (digits.length === 16) clearFieldError(cardNumInput, "err-card-number");
+      });
+
+      cardExpiryInput.addEventListener("input", function () {
+        const digits = cardExpiryInput.value.replace(/\D/g, "").slice(0, 4);
+        cardExpiryInput.value =
+          digits.length > 2 ? digits.slice(0, 2) + "/" + digits.slice(2) : digits;
+        if (/^(0[1-9]|1[0-2])\/\d{2}$/.test(cardExpiryInput.value)) {
+          clearFieldError(cardExpiryInput, "err-card-expiry");
+        }
+      });
+
+      const DUMMY_WORDS = ["asdf", "xxx", "test", "abc", "qwerty", "none", "na", "null", "dummy", "fake", "aaaa"];
+
+      function isValidPersonName(val) {
+        const clean = val.trim();
+        if (clean.length < 2) return false;
+        if (!/^[A-Za-z\s]+$/.test(clean)) return false;
+        const lower = clean.toLowerCase().replace(/\s+/g, "");
+        if (DUMMY_WORDS.indexOf(lower) !== -1) return false;
+        if (/^(.)\1{2,}$/.test(lower)) return false;
+        return true;
+      }
+
+      function isValidPakPhone(raw) {
+        const digits = raw.replace(/[\s\-]/g, "");
+        if (!/^03[0-9]{9}$/.test(digits)) return false;
+        if (/^03(\d)\1{8}$/.test(digits)) return false;
+        if (digits === "03123456789" || digits === "03000000000" || digits === "03111111111") return false;
+        return true;
+      }
+
+      function isValidRaastId(raw) {
+        const clean = raw.replace(/[\s\-]/g, "");
+        return isValidPakPhone(clean) || /^PK[0-9]{2}[A-Z]{4}[A-Z0-9]{16}$/i.test(clean);
+      }
+
+      function isValidAddress(raw) {
+        const clean = raw.trim();
+        if (clean.length < 8) return false;
+        const lower = clean.toLowerCase();
+        if (DUMMY_WORDS.indexOf(lower) !== -1) return false;
+        if (/^(.)\1{4,}$/.test(lower.replace(/\s+/g, ""))) return false;
+        return /[0-9]/.test(clean) || /(street|st|house|h\.|sector|road|rd|flat|hostel|block|phase|lane|gali)/i.test(clean);
+      }
+
+      function isValidCardNumber(raw) {
+        const digits = raw.replace(/[\s\-]/g, "");
+        if (!/^\d{16}$/.test(digits)) return false;
+        if (/^(\d)\1{15}$/.test(digits)) return false;
+        return true;
+      }
+
+      function isValidExpiry(raw) {
+        if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(raw.trim())) return false;
+        const parts = raw.trim().split("/");
+        const month = parseInt(parts[0], 10);
+        const year = 2000 + parseInt(parts[1], 10);
+        const now = new Date();
+        const curYear = now.getFullYear();
+        const curMonth = now.getMonth() + 1;
+        return year > curYear || (year === curYear && month >= curMonth);
+      }
+
+      function isValidCvv(raw) {
+        const clean = raw.trim();
+        return /^\d{3,4}$/.test(clean) && !/^0+$/.test(clean);
+      }
+
+      cardCvvInput.addEventListener("input", function () {
+        cardCvvInput.value = cardCvvInput.value.replace(/\D/g, "").slice(0, 4);
+        if (isValidCvv(cardCvvInput.value)) {
+          clearFieldError(cardCvvInput, "err-card-cvv");
+        }
+      });
+
+      cardHolderInput.addEventListener("input", function () {
+        if (isValidPersonName(cardHolderInput.value)) {
+          clearFieldError(cardHolderInput, "err-card-holder");
+        }
+      });
+
+      walletNumInput.addEventListener("input", function () {
+        resetWalletVerification();
+        const ok =
+          selectedWallet === "Raast ID"
+            ? isValidRaastId(walletNumInput.value)
+            : isValidPakPhone(walletNumInput.value);
+        if (ok) clearFieldError(walletNumInput, "err-wallet-number");
+      });
+
+      walletHolderInput.addEventListener("input", function () {
+        resetWalletVerification();
+        if (isValidPersonName(walletHolderInput.value)) {
+          clearFieldError(walletHolderInput, "err-wallet-holder");
+        }
+      });
+
+      guestNameInput.addEventListener("input", function () {
+        if (isValidPersonName(guestNameInput.value)) {
+          clearFieldError(guestNameInput, "err-guest-name");
+        }
+      });
+
+      deliveryAddressEl.addEventListener("input", function () {
+        if (isValidAddress(deliveryAddressEl.value)) {
+          clearFieldError(deliveryAddressEl, "err-delivery-address");
+        }
+      });
+
+      deliveryPhoneEl.addEventListener("input", function () {
+        if (isValidPakPhone(deliveryPhoneEl.value)) {
+          clearFieldError(deliveryPhoneEl, "err-delivery-phone");
+        }
+      });
+
+      function validateCheckoutForm() {
+        const cart = readCart();
+        if (cart.length === 0) {
+          if (window.VelvetApp) {
+            window.VelvetApp.showToast("Your Order Bag is empty. Add items before placing an order.", "error");
+          }
+          return { valid: false, paymentSummary: "" };
+        }
+
+        let firstInvalid = null;
+
+        if (!isValidPersonName(guestNameInput.value)) {
+          setFieldError(
+            guestNameInput,
+            "err-guest-name",
+            "Enter a valid name (letters and spaces only, at least 2 characters)."
+          );
+          firstInvalid = firstInvalid || guestNameInput;
+        } else {
+          clearFieldError(guestNameInput, "err-guest-name");
+        }
+
+        if (fulfillmentMode === "delivery") {
+          if (!deliverySectorEl.value) {
+            setFieldError(deliverySectorEl, "err-delivery-sector", "Please select your Islamabad sector.");
+            firstInvalid = firstInvalid || deliverySectorEl;
+          } else {
+            clearFieldError(deliverySectorEl, "err-delivery-sector");
+          }
+
+          if (!isValidPakPhone(deliveryPhoneEl.value)) {
+            setFieldError(
+              deliveryPhoneEl,
+              "err-delivery-phone",
+              "Enter a valid 11-digit Pakistani mobile number (03XXXXXXXXX)."
+            );
+            firstInvalid = firstInvalid || deliveryPhoneEl;
+          } else {
+            clearFieldError(deliveryPhoneEl, "err-delivery-phone");
+          }
+
+          if (!isValidAddress(deliveryAddressEl.value)) {
+            setFieldError(
+              deliveryAddressEl,
+              "err-delivery-address",
+              "Enter a complete street, house, or hostel address (min 8 chars)."
+            );
+            firstInvalid = firstInvalid || deliveryAddressEl;
+          } else {
+            clearFieldError(deliveryAddressEl, "err-delivery-address");
+          }
+        }
+
+        const selectedPay = document.querySelector('input[name="payment"]:checked').value;
+        let paymentSummary = "Cash on Pickup / Delivery";
+
+        if (selectedPay === "wallet") {
+          const validNum =
+            selectedWallet === "Raast ID"
+              ? isValidRaastId(walletNumInput.value)
+              : isValidPakPhone(walletNumInput.value);
+
+          if (!validNum) {
+            setFieldError(
+              walletNumInput,
+              "err-wallet-number",
+              selectedWallet === "Raast ID"
+                ? "Enter a valid 11-digit mobile number (03XXXXXXXXX) or 24-char PK IBAN."
+                : "Please enter a valid 11-digit JazzCash/EasyPaisa mobile number (03XXXXXXXXX)."
+            );
+            firstInvalid = firstInvalid || walletNumInput;
+          } else {
+            clearFieldError(walletNumInput, "err-wallet-number");
+          }
+
+          if (!isValidPersonName(walletHolderInput.value)) {
+            setFieldError(
+              walletHolderInput,
+              "err-wallet-holder",
+              "Enter a valid account holder name (letters and spaces only)."
+            );
+            firstInvalid = firstInvalid || walletHolderInput;
+          } else {
+            clearFieldError(walletHolderInput, "err-wallet-holder");
+          }
+
+          if (!walletRegistered) {
+            setFieldError(
+              walletNumInput,
+              "err-wallet-verify",
+              "User / Number not registered on " + selectedWallet + ". Please check registration first."
+            );
+            firstInvalid = firstInvalid || verifyWalletBtn;
+          } else if (!walletVerified) {
+            setFieldError(
+              walletOtpInput,
+              "err-wallet-verify",
+              "Please complete online transaction authorization first."
+            );
+            firstInvalid = firstInvalid || walletOtpInput;
+          } else {
+            clearFieldError(null, "err-wallet-verify");
+          }
+
+          const cleanDigits = walletNumInput.value.replace(/[\s\-]/g, "");
+          paymentSummary = selectedWallet + " \u2022\u2022\u2022\u2022 " + cleanDigits.slice(-4) + " (Paid in Advance)";
+        } else if (selectedPay === "card") {
+          if (!isValidPersonName(cardHolderInput.value)) {
+            setFieldError(
+              cardHolderInput,
+              "err-card-holder",
+              "Enter a valid cardholder name (letters and spaces only)."
+            );
+            firstInvalid = firstInvalid || cardHolderInput;
+          } else {
+            clearFieldError(cardHolderInput, "err-card-holder");
+          }
+
+          if (!isValidCardNumber(cardNumInput.value)) {
+            setFieldError(cardNumInput, "err-card-number", "Enter a valid 16-digit card number.");
+            firstInvalid = firstInvalid || cardNumInput;
+          } else {
+            clearFieldError(cardNumInput, "err-card-number");
+          }
+
+          if (!isValidExpiry(cardExpiryInput.value)) {
+            setFieldError(cardExpiryInput, "err-card-expiry", "Enter a valid non-expired date (MM/YY).");
+            firstInvalid = firstInvalid || cardExpiryInput;
+          } else {
+            clearFieldError(cardExpiryInput, "err-card-expiry");
+          }
+
+          if (!isValidCvv(cardCvvInput.value)) {
+            setFieldError(cardCvvInput, "err-card-cvv", "Enter a valid 3 or 4-digit CVV.");
+            firstInvalid = firstInvalid || cardCvvInput;
+          } else {
+            clearFieldError(cardCvvInput, "err-card-cvv");
+          }
+
+          const cardDigits = cardNumInput.value.replace(/[\s\-]/g, "");
+          paymentSummary = "Card \u2022\u2022\u2022\u2022 " + cardDigits.slice(-4) + " (Paid in Advance)";
+        }
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+          if (window.VelvetApp) {
+            window.VelvetApp.showToast("Please fix the highlighted checkout fields.", "error");
+          }
+          return { valid: false, paymentSummary: "" };
+        }
+
+        return { valid: true, paymentSummary: paymentSummary };
+      }
+
+      placeOrderBtn.addEventListener("click", function () {
+        const result = validateCheckoutForm();
+        if (!result.valid) return;
+
+        const cart = readCart();
+        const guestName = guestNameInput.value.trim();
+        const paymentSummary = result.paymentSummary;
+
+        const pickupTime = document.getElementById("pickup-time").value;
+        const deliveryFeeText = document.getElementById("sum-delivery").textContent;
+        const delInfo = getDeliveryInfo();
+        const modeLabel =
+          fulfillmentMode === "delivery" && delInfo
+            ? "Home Delivery (" + deliverySectorEl.value + " · ~" + delInfo.km.toFixed(1) + " km · Est. " + delInfo.eta + ", " + deliveryAddressEl.value.trim() + ")"
+            : "Café Pickup (F-7 Markaz Bar)";
+
+        const grandText = sumGrandEl.textContent;
+        const earnedText = pointsEarnedEl.textContent;
+        const orderId = "#VC-2026-" + Math.floor(100 + Math.random() * 900);
+
+        ticketMeta.textContent =
+          orderId + " · " + guestName + " · " + modeLabel + " · " + pickupTime + " · Delivery: " + deliveryFeeText;
+        ticketItems.innerHTML = "";
+        cart.forEach(function (item) {
+          const li = document.createElement("li");
+          const left = document.createElement("span");
+          left.textContent = (item.quantity || 1) + "x " + item.name;
+          const right = document.createElement("strong");
+          right.textContent = formatPKR((item.price || 0) * (item.quantity || 1));
+          li.appendChild(left);
+          li.appendChild(right);
+          ticketItems.appendChild(li);
+        });
+
+        ticketTotal.textContent = grandText;
+        ticketPayment.textContent = "Payment: " + paymentSummary;
+        ticketPoints.textContent = "Velvet Rewards Earned: " + earnedText;
+
+        if (window.VelvetApp && typeof window.VelvetApp.clearCart === "function") {
+          window.VelvetApp.clearCart();
+        } else {
+          localStorage.removeItem(CART_KEY);
+        }
+
+        renderBag();
+        ticketBackdrop.hidden = false;
+      });
+
+      document.getElementById("print-ticket-btn").addEventListener("click", function () {
+        window.print();
+      });
+
+      ticketBackdrop.addEventListener("click", function (e) {
+        if (e.target === ticketBackdrop) {
+          ticketBackdrop.hidden = true;
+        }
+      });
+
+      window.addEventListener("storage", function (e) {
+        if (e.key === CART_KEY) {
+          renderBag();
+        }
+      });
+
+      window.addEventListener("pageshow", function () {
+        renderBag();
+      });
+
+      renderUpsells();
+      renderBag();
+    });
+  </script>
+  <script src="../js/animations.js" defer></script>
+</body>
+</html>

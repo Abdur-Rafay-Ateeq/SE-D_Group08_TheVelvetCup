@@ -1,0 +1,746 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reserve a table or RSVP for upcoming café workshops and acoustic nights at The Velvet Cup in Islamabad.">
+  <title>Table &amp; Event Reservation — The Velvet Cup</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/app.js" defer></script>
+<link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+  <header class="site-header" style="background: linear-gradient(135deg, #231710 0%, #2c1e16 100%); border-bottom: 2px solid #c69c6d; position: sticky; top: 0; z-index: 100;">
+    <div class="header-inner" style="display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 0.85rem; max-width: 1100px; margin: 0 auto; padding: 0.9rem 1.25rem;">
+      <button type="button" class="vc-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="vc-nav-drawer">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="brand" href="../index.html">
+        <img class="brand-mark" src="../images/logo.jpg" alt="The Velvet Cup logo" />
+        <span>The Velvet Cup<span class="brand-tagline">Specialty Coffee House</span></span>
+      </a>
+      <a class="vc-header-bag" href="bag.html" aria-label="Order Bag">
+        <svg class="vc-bag-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span class="vc-bag-pill" data-cart-count>0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container vc-res-main">
+    <!-- 1. Centered Large Serif Heading -->
+    <section class="vc-res-header" aria-labelledby="reserve-page-title">
+      <h1 id="reserve-page-title">Table &amp; Event Reservation</h1>
+    </section>
+
+    <!-- 2. Rounded Pill Tab Bar -->
+    <nav class="vc-res-tab-wrap" aria-label="Reservation Sections">
+      <div class="vc-res-tabs" role="tablist">
+        <button
+          type="button"
+          id="tab-btn-table"
+          class="vc-res-tab is-active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="tab-panel-table"
+        >
+          Reserve a Table
+        </button>
+        <button
+          type="button"
+          id="tab-btn-events"
+          class="vc-res-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab-panel-events"
+        >
+          Caf&eacute; Events &amp; Workshops
+        </button>
+      </div>
+    </nav>
+
+    <!-- Validation Error Banner (hidden until needed) -->
+    <div id="reserve-error" class="vc-res-error" role="alert" aria-live="assertive" tabindex="-1" hidden>
+      <p id="reserve-error-text"></p>
+    </div>
+
+    <!-- Tab 1: Reserve a Table -->
+    <section
+      id="tab-panel-table"
+      class="vc-res-panel"
+      role="tabpanel"
+      aria-labelledby="tab-btn-table"
+    >
+      <div class="grid-2 vc-res-cards">
+        <!-- Left Card: Booking Details -->
+        <article class="card vc-res-card" aria-labelledby="booking-details-title">
+          <h2 id="booking-details-title" class="vc-res-card-title">Booking Details</h2>
+
+          <div class="vc-res-fields">
+            <div class="vc-res-field">
+              <label for="res-date" class="vc-res-field-label">Date:</label>
+              <div class="vc-res-field-control">
+                <input type="date" id="res-date" name="date" required>
+              </div>
+            </div>
+
+            <div class="vc-res-field">
+              <label for="res-time" class="vc-res-field-label">Time:</label>
+              <div class="vc-res-field-control">
+                <div class="vc-res-select-wrap">
+                  <select id="res-time" name="time">
+                    <option value="12:00 PM">12:00 PM</option>
+                    <option value="2:00 PM">2:00 PM</option>
+                    <option value="4:00 PM">4:00 PM</option>
+                    <option value="6:00 PM" selected>6:00 PM</option>
+                    <option value="8:00 PM">8:00 PM</option>
+                    <option value="10:00 PM">10:00 PM</option>
+                  </select>
+                  <svg class="vc-res-chevron" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                    <path d="M5 7.5L10 12.5L15 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="vc-res-field">
+              <label for="res-guests" class="vc-res-field-label">Guests:</label>
+              <div class="vc-res-field-control">
+                <input type="number" id="res-guests" name="guests" min="1" max="8" value="2" required>
+                <span class="vc-res-unit">People</span>
+              </div>
+            </div>
+
+            <div class="vc-res-field">
+              <label for="res-zone" class="vc-res-field-label">Zone:</label>
+              <div class="vc-res-field-control">
+                <div class="vc-res-select-wrap">
+                  <select id="res-zone" name="zone">
+                    <option value="Window">Window</option>
+                    <option value="Study Pod" selected>Study Pod</option>
+                    <option value="Sofa">Sofa</option>
+                    <option value="Patio">Patio</option>
+                  </select>
+                  <svg class="vc-res-chevron" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                    <path d="M5 7.5L10 12.5L15 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right Card: Interactive Floor Plan -->
+        <article class="card vc-res-card" aria-labelledby="floor-plan-title">
+          <h2 id="floor-plan-title" class="vc-res-card-title">Interactive Floor Plan</h2>
+
+          <div id="floor-plan-grid" class="vc-floor-grid" role="group" aria-label="Café Table Layout"></div>
+
+          <button type="button" id="confirm-booking-btn" class="btn btn-gold vc-confirm-btn">
+            Confirm Booking
+          </button>
+        </article>
+      </div>
+
+      <!-- 4. Bottom Events Band -->
+      <section class="vc-event-band" aria-labelledby="upcoming-events-heading">
+        <h2 id="upcoming-events-heading" class="vc-event-band-title">Upcoming Caf&eacute; Events (RSVP)</h2>
+        <div id="events-band-grid" class="grid-2 vc-events-band-grid"></div>
+      </section>
+    </section>
+
+    <!-- Tab 2: Café Events & Workshops -->
+    <section
+      id="tab-panel-events"
+      class="vc-res-panel"
+      role="tabpanel"
+      aria-labelledby="tab-btn-events"
+      hidden
+    >
+      <div class="vc-events-tab-card">
+        <h2 class="vc-res-card-title">Upcoming Caf&eacute; Events &amp; Workshops</h2>
+        <div id="events-tab-list" class="vc-events-tab-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Booked Table Error Popup -->
+  <dialog id="booked-error-modal" class="vc-modal" aria-labelledby="booked-error-title" aria-modal="true">
+    <div class="card vc-modal-card vc-res-confirm-card">
+      <h2 id="booked-error-title" class="vc-res-card-title">Table Unavailable</h2>
+      <p id="booked-error-message"></p>
+      <div class="card-actions">
+        <button type="button" id="pick-another-seat-btn" class="btn btn-gold vc-subscribe-btn">
+          Pick Another Seat
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Booking Confirmation Dialog -->
+  <dialog id="booking-confirm-modal" class="vc-modal" aria-labelledby="confirm-title" aria-modal="true">
+    <div class="card vc-modal-card vc-res-confirm-card">
+      <div class="vc-check-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28">
+          <path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2 id="confirm-title" class="vc-confirm-heading">Table Reserved!</h2>
+      <div id="confirm-ticket" class="vc-ticket-box"></div>
+      <p class="vc-saved-note">Saved to Account</p>
+      <div class="card-actions">
+        <a href="account.html" class="btn btn-gold vc-subscribe-btn">View My Bookings</a>
+        <button type="button" id="close-confirm-modal-btn" class="btn btn-secondary">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer vc-footer"></footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const BOOKINGS_STORAGE_KEY = "velvetBookings";
+      const RSVPS_STORAGE_KEY = "velvetRsvps";
+      const BASE_REF_NUMBER = 208;
+
+      const TABLES = [
+        { id: "T1", zone: "Window" },
+        { id: "T2", zone: "Study Pod" },
+        { id: "T3", zone: "Sofa" },
+        { id: "T4", zone: "Patio" }
+      ];
+
+      const EVENTS = [
+        {
+          id: "latte-art-workshop",
+          title: "Latte Art Workshop",
+          schedule: "Fri 6 PM",
+          details: "Hands-on micro-foam pouring and classic heart & rosetta patterns at F-7 Markaz."
+        },
+        {
+          id: "acoustic-coffee-night",
+          title: "Acoustic Coffee Night",
+          schedule: "Sat 8 PM",
+          details: "Unplugged live indie sets paired with single-origin pour-overs in the lounge."
+        }
+      ];
+
+      function getTodayISO() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, "0");
+        const day = String(now.getDate()).padStart(2, "0");
+        return year + "-" + month + "-" + day;
+      }
+
+      const TODAY_ISO = getTodayISO();
+
+      // Existing bookings array: T3 is booked at 6:00 PM on today's date
+      const EXISTING_BOOKINGS = [
+        { tableId: "T3", date: TODAY_ISO, time: "6:00 PM" }
+      ];
+
+      const state = {
+        activeTab: "table",
+        selectedTableId: "T2",
+        rsvps: []
+      };
+
+      // DOM elements
+      const tabBtnTable = document.getElementById("tab-btn-table");
+      const tabBtnEvents = document.getElementById("tab-btn-events");
+      const tabPanelTable = document.getElementById("tab-panel-table");
+      const tabPanelEvents = document.getElementById("tab-panel-events");
+
+      const dateInput = document.getElementById("res-date");
+      const timeSelect = document.getElementById("res-time");
+      const guestsInput = document.getElementById("res-guests");
+      const zoneSelect = document.getElementById("res-zone");
+
+      const floorPlanGridEl = document.getElementById("floor-plan-grid");
+      const confirmBookingBtn = document.getElementById("confirm-booking-btn");
+
+      const errorBannerEl = document.getElementById("reserve-error");
+      const errorTextEl = document.getElementById("reserve-error-text");
+
+      const eventsBandGridEl = document.getElementById("events-band-grid");
+      const eventsTabListEl = document.getElementById("events-tab-list");
+
+      const bookedErrorModal = document.getElementById("booked-error-modal");
+      const bookedErrorMessageEl = document.getElementById("booked-error-message");
+      const pickAnotherSeatBtn = document.getElementById("pick-another-seat-btn");
+
+      const bookingConfirmModal = document.getElementById("booking-confirm-modal");
+      const confirmTicketEl = document.getElementById("confirm-ticket");
+      const closeConfirmModalBtn = document.getElementById("close-confirm-modal-btn");
+
+      function readJsonStorage(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return parsed !== null && parsed !== undefined ? parsed : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function writeJsonStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function showValidationError(message) {
+        errorTextEl.textContent = message;
+        errorBannerEl.hidden = false;
+        errorBannerEl.focus();
+        if (window.VelvetApp && typeof window.VelvetApp.showToast === "function") {
+          window.VelvetApp.showToast(message, "error");
+        }
+      }
+
+      function clearValidationError() {
+        errorBannerEl.hidden = true;
+        errorTextEl.textContent = "";
+      }
+
+      function isTableBooked(tableId, dateValue, timeValue) {
+        return EXISTING_BOOKINGS.some(function (entry) {
+          return (
+            entry.tableId === tableId &&
+            entry.date === dateValue &&
+            entry.time === timeValue
+          );
+        });
+      }
+
+      function openDialog(dialogEl) {
+        if (typeof dialogEl.showModal === "function") {
+          dialogEl.showModal();
+        } else {
+          dialogEl.setAttribute("open", "open");
+        }
+      }
+
+      function closeDialog(dialogEl) {
+        if (typeof dialogEl.close === "function" && dialogEl.open) {
+          dialogEl.close();
+        } else {
+          dialogEl.removeAttribute("open");
+        }
+      }
+
+      function showBookedPopup(tableId, timeValue) {
+        bookedErrorMessageEl.textContent =
+          "Error: Table " +
+          tableId +
+          " is already booked at " +
+          timeValue +
+          ". Please pick an available table.";
+        openDialog(bookedErrorModal);
+      }
+
+      function renderFloorPlan() {
+        const currentDate = dateInput.value || TODAY_ISO;
+        const currentTime = timeSelect.value || "6:00 PM";
+
+        if (
+          state.selectedTableId &&
+          isTableBooked(state.selectedTableId, currentDate, currentTime)
+        ) {
+          state.selectedTableId = null;
+        }
+
+        floorPlanGridEl.innerHTML = "";
+
+        TABLES.forEach(function (table) {
+          const booked = isTableBooked(table.id, currentDate, currentTime);
+          const selected = !booked && state.selectedTableId === table.id;
+
+          const tile = document.createElement("button");
+          tile.type = "button";
+          tile.setAttribute("data-table-id", table.id);
+
+          const codeSpan = document.createElement("span");
+          codeSpan.className = "vc-tile-code";
+          codeSpan.textContent = table.id;
+
+          const statusSpan = document.createElement("span");
+          statusSpan.className = "vc-tile-status";
+
+          if (booked) {
+            tile.className = "vc-table-tile vc-table-tile--booked";
+            statusSpan.textContent = table.zone + " — Booked";
+            tile.setAttribute("aria-disabled", "true");
+          } else if (selected) {
+            tile.className = "vc-table-tile vc-table-tile--selected";
+            statusSpan.textContent = table.zone + " — Selected";
+            tile.setAttribute("aria-pressed", "true");
+          } else {
+            tile.className = "vc-table-tile vc-table-tile--free";
+            statusSpan.textContent = table.zone + " — Free";
+            tile.setAttribute("aria-pressed", "false");
+          }
+
+          tile.appendChild(codeSpan);
+          tile.appendChild(statusSpan);
+
+          tile.addEventListener("click", function () {
+            const activeDate = dateInput.value || TODAY_ISO;
+            const activeTime = timeSelect.value || "6:00 PM";
+            if (isTableBooked(table.id, activeDate, activeTime)) {
+              showBookedPopup(table.id, activeTime);
+              return;
+            }
+            clearValidationError();
+            state.selectedTableId = table.id;
+            zoneSelect.value = table.zone;
+            renderFloorPlan();
+          });
+
+          floorPlanGridEl.appendChild(tile);
+        });
+      }
+
+      function formatDisplayDate(isoDate) {
+        if (!isoDate) return "";
+        const parts = isoDate.split("-");
+        if (parts.length !== 3) return isoDate;
+        const parsed = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        if (Number.isNaN(parsed.getTime())) return isoDate;
+        return parsed.toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric"
+        });
+      }
+
+      function getNextReferenceCode() {
+        const bookings = readJsonStorage(BOOKINGS_STORAGE_KEY, []);
+        const count = Array.isArray(bookings) ? bookings.length : 0;
+        return "#RES-" + (BASE_REF_NUMBER + count);
+      }
+
+      function handleConfirmBooking() {
+        const dateVal = dateInput.value;
+        const timeVal = timeSelect.value;
+        const guestsVal = Number(guestsInput.value);
+
+        if (!dateVal || dateVal < TODAY_ISO) {
+          showValidationError("Please choose today or a future date (past dates are not allowed).");
+          dateInput.focus();
+          return;
+        }
+
+        if (!Number.isInteger(guestsVal) || guestsVal < 1 || guestsVal > 8) {
+          showValidationError("Guests must be a whole number between 1 and 8.");
+          guestsInput.focus();
+          return;
+        }
+
+        if (!state.selectedTableId) {
+          showValidationError("Please select an available table from the floor plan.");
+          return;
+        }
+
+        if (isTableBooked(state.selectedTableId, dateVal, timeVal)) {
+          showBookedPopup(state.selectedTableId, timeVal);
+          return;
+        }
+
+        clearValidationError();
+
+        const selectedTable = TABLES.find(function (t) {
+          return t.id === state.selectedTableId;
+        });
+        const reference = getNextReferenceCode();
+        const bookings = readJsonStorage(BOOKINGS_STORAGE_KEY, []);
+        const list = Array.isArray(bookings) ? bookings : [];
+
+        const record = {
+          reference: reference,
+          table: selectedTable.id,
+          zone: selectedTable.zone,
+          date: dateVal,
+          time: timeVal,
+          guests: guestsVal,
+          createdAt: new Date().toISOString()
+        };
+
+        list.push(record);
+        writeJsonStorage(BOOKINGS_STORAGE_KEY, list);
+
+        confirmTicketEl.textContent =
+          "Ref: " +
+          reference +
+          " • " +
+          selectedTable.zone +
+          " " +
+          selectedTable.id +
+          " • " +
+          formatDisplayDate(dateVal) +
+          " at " +
+          timeVal;
+
+        openDialog(bookingConfirmModal);
+
+        if (window.VelvetApp && typeof window.VelvetApp.showToast === "function") {
+          window.VelvetApp.showToast("Table " + selectedTable.id + " reserved (" + reference + ").", "success");
+        }
+      }
+
+      function toggleRsvp(eventObj) {
+        const idx = state.rsvps.indexOf(eventObj.id);
+        const isAdding = idx === -1;
+
+        if (isAdding) {
+          state.rsvps.push(eventObj.id);
+        } else {
+          state.rsvps.splice(idx, 1);
+        }
+
+        writeJsonStorage(RSVPS_STORAGE_KEY, state.rsvps);
+        renderEvents();
+
+        if (window.VelvetApp && typeof window.VelvetApp.showToast === "function") {
+          window.VelvetApp.showToast(
+            isAdding
+              ? "RSVP confirmed for " + eventObj.title + "."
+              : "RSVP cancelled for " + eventObj.title + ".",
+            "success"
+          );
+        }
+      }
+
+      function createRsvpButton(eventObj) {
+        const isRsvped = state.rsvps.indexOf(eventObj.id) !== -1;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn btn-gold vc-rsvp-btn" + (isRsvped ? " is-rsvped" : "");
+        btn.setAttribute("data-rsvp-id", eventObj.id);
+        btn.setAttribute("aria-pressed", String(isRsvped));
+        btn.textContent = isRsvped ? "RSVP'd" : "RSVP";
+        btn.addEventListener("click", function () {
+          toggleRsvp(eventObj);
+        });
+        return btn;
+      }
+
+      function renderEvents() {
+        eventsBandGridEl.innerHTML = "";
+        eventsTabListEl.innerHTML = "";
+
+        if (!Array.isArray(EVENTS) || EVENTS.length === 0) {
+          const emptyBand = document.createElement("p");
+          emptyBand.className = "vc-events-empty";
+          emptyBand.textContent = "No upcoming café events are scheduled right now. Check back soon!";
+          eventsBandGridEl.appendChild(emptyBand);
+
+          const emptyTab = document.createElement("p");
+          emptyTab.className = "vc-events-empty";
+          emptyTab.textContent = "No upcoming café events or workshops are scheduled right now.";
+          eventsTabListEl.appendChild(emptyTab);
+          return;
+        }
+
+        EVENTS.forEach(function (ev) {
+          // Band row
+          const bandRow = document.createElement("div");
+          bandRow.className = "vc-event-row";
+
+          const text = document.createElement("p");
+          text.className = "vc-event-row-text";
+          text.textContent = ev.title + " • " + ev.schedule;
+
+          bandRow.appendChild(text);
+          bandRow.appendChild(createRsvpButton(ev));
+          eventsBandGridEl.appendChild(bandRow);
+
+          // Larger list item in Café Events & Workshops tab
+          const listItem = document.createElement("article");
+          listItem.className = "vc-event-list-item";
+
+          const info = document.createElement("div");
+          const heading = document.createElement("h3");
+          heading.textContent = ev.title + " • " + ev.schedule;
+          const desc = document.createElement("p");
+          desc.textContent = ev.details;
+          info.appendChild(heading);
+          info.appendChild(desc);
+
+          listItem.appendChild(info);
+          listItem.appendChild(createRsvpButton(ev));
+          eventsTabListEl.appendChild(listItem);
+        });
+      }
+
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        const isTable = tabName === "table";
+
+        tabBtnTable.classList.toggle("is-active", isTable);
+        tabBtnTable.setAttribute("aria-selected", String(isTable));
+        tabPanelTable.hidden = !isTable;
+
+        tabBtnEvents.classList.toggle("is-active", !isTable);
+        tabBtnEvents.setAttribute("aria-selected", String(!isTable));
+        tabPanelEvents.hidden = isTable;
+
+        if (!isTable) {
+          clearValidationError();
+        }
+      }
+
+      function restoreRsvps() {
+        const saved = readJsonStorage(RSVPS_STORAGE_KEY, []);
+        if (Array.isArray(saved)) {
+          state.rsvps = saved.filter(function (id) {
+            return typeof id === "string";
+          });
+        }
+      }
+
+      function init() {
+        dateInput.value = TODAY_ISO;
+        dateInput.min = TODAY_ISO;
+        timeSelect.value = "6:00 PM";
+        guestsInput.value = "2";
+        zoneSelect.value = "Study Pod";
+
+        restoreRsvps();
+        renderFloorPlan();
+        renderEvents();
+        switchTab("table");
+
+        tabBtnTable.addEventListener("click", function () {
+          switchTab("table");
+        });
+
+        tabBtnEvents.addEventListener("click", function () {
+          switchTab("events");
+        });
+
+        [tabBtnTable, tabBtnEvents].forEach(function (tabBtn) {
+          tabBtn.addEventListener("keydown", function (event) {
+            if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+              event.preventDefault();
+              const nextTab = tabBtn === tabBtnTable ? "events" : "table";
+              switchTab(nextTab);
+              (nextTab === "table" ? tabBtnTable : tabBtnEvents).focus();
+            }
+          });
+        });
+
+        dateInput.addEventListener("change", function () {
+          clearValidationError();
+          renderFloorPlan();
+        });
+
+        timeSelect.addEventListener("change", function () {
+          clearValidationError();
+          renderFloorPlan();
+        });
+
+        guestsInput.addEventListener("input", function () {
+          const val = Number(guestsInput.value);
+          if (Number.isInteger(val) && val >= 1 && val <= 8) {
+            clearValidationError();
+          }
+        });
+
+        zoneSelect.addEventListener("change", function () {
+          const chosenZone = zoneSelect.value;
+          const matchingTable = TABLES.find(function (t) {
+            return t.zone === chosenZone;
+          });
+          if (!matchingTable) return;
+
+          const activeDate = dateInput.value || TODAY_ISO;
+          const activeTime = timeSelect.value || "6:00 PM";
+
+          if (isTableBooked(matchingTable.id, activeDate, activeTime)) {
+            state.selectedTableId = null;
+            renderFloorPlan();
+            showBookedPopup(matchingTable.id, activeTime);
+            return;
+          }
+
+          clearValidationError();
+          state.selectedTableId = matchingTable.id;
+          renderFloorPlan();
+        });
+
+        confirmBookingBtn.addEventListener("click", handleConfirmBooking);
+
+        pickAnotherSeatBtn.addEventListener("click", function () {
+          closeDialog(bookedErrorModal);
+        });
+
+        closeConfirmModalBtn.addEventListener("click", function () {
+          closeDialog(bookingConfirmModal);
+        });
+
+        [bookedErrorModal, bookingConfirmModal].forEach(function (modal) {
+          modal.addEventListener("click", function (event) {
+            if (event.target === modal) {
+              closeDialog(modal);
+            }
+          });
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+  <script src="../js/animations.js" defer></script>
+  <!-- Deep Espresso Footer -->
+  <footer class="vc-footer" style="background:#1a0f0a;padding:3rem 0 1.5rem;">
+    <div style="max-width:1100px;margin:0 auto;padding:0 1.5rem;">
+      <div style="display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;margin-bottom:2rem;">
+        <div style="min-width:200px;flex:2;">
+          <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.75rem;">
+            <img src="../images/logo.jpg" alt="The Velvet Cup logo" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+            <span style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;">The Velvet Cup</span>
+          </div>
+          <p style="font-size:.85rem;color:#a08070;margin-bottom:.5rem;">Specialty espresso bar, single-origin roastery, and tasting loyalty club.</p>
+          <p style="font-size:.85rem;color:#c89d66;margin:0;">F-7 Markaz, Islamabad &mdash; Mon&ndash;Fri: 8 AM&ndash;11:30 PM &middot; Sat&ndash;Sun: 8 AM&ndash;2 AM</p>
+        </div>
+        <div style="min-width:140px;flex:1;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:.85rem;font-weight:700;color:#c89d66;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.75rem;">Quick Links</h3>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.35rem;">
+            <li><a href="../index.html" style="color:#a08070;text-decoration:none;font-size:.85rem;">Home</a></li>
+            <li><a href="story.html" style="color:#a08070;text-decoration:none;font-size:.85rem;">Our Story</a></li>
+            <li><a href="gallery.html" style="color:#a08070;text-decoration:none;font-size:.85rem;">Gallery</a></li>
+            <li><a href="menu.html" style="color:#a08070;text-decoration:none;font-size:.85rem;">Menu</a></li>
+            <li><a href="reward-hub.html" style="color:#a08070;text-decoration:none;font-size:.85rem;">Rewards</a></li>
+            <li><a href="contact-faq.html" style="color:#a08070;text-decoration:none;font-size:.85rem;">Contact</a></li>
+          </ul>
+        </div>
+        <div style="min-width:140px;flex:1;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:.85rem;font-weight:700;color:#c89d66;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.75rem;">Visit &amp; Club</h3>
+          <p style="font-size:.85rem;color:#a08070;margin-bottom:.35rem;">F-7 Markaz, Islamabad</p>
+          <p style="font-size:.85rem;color:#a08070;margin-bottom:.75rem;">Member Code: <strong style="color:#c89d66;">VELVET15</strong></p>
+          <a href="subscription.html" style="display:inline-block;padding:.4rem .9rem;background:#c89d66;color:#231710;border-radius:999px;font-size:.8rem;font-weight:700;text-decoration:none;">Subscribe</a>
+        </div>
+      </div>
+      <div style="border-top:1px solid rgba(198,156,109,.18);padding-top:1.25rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;">
+        <span style="font-size:.78rem;color:#6e5a4f;">&copy; 2026 The Velvet Cup. All rights reserved.</span>
+        <span style="font-size:.78rem;color:#6e5a4f;">Images generated with AI</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

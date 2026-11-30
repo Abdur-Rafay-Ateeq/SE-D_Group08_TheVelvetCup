@@ -30,9 +30,11 @@
 }
 
 /* --------------------------------------------------------------------------
-   1. Reset & Base Elements
+1. Reset & Base Elements
    -------------------------------------------------------------------------- */
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -123,7 +125,7 @@ hr {
 }
 
 /* --------------------------------------------------------------------------
-   2. Layout Containers
+2. Layout Containers
    -------------------------------------------------------------------------- */
 .container {
   width: 100%;
@@ -169,7 +171,7 @@ main {
 }
 
 /* --------------------------------------------------------------------------
-   3. Responsive Dark-Espresso Header & Navigation
+3. Responsive Dark-Espresso Header & Navigation
    -------------------------------------------------------------------------- */
 .site-header,
 header.site-header,
@@ -190,6 +192,7 @@ body > header > .container {
   margin: 0 auto;
   padding: 0.9rem 1.25rem;
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
@@ -213,6 +216,7 @@ body > header > .container {
   font-weight: 700;
   letter-spacing: 0.02em;
   white-space: nowrap;
+  transition: color var(--transition);
 }
 
 .brand:hover {
@@ -221,13 +225,22 @@ body > header > .container {
 
 .brand-mark,
 .brand img {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
+  max-width: 36px;
+  max-height: 36px;
   border-radius: 50%;
   object-fit: cover;
   border: 1.5px solid var(--gold);
   flex-shrink: 0;
   background-color: var(--espresso);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.brand:hover .brand-mark,
+.brand:hover img {
+  transform: scale(1.06) rotate(-3deg);
+  box-shadow: 0 0 0 3px rgba(198, 156, 109, 0.28);
 }
 
 .brand-tagline {
@@ -259,19 +272,39 @@ header nav ul {
 
 .site-nav a,
 header nav a {
+  position: relative;
   display: inline-block;
   padding: 0.42rem 0.78rem;
   border-radius: var(--radius-sm);
   color: rgba(250, 246, 240, 0.88);
   font-size: 0.92rem;
   font-weight: 500;
-  transition: background-color var(--transition), color var(--transition);
+  transition: background-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.site-nav a::after,
+header nav a::after {
+  content: "";
+  position: absolute;
+  left: 0.78rem;
+  right: 0.78rem;
+  bottom: 0.22rem;
+  height: 1.5px;
+  background-color: var(--gold);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s ease;
 }
 
 .site-nav a:hover,
 header nav a:hover {
   color: var(--surface);
   background-color: rgba(198, 156, 109, 0.18);
+}
+
+.site-nav a:hover::after,
+header nav a:hover::after {
+  transform: scaleX(1);
 }
 
 .site-nav a.active,
@@ -283,7 +316,13 @@ header nav a[aria-current="page"] {
   font-weight: 600;
 }
 
-/* Points summary pill in the shared header */
+.site-nav a.active::after,
+.site-nav a[aria-current="page"]::after,
+header nav a.active::after,
+header nav a[aria-current="page"]::after {
+  display: none;
+}
+
 .nav-points-pill {
   display: inline-flex;
   align-items: center;
@@ -302,7 +341,6 @@ header nav a[aria-current="page"] {
   color: var(--bg) !important;
 }
 
-/* Mobile menu toggle button */
 .nav-toggle {
   display: none;
   background: transparent;
@@ -313,18 +351,240 @@ header nav a[aria-current="page"] {
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.nav-toggle:hover {
+  background-color: rgba(198, 156, 109, 0.18);
+  border-color: var(--gold);
 }
 
 /* --------------------------------------------------------------------------
-   4. Page Hero Banner
+   3b. Velvet Cup — 3-Line Hamburger Toggle & Navigation Drawer
+   -------------------------------------------------------------------------- */
+.vc-hamburger {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4.5px;
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+  border: 1.5px solid rgba(198, 156, 109, 0.55);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  z-index: 210;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.vc-hamburger:hover {
+  background-color: rgba(198, 156, 109, 0.18);
+  border-color: var(--gold);
+}
+
+.vc-hamburger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background-color: var(--bg, #faf6f0);
+  border-radius: 1px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.2s ease,
+              background-color 0.2s ease;
+  transform-origin: center;
+}
+
+.vc-hamburger.is-open span:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+
+.vc-hamburger.is-open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.vc-hamburger.is-open span:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+.vc-hamburger.is-open {
+  border-color: var(--gold);
+  background-color: rgba(198, 156, 109, 0.12);
+}
+
+.vc-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 199;
+  background: rgba(26, 18, 14, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.vc-drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.vc-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: min(320px, 85vw);
+  height: 100vh;
+  height: 100dvh;
+  z-index: 200;
+  background: linear-gradient(180deg, #231710 0%, #2c1e16 100%);
+  border-right: 2px solid var(--gold);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5rem 0 2rem;
+  transform: translateX(-101%);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 8px 0 32px rgba(26, 18, 14, 0.4);
+}
+
+.vc-drawer.is-open {
+  transform: translateX(0);
+}
+
+.vc-drawer-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.72rem 1.6rem;
+  color: rgba(250, 246, 240, 0.88);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: background-color 0.2s ease,
+              color 0.2s ease,
+              border-color 0.2s ease,
+              padding-left 0.2s ease;
+}
+
+.vc-drawer-link:hover {
+  background-color: rgba(198, 156, 109, 0.14);
+  color: #faf6f0;
+  border-left-color: rgba(198, 156, 109, 0.5);
+  padding-left: 1.85rem;
+}
+
+.vc-drawer-link.is-active {
+  background-color: rgba(198, 156, 109, 0.22);
+  color: var(--gold);
+  font-weight: 700;
+  border-left-color: var(--gold);
+}
+
+.vc-drawer-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background-color: var(--gold);
+  color: var(--espresso, #231710);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.vc-header-bag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  color: var(--bg, #faf6f0);
+  transition: color 0.2s ease, transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.vc-header-bag:hover {
+  color: var(--gold);
+  transform: scale(1.08);
+}
+
+.vc-bag-icon {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.vc-bag-pill {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: var(--radius-pill);
+  background-color: var(--gold);
+  color: var(--espresso, #231710);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.vc-drawer.is-open .vc-drawer-link {
+  animation: vcDrawerLinkIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.vc-drawer.is-open .vc-drawer-link:nth-child(1)  { animation-delay: 0.04s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(2)  { animation-delay: 0.07s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(3)  { animation-delay: 0.10s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(4)  { animation-delay: 0.13s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(5)  { animation-delay: 0.16s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(6)  { animation-delay: 0.19s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(7)  { animation-delay: 0.22s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(8)  { animation-delay: 0.25s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(9)  { animation-delay: 0.28s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(10) { animation-delay: 0.31s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(11) { animation-delay: 0.34s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(12) { animation-delay: 0.37s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(13) { animation-delay: 0.40s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(14) { animation-delay: 0.43s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(15) { animation-delay: 0.46s; }
+
+@keyframes vcDrawerLinkIn {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+4. Page Hero Banner
    -------------------------------------------------------------------------- */
 .page-hero {
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: clamp(1.5rem, 3.5vw, 2.5rem);
-  margin-bottom: 2.25rem;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  margin-bottom: 2.5rem;
   box-shadow: var(--shadow-sm);
+  animation: velvetFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .page-hero--espresso {
@@ -362,7 +622,7 @@ header nav a[aria-current="page"] {
 }
 
 /* --------------------------------------------------------------------------
-   5. Responsive Grids & Cards
+5. Responsive Grids & Cards
    -------------------------------------------------------------------------- */
 .grid {
   display: grid;
@@ -391,12 +651,14 @@ header nav a[aria-current="page"] {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color var(--transition);
 }
 
 .card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(44, 30, 22, 0.12), 0 0 0 1px rgba(198, 156, 109, 0.35);
   border-color: var(--gold);
 }
 
@@ -472,7 +734,7 @@ header nav a[aria-current="page"] {
 }
 
 /* --------------------------------------------------------------------------
-   6. Reusable Buttons
+6. Reusable Buttons
    -------------------------------------------------------------------------- */
 .btn {
   display: inline-flex;
@@ -489,11 +751,16 @@ header nav a[aria-current="page"] {
   cursor: pointer;
   text-align: center;
   transition: background-color var(--transition), color var(--transition),
-    border-color var(--transition), transform var(--transition);
+    border-color var(--transition), box-shadow var(--transition),
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
 }
 
 .btn:active {
-  transform: translateY(1px);
+  transform: translateY(1px) scale(0.98);
 }
 
 .btn:disabled {
@@ -512,6 +779,7 @@ header nav a[aria-current="page"] {
   background-color: var(--accent-hover);
   border-color: var(--accent-hover);
   color: var(--surface);
+  box-shadow: 0 6px 16px rgba(44, 30, 22, 0.22);
 }
 
 .btn-secondary {
@@ -548,6 +816,13 @@ header nav a[aria-current="page"] {
   background-color: #b58958;
   border-color: #b58958;
   color: var(--espresso);
+  box-shadow: 0 6px 18px rgba(198, 156, 109, 0.32);
+}
+
+.btn.is-added {
+  background-color: var(--espresso);
+  border-color: var(--gold);
+  color: var(--gold);
 }
 
 .btn-sm {
@@ -556,7 +831,7 @@ header nav a[aria-current="page"] {
 }
 
 /* --------------------------------------------------------------------------
-   7. Forms & Inputs
+7. Forms & Inputs (Orders, Reservations, Contact, Newsletter)
    -------------------------------------------------------------------------- */
 .form-group {
   display: flex;
@@ -618,7 +893,7 @@ textarea {
 }
 
 /* --------------------------------------------------------------------------
-   8. Subtle Footer
+8. Subtle Footer
    -------------------------------------------------------------------------- */
 .site-footer,
 footer.site-footer,
@@ -660,10 +935,8 @@ footer a:hover {
 }
 
 /* --------------------------------------------------------------------------
-   9. Page Components: Order Tracking, Reward Hub & Redeem Perks
+9. Page Components: Order Tracking, Reward Hub & Redeem Perks
    -------------------------------------------------------------------------- */
-
-/* Status Stepper (Order Tracking & Reward Tiers) */
 .stepper {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
@@ -732,7 +1005,6 @@ footer a:hover {
   color: var(--muted);
 }
 
-/* Item Summary & Activity List */
 .summary-list {
   list-style: none;
   display: flex;
@@ -765,7 +1037,6 @@ footer a:hover {
   color: var(--ink);
 }
 
-/* Map Box & Help Box */
 .map-frame {
   width: 100%;
   border-radius: var(--radius-sm);
@@ -782,7 +1053,6 @@ footer a:hover {
   border: 1px solid var(--border);
 }
 
-/* Reward Hub: Points Progress & 8-Cup Stamp Card */
 .points-display {
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(1.75rem, 3vw, 2.35rem);
@@ -836,7 +1106,6 @@ footer a:hover {
   color: var(--bg);
 }
 
-/* Redeem Perks: Filters, Alerts, Voucher Unlocked Card */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -922,8 +1191,63 @@ footer a:hover {
 }
 
 /* --------------------------------------------------------------------------
-   10. Responsive Breakpoints & Accessibility
+10. Animations, Responsive Breakpoints & Accessibility
    -------------------------------------------------------------------------- */
+@keyframes velvetFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes velvetNavSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes velvetCartPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.35);
+    color: var(--gold);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+[data-cart-count] {
+  display: inline-block;
+}
+
+.cart-pop {
+  animation: velvetCartPop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-pending.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @media (max-width: 900px) {
   .grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -933,8 +1257,9 @@ footer a:hover {
 @media (max-width: 768px) {
   .header-inner,
   body > header > .container {
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
   }
 
   .nav-toggle {
@@ -954,17 +1279,29 @@ footer a:hover {
     display: none;
   }
 
-  .site-nav ul,
-  header nav ul {
+  .site-nav.has-nav-toggle.is-open,
+  header nav.has-nav-toggle.is-open {
+    animation: velvetNavSlide 0.22s ease-out both;
+  }
+
+  .site-nav.has-nav-toggle ul,
+  header nav.has-nav-toggle ul {
     flex-direction: column;
     align-items: stretch;
     width: 100%;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(198, 156, 109, 0.25);
   }
 
-  .site-nav a,
-  header nav a {
+  .site-nav.has-nav-toggle a,
+  header nav.has-nav-toggle a {
     display: block;
     width: 100%;
+  }
+
+  .site-nav a::after,
+  header nav a::after {
+    display: none;
   }
 
   .grid-2,
@@ -992,10 +1329,27 @@ footer a:hover {
     scroll-behavior: auto;
   }
 
+  .reveal-pending {
+    opacity: 1;
+    transform: none;
+  }
+
+  .vc-drawer,
+  .vc-drawer-backdrop {
+    transition-duration: 0.01ms !important;
+  }
+
+  .vc-drawer.is-open .vc-drawer-link {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

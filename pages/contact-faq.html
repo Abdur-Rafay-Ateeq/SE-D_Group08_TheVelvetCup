@@ -1,0 +1,763 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact The Velvet Cup in F-7 Markaz, Islamabad or browse frequently asked questions about our loyalty club, dairy-free milk, Wi-Fi, parking, and reservations.">
+  <title>Contact &amp; FAQ | The Velvet Cup</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Brand & Page Stylesheet -->
+  <link rel="stylesheet" href="../assets/css/reviews.css">
+
+  <!-- Page-Specific Styles -->
+  <style>
+    :root {
+      --vc-espresso: #1A120E;
+      --vc-gold: #C89D66;
+      --vc-parchment: #F7F2EB;
+    }
+
+    .vc-nav-links .nav-link {
+      font-size: 0.88rem;
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .vc-nav-links .nav-link.active,
+    .vc-nav-links .nav-link[aria-current="page"] {
+      color: #1A120E !important;
+      font-weight: 600;
+      padding: 6px 14px;
+    }
+
+    /* Page Hero Banner */
+    .contact-banner {
+      background: linear-gradient(135deg, var(--vc-espresso) 0%, #2b1e17 100%);
+      color: var(--vc-parchment);
+      border-radius: 1.25rem;
+      border: 1px solid rgba(200, 157, 102, 0.28);
+      box-shadow: 0 18px 40px rgba(26, 18, 14, 0.14);
+    }
+
+    .contact-banner h1 {
+      color: #F7F2EB !important;
+    }
+
+    .contact-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--vc-gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-banner-lead {
+      color: rgba(247, 242, 235, 0.86);
+      max-width: 60ch;
+      line-height: 1.65;
+    }
+
+    /* Shared Surface Cards */
+    .contact-card {
+      background-color: #ffffff;
+      border: 1px solid rgba(26, 18, 14, 0.1);
+      border-radius: 1.15rem;
+      box-shadow: 0 10px 28px rgba(26, 18, 14, 0.06);
+    }
+
+    .contact-card-title {
+      color: var(--vc-espresso);
+      font-family: "Playfair Display", Georgia, serif;
+    }
+
+    /* Form Controls */
+    .vc-form-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--vc-espresso);
+      margin-bottom: 0.4rem;
+    }
+
+    .vc-form-control {
+      border: 1px solid rgba(26, 18, 14, 0.18);
+      border-radius: 0.75rem;
+      padding: 0.7rem 0.95rem;
+      font-size: 0.95rem;
+      color: var(--vc-espresso);
+      background-color: #ffffff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .vc-form-control:focus {
+      border-color: var(--vc-gold);
+      box-shadow: 0 0 0 0.22rem rgba(200, 157, 102, 0.25);
+      outline: none;
+    }
+
+    .vc-form-control.is-invalid {
+      border-color: #dc3545;
+      background-image: none;
+    }
+
+    .vc-form-control.is-invalid:focus {
+      box-shadow: 0 0 0 0.22rem rgba(220, 53, 69, 0.2);
+    }
+
+    .vc-field-error {
+      color: #b42318;
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-top: 0.35rem;
+      min-height: 1.1em;
+    }
+
+    .char-counter {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #7c685c;
+    }
+
+    .char-counter.is-near-limit {
+      color: #b45309;
+    }
+
+    .char-counter.is-at-limit {
+      color: #b42318;
+    }
+
+    /* Success Banner */
+    .vc-success-banner {
+      background-color: #ecfdf3;
+      border: 1px solid #86efac;
+      color: #14532d;
+      border-radius: 0.9rem;
+      padding: 1rem 1.15rem;
+    }
+
+    .vc-ref-pill {
+      display: inline-block;
+      background-color: #166534;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-left: 0.25rem;
+    }
+
+    /* Direct Contact Card */
+    .detail-item {
+      padding: 0.85rem 0;
+      border-bottom: 1px solid rgba(26, 18, 14, 0.08);
+    }
+
+    .detail-item:last-of-type {
+      border-bottom: 0;
+    }
+
+    .detail-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #7c685c;
+      margin-bottom: 0.2rem;
+    }
+
+    .detail-value {
+      color: var(--vc-espresso);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .detail-value:hover {
+      color: var(--vc-gold);
+    }
+
+    .response-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background-color: var(--vc-parchment);
+      color: var(--vc-espresso);
+      border: 1px solid rgba(200, 157, 102, 0.55);
+    }
+
+    /* FAQ Search & Accordion */
+    .faq-search-wrap {
+      position: relative;
+    }
+
+    .faq-search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #7c685c;
+      pointer-events: none;
+    }
+
+    .faq-search-input {
+      padding-left: 2.75rem;
+      padding-right: 2.5rem;
+      background-color: var(--vc-parchment);
+      border: 1px solid rgba(200, 157, 102, 0.45);
+    }
+
+    .faq-item {
+      border: 1px solid rgba(26, 18, 14, 0.1);
+      border-radius: 0.95rem;
+      background-color: #ffffff;
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .faq-item.is-open {
+      border-color: var(--vc-gold);
+      box-shadow: 0 8px 20px rgba(26, 18, 14, 0.06);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--vc-espresso);
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .faq-trigger:focus-visible {
+      outline: 2px solid var(--vc-gold);
+      outline-offset: -2px;
+    }
+
+    .faq-chevron {
+      flex-shrink: 0;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 50%;
+      background-color: var(--vc-parchment);
+      color: var(--vc-espresso);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.28s ease, background-color 0.2s ease;
+    }
+
+    .faq-item.is-open .faq-chevron {
+      transform: rotate(180deg);
+      background-color: var(--vc-gold);
+    }
+
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+
+    .faq-item.is-open .faq-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-panel-inner {
+      overflow: hidden;
+    }
+
+    .faq-answer {
+      padding: 0 1.25rem 1.15rem;
+      color: #4b3d35;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .faq-empty-state {
+      background-color: var(--vc-parchment);
+      border: 1px dashed rgba(200, 157, 102, 0.7);
+      border-radius: 1rem;
+      padding: 2rem 1.25rem;
+      text-align: center;
+      color: var(--vc-espresso);
+    }
+  </style>
+  <link rel="stylesheet" href="../css/animations.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Navigation Bar -->
+  <header class="site-header" style="background: linear-gradient(135deg, #231710 0%, #2c1e16 100%); border-bottom: 2px solid #c69c6d; position: sticky; top: 0; z-index: 100;">
+    <div class="header-inner" style="display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 0.85rem; max-width: 1100px; margin: 0 auto; padding: 0.9rem 1.25rem;">
+      <button
+        type="button"
+        class="vc-hamburger"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="vc-nav-drawer"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <a class="brand" href="../index.html">
+        <img
+          class="brand-mark"
+          src="../images/logo.jpg"
+          alt="The Velvet Cup logo"
+        />
+        <span>
+          The Velvet Cup
+          <span class="brand-tagline">Specialty Coffee House</span>
+        </span>
+      </a>
+      <a class="vc-header-bag" href="bag.html" aria-label="Order Bag">
+        <svg class="vc-bag-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span class="vc-bag-pill" data-cart-count>0</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" class="py-4 py-lg-5">
+    <div class="container">
+      <!-- Page Hero Banner -->
+      <section class="contact-banner p-4 p-lg-5 mb-4 mb-lg-5" aria-labelledby="contact-page-title">
+        <span class="contact-eyebrow">We&rsquo;d Love To Hear From You</span>
+        <h1 id="contact-page-title" class="display-5 fw-bold mb-3">Contact &amp; Frequently Asked Questions</h1>
+        <p class="contact-banner-lead mb-0">
+          Have a question about our loyalty rewards, private lounge bookings, or specialty menu? Send us a message below or search our most frequently asked questions.
+        </p>
+      </section>
+
+      <!-- Contact Form + Direct Contact Card -->
+      <div class="row g-4 align-items-stretch mb-5">
+        <!-- Left Column: Contact Us Form -->
+        <div class="col-lg-7">
+          <section class="contact-card p-4 p-lg-5 h-100" aria-labelledby="contact-form-heading">
+            <span class="contact-eyebrow">Send a Message</span>
+            <h2 id="contact-form-heading" class="contact-card-title h3 mb-4">Contact Us</h2>
+
+            <div
+              id="contact-success-banner"
+              class="vc-success-banner d-none mb-4"
+              role="status"
+              aria-live="polite"
+            >
+              <div class="fw-bold mb-1">Thank you! Your message has been received.</div>
+              <p class="small mb-0">
+                Reference ID:
+                <span id="contact-ref-id" class="vc-ref-pill">VC-2026-0000</span>
+                &mdash; Our F-7 Markaz team will reply within 24 hours.
+              </p>
+            </div>
+
+            <form id="contact-form" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="contact-name" class="vc-form-label">Full Name <span class="text-danger">*</span></label>
+                  <input
+                    type="text"
+                    id="contact-name"
+                    name="fullName"
+                    class="form-control vc-form-control"
+                    placeholder="e.g., Ayesha Khan"
+                    autocomplete="name"
+                    required
+                  >
+                  <div id="error-name" class="vc-field-error" role="alert"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="contact-email" class="vc-form-label">Email Address <span class="text-danger">*</span></label>
+                  <input
+                    type="email"
+                    id="contact-email"
+                    name="email"
+                    class="form-control vc-form-control"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                  >
+                  <div id="error-email" class="vc-field-error" role="alert"></div>
+                </div>
+
+                <div class="col-12">
+                  <label for="contact-subject" class="vc-form-label">Subject <span class="text-danger">*</span></label>
+                  <select id="contact-subject" name="subject" class="form-select vc-form-control" required>
+                    <option value="">Select a topic...</option>
+                    <option value="General Inquiry">General Inquiry</option>
+                    <option value="Loyalty Club">Loyalty Club</option>
+                    <option value="Table Reservation">Table Reservation</option>
+                    <option value="Catering & Events">Catering &amp; Events</option>
+                    <option value="Feedback">Feedback</option>
+                  </select>
+                  <div id="error-subject" class="vc-field-error" role="alert"></div>
+                </div>
+
+                <div class="col-12">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <label for="contact-message" class="vc-form-label mb-0">Message <span class="text-danger">*</span></label>
+                    <span id="message-char-count" class="char-counter" aria-live="polite">0 / 500</span>
+                  </div>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="5"
+                    maxlength="500"
+                    class="form-control vc-form-control"
+                    placeholder="Tell us how we can help..."
+                    required
+                  ></textarea>
+                  <div id="error-message" class="vc-field-error" role="alert"></div>
+                </div>
+
+                <div class="col-12 pt-2">
+                  <button type="submit" id="contact-submit-btn" class="btn-velvet-gold px-4 py-2">
+                    Send Message
+                  </button>
+                </div>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <!-- Right Column: Direct Contact Card -->
+        <div class="col-lg-5">
+          <section class="contact-card p-4 p-lg-5 h-100 d-flex flex-column justify-content-between" aria-labelledby="direct-contact-heading">
+            <div>
+              <span class="contact-eyebrow">Direct Contact</span>
+              <h2 id="direct-contact-heading" class="contact-card-title h3 mb-3">Visit or Reach Out</h2>
+              <p class="small text-muted-vc mb-4">
+                Prefer to speak with our baristas or lounge coordinator directly? Here is how to reach our F-7 Markaz flagship.
+              </p>
+
+              <div class="detail-item">
+                <div class="detail-label">Address</div>
+                <p class="detail-value mb-0">Plot 14, F-7 Markaz, Islamabad</p>
+              </div>
+
+              <div class="detail-item">
+                <div class="detail-label">Phone</div>
+                <a class="detail-value" href="tel:+92512654410">+92 51 265 4410</a>
+              </div>
+
+              <div class="detail-item">
+                <div class="detail-label">Email</div>
+                <a class="detail-value" href="mailto:hello@thevelvetcup.pk">hello@thevelvetcup.pk</a>
+              </div>
+
+              <div class="detail-item">
+                <div class="detail-label">Typical Response Time</div>
+                <div class="mt-1">
+                  <span class="response-pill">Within 24 hours</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-top border-light-subtle d-flex flex-wrap gap-2">
+              <a class="btn-velvet-espresso flex-fill text-center" href="location.html">View Hours &amp; Map</a>
+              <a class="btn-velvet-gold flex-fill text-center" href="reserve.html">Reserve a Table</a>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Interactive FAQ Accordion + Live Search -->
+      <section class="contact-card p-4 p-lg-5" aria-labelledby="faq-section-heading">
+        <div class="row align-items-end g-3 mb-4">
+          <div class="col-lg-6">
+            <span class="contact-eyebrow">Quick Answers</span>
+            <h2 id="faq-section-heading" class="contact-card-title h3 mb-1">Frequently Asked Questions</h2>
+            <p class="small text-muted-vc mb-0">Browse common questions or type a keyword to filter instantly.</p>
+          </div>
+          <div class="col-lg-6">
+            <label for="faq-search-input" class="visually-hidden">Search FAQs</label>
+            <div class="faq-search-wrap">
+              <svg class="faq-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input
+                type="search"
+                id="faq-search-input"
+                class="form-control vc-form-control faq-search-input"
+                placeholder="Search FAQs (e.g., oat milk, Wi-Fi, parking, loyalty)..."
+                aria-label="Search frequently asked questions"
+              >
+            </div>
+          </div>
+        </div>
+
+        <div id="faq-accordion" class="d-flex flex-column gap-3">
+          <!-- FAQ 1 -->
+          <div class="faq-item">
+            <button
+              type="button"
+              class="faq-trigger"
+              id="faq-btn-1"
+              aria-expanded="false"
+              aria-controls="faq-panel-1"
+            >
+              <span>How do I earn and redeem Velvet Club loyalty points?</span>
+              <span class="faq-chevron" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </span>
+            </button>
+            <div id="faq-panel-1" class="faq-panel" role="region" aria-labelledby="faq-btn-1">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">
+                  Every PKR 100 spent in-lounge or online earns 10 Velvet Points. Once you collect 250 points, you can redeem them at the counter for a complimentary handcrafted espresso, cold brew, or artisan pastry. Join anytime on our Rewards page.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item">
+            <button
+              type="button"
+              class="faq-trigger"
+              id="faq-btn-2"
+              aria-expanded="false"
+              aria-controls="faq-panel-2"
+            >
+              <span>Do you offer oat milk and other dairy-free alternatives?</span>
+              <span class="faq-chevron" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </span>
+            </button>
+            <div id="faq-panel-2" class="faq-panel" role="region" aria-labelledby="faq-btn-2">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">
+                  Yes! All espresso and matcha drinks can be prepared with barista-grade oat milk, almond milk, soy milk, or lactose-free dairy milk. Let your barista know or select your milk preference when ordering online.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item">
+            <button
+              type="button"
+              class="faq-trigger"
+              id="faq-btn-3"
+              aria-expanded="false"
+              aria-controls="faq-panel-3"
+            >
+              <span>Is there high-speed Wi-Fi and study seating available?</span>
+              <span class="faq-chevron" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </span>
+            </button>
+            <div id="faq-panel-3" class="faq-panel" role="region" aria-labelledby="faq-btn-3">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">
+                  Absolutely. Our upper mezzanine features quiet study nooks with universal power outlets at every booth and complimentary fiber Wi-Fi for all guests. Ask at the bar for today&rsquo;s network passcode.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item">
+            <button
+              type="button"
+              class="faq-trigger"
+              id="faq-btn-4"
+              aria-expanded="false"
+              aria-controls="faq-panel-4"
+            >
+              <span>Do I need a table reservation, or do you accept walk-ins?</span>
+              <span class="faq-chevron" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </span>
+            </button>
+            <div id="faq-panel-4" class="faq-panel" role="region" aria-labelledby="faq-btn-4">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">
+                  Walk-in guests are always welcome! However, for weekend evenings or groups of four or more, we recommend booking a table in advance through our Reserve page to guarantee your preferred patio or lounge spot.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item">
+            <button
+              type="button"
+              class="faq-trigger"
+              id="faq-btn-5"
+              aria-expanded="false"
+              aria-controls="faq-panel-5"
+            >
+              <span>Where can I park when visiting F-7 Markaz?</span>
+              <span class="faq-chevron" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </span>
+            </button>
+            <div id="faq-panel-5" class="faq-panel" role="region" aria-labelledby="faq-btn-5">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">
+                  Dedicated customer parking is available directly outside Plot 14, F-7 Markaz, with overflow spaces in the main Jinnah Super Market lot just a two-minute walk from our entrance.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 6 -->
+          <div class="faq-item">
+            <button
+              type="button"
+              class="faq-trigger"
+              id="faq-btn-6"
+              aria-expanded="false"
+              aria-controls="faq-panel-6"
+            >
+              <span>What are your daily opening hours?</span>
+              <span class="faq-chevron" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </span>
+            </button>
+            <div id="faq-panel-6" class="faq-panel" role="region" aria-labelledby="faq-btn-6">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">
+                  We are open Monday through Friday from 8:00 AM to 11:30 PM, and Saturday through Sunday from 8:00 AM to 2:00 AM (overnight). You can also view live open/closed status on our Location page.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 7 -->
+          <div class="faq-item">
+            <button
+              type="button"
+              class="faq-trigger"
+              id="faq-btn-7"
+              aria-expanded="false"
+              aria-controls="faq-panel-7"
+            >
+              <span>Can I book The Velvet Cup for private events or catering?</span>
+              <span class="faq-chevron" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </span>
+            </button>
+            <div id="faq-panel-7" class="faq-panel" role="region" aria-labelledby="faq-btn-7">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">
+                  Yes! We host intimate book launches, acoustic evenings, and corporate coffee bars, and we offer bespoke espresso &amp; pastry catering across Islamabad. Select &ldquo;Catering &amp; Events&rdquo; in the contact form above to share your date and guest count.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="faq-empty-state" class="faq-empty-state d-none mt-3" role="status" aria-live="polite">
+          <p class="fw-semibold mb-1">No matching questions found.</p>
+          <p class="small text-muted-vc mb-0">Try searching another keyword like &ldquo;oat&rdquo;, &ldquo;points&rdquo;, or &ldquo;hours&rdquo;, or send us a message using the form above.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Deep Espresso Footer -->
+  <footer class="vc-footer pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 justify-content-between">
+        <div class="col-md-5 col-lg-4">
+          <div class="vc-brand mb-3">
+            <img
+              src="../images/logo.jpg"
+              alt="The Velvet Cup Logo"
+              class="vc-logo-img"
+            >
+            <span>
+              <span class="vc-brand-title">The Velvet Cup</span>
+              <span class="vc-brand-subtitle">COFFEE &amp; CO.</span>
+            </span>
+          </div>
+          <p class="small mb-2">
+            Small-batch specialty pours, velvety signatures, and rewarding moments brewed daily in the heart of the capital.
+          </p>
+          <p class="small mb-0 text-light">
+            <strong>Address:</strong> F-7 Markaz, Islamabad
+          </p>
+        </div>
+
+        <div class="col-sm-6 col-md-4 col-lg-3">
+          <h3 class="vc-footer-heading">Quick Links</h3>
+          <ul class="vc-footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="story.html">Our Story</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="reward-hub.html">Rewards</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="reserve.html">Reserve</a></li>
+            <li><a href="contact-faq.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-sm-6 col-md-3 col-lg-3">
+          <h3 class="vc-footer-heading">Visit Us</h3>
+          <p class="small mb-1">F-7 Markaz, Islamabad</p>
+          <p class="small mb-3">Mon–Fri: 8:00 AM – 11:30 PM · Sat–Sun: 8:00 AM – 2:00 AM</p>
+          <a class="btn-velvet-gold btn-sm" href="reward-hub.html#join">Join Loyalty Club</a>
+        </div>
+      </div>
+
+      <div class="vc-footer-meta d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-2">
+        <p class="mb-0">&copy; 2026 The Velvet Cup &bull; F-7 Markaz, Islamabad. All rights reserved.</p>
+        <span class="vc-ai-note">Images generated with AI</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Shared & Page Scripts -->
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/contact-faq.js"></script>
+  <script src="../js/app.js" defer></script>
+  <script src="../js/animations.js" defer></script>
+</body>
+</html>
