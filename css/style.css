@@ -26,9 +26,11 @@
 }
 
 /* --------------------------------------------------------------------------
-   1. Reset & Base Elements
+1. Reset & Base Elements
    -------------------------------------------------------------------------- */
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -119,7 +121,7 @@ hr {
 }
 
 /* --------------------------------------------------------------------------
-   2. Layout Containers
+2. Layout Containers
    -------------------------------------------------------------------------- */
 .container {
   width: 100%;
@@ -165,7 +167,7 @@ main {
 }
 
 /* --------------------------------------------------------------------------
-   3. Responsive Dark-Espresso Header & Navigation
+3. Responsive Dark-Espresso Header & Navigation
    -------------------------------------------------------------------------- */
 .site-header,
 header.site-header,
@@ -291,7 +293,6 @@ header nav a:hover::after {
   transform: scaleX(1);
 }
 
-
 .site-nav a.active,
 .site-nav a[aria-current="page"],
 header nav a.active,
@@ -308,8 +309,6 @@ header nav a[aria-current="page"]::after {
   display: none;
 }
 
-
-/* Optional mobile menu toggle button for pages using JS */
 .nav-toggle {
   display: none;
   background: transparent;
@@ -331,8 +330,6 @@ header nav a[aria-current="page"]::after {
 /* --------------------------------------------------------------------------
    3b. Velvet Cup — 3-Line Hamburger Toggle & Navigation Drawer
    -------------------------------------------------------------------------- */
-
-/* ☰ Hamburger Button — always visible, three animated bars */
 .vc-hamburger {
   display: inline-flex !important;
   visibility: visible !important;
@@ -370,7 +367,6 @@ header nav a[aria-current="page"]::after {
   transform-origin: center;
 }
 
-/* Morphing into X when open */
 .vc-hamburger.is-open span:nth-child(1) {
   transform: translateY(6.5px) rotate(45deg);
 }
@@ -389,7 +385,6 @@ header nav a[aria-current="page"]::after {
   background-color: rgba(198, 156, 109, 0.12);
 }
 
-/* Drawer Backdrop */
 .vc-drawer-backdrop {
   position: fixed;
   inset: 0;
@@ -405,7 +400,6 @@ header nav a[aria-current="page"]::after {
   pointer-events: auto;
 }
 
-/* Slide-in Drawer Panel */
 .vc-drawer {
   position: fixed;
   top: 0;
@@ -431,7 +425,6 @@ header nav a[aria-current="page"]::after {
   transform: translateX(0);
 }
 
-/* Individual drawer links */
 .vc-drawer-link {
   display: flex;
   align-items: center;
@@ -463,7 +456,6 @@ header nav a[aria-current="page"]::after {
   border-left-color: var(--gold);
 }
 
-/* Cart badge inside drawer */
 .vc-drawer-badge {
   display: inline-flex;
   align-items: center;
@@ -479,7 +471,6 @@ header nav a[aria-current="page"]::after {
   line-height: 1;
 }
 
-/* Header Bag Badge (top-right of header) */
 .vc-header-bag {
   position: relative;
   display: inline-flex;
@@ -520,7 +511,6 @@ header nav a[aria-current="page"]::after {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 }
 
-/* Staggered link entrance when drawer opens */
 .vc-drawer.is-open .vc-drawer-link {
   animation: vcDrawerLinkIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -553,7 +543,7 @@ header nav a[aria-current="page"]::after {
 }
 
 /* --------------------------------------------------------------------------
-   4. Page Hero Banner
+4. Page Hero Banner
    -------------------------------------------------------------------------- */
 .page-hero {
   background-color: var(--surface);
@@ -581,7 +571,7 @@ header nav a[aria-current="page"]::after {
 }
 
 /* --------------------------------------------------------------------------
-   5. Responsive Grids & Cards
+5. Responsive Grids & Cards
    -------------------------------------------------------------------------- */
 .grid {
   display: grid;
@@ -670,7 +660,7 @@ header nav a[aria-current="page"]::after {
 }
 
 /* --------------------------------------------------------------------------
-   6. Reusable Buttons
+6. Reusable Buttons
    -------------------------------------------------------------------------- */
 .btn {
   display: inline-flex;
@@ -736,263 +726,4 @@ header nav a[aria-current="page"]::after {
   border-color: var(--gold);
 }
 
-.btn-gold:hover {
-  background-color: #b58958;
-  border-color: #b58958;
-  color: var(--espresso);
-  box-shadow: 0 6px 18px rgba(198, 156, 109, 0.32);
-}
-
-.btn.is-added {
-  background-color: var(--espresso);
-  border-color: var(--gold);
-  color: var(--gold);
-}
-
-.btn-sm {
-  padding: 0.45rem 0.9rem;
-  font-size: 0.85rem;
-}
-
-/* --------------------------------------------------------------------------
-   7. Forms & Inputs (Orders, Reservations, Contact, Newsletter)
-   -------------------------------------------------------------------------- */
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  margin-bottom: 1.1rem;
-}
-
-label {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-input[type="text"],
-input[type="email"],
-input[type="tel"],
-input[type="number"],
-input[type="date"],
-input[type="time"],
-input[type="search"],
-select,
-textarea {
-  width: 100%;
-  padding: 0.65rem 0.85rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background-color: var(--surface);
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 0.95rem;
-  transition: border-color var(--transition), box-shadow var(--transition);
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--gold-soft);
-}
-
-textarea {
-  min-height: 110px;
-  resize: vertical;
-}
-
-/* --------------------------------------------------------------------------
-   8. Subtle Footer
-   -------------------------------------------------------------------------- */
-.site-footer,
-footer.site-footer,
-body > footer {
-  background-color: var(--surface);
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.footer-inner,
-body > footer > .container {
-  width: 100%;
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 1.5rem 1.25rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-}
-
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-  list-style: none;
-}
-
-.footer-links a,
-footer a {
-  color: var(--muted);
-}
-
-.footer-links a:hover,
-footer a:hover {
-  color: var(--accent);
-}
-
-/* --------------------------------------------------------------------------
-   9. Animations, Responsive Breakpoints & Accessibility
-   -------------------------------------------------------------------------- */
-@keyframes velvetFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes velvetNavSlide {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes velvetCartPop {
-  0% {
-    transform: scale(1);
-  }
-  45% {
-    transform: scale(1.35);
-    color: var(--gold);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-[data-cart-count] {
-  display: inline-block;
-}
-
-.cart-pop {
-  animation: velvetCartPop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.reveal-pending {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.reveal-pending.is-revealed {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-
-@media (max-width: 900px) {
-  .grid-3 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 768px) {
-  .header-inner,
-  body > header > .container {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-
-  .site-nav,
-  header nav {
-    width: 100%;
-  }
-
-  .site-nav.has-nav-toggle.is-open,
-  header nav.has-nav-toggle.is-open {
-    animation: velvetNavSlide 0.22s ease-out both;
-  }
-
-  .site-nav.has-nav-toggle ul,
-  header nav.has-nav-toggle ul {
-    flex-direction: column;
-    align-items: stretch;
-    width: 100%;
-    padding-top: 0.5rem;
-    border-top: 1px solid rgba(198, 156, 109, 0.25);
-  }
-
-  .site-nav.has-nav-toggle a,
-  header nav.has-nav-toggle a {
-    width: 100%;
-  }
-
-  .site-nav a::after,
-  header nav a::after {
-    display: none;
-  }
-
-
-  .grid-2,
-  .grid-3 {
-    grid-template-columns: 1fr;
-  }
-
-  main {
-    padding: 1.75rem 1rem 2.5rem;
-  }
-
-  .footer-inner,
-  body > footer > .container {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .reveal-pending {
-    opacity: 1;
-    transform: none;
-  }
-
-  .vc-drawer {
-    transition-duration: 0.01ms !important;
-  }
-
-  .vc-drawer-backdrop {
-    transition-duration: 0.01ms !important;
-  }
-
-  .vc-drawer.is-open .vc-drawer-link {
-    animation: none !important;
-    opacity: 1;
-    transform: none;
-  }
-
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-}
+.
