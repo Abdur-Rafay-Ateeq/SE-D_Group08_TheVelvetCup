@@ -1,4 +1,4 @@
-# The Velvet Cup — Coffee House Web Application (`SE-D_Group08_TheVelvetCup`)
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/25f8ce79-37ed-4786-b5f2-cec7085e2ffe" /># The Velvet Cup — Coffee House Web Application (`SE-D_Group08_TheVelvetCup`)
 
 **Theme / Category:** Coffee shop with loyalty programme (Food)  
 **Course:** Introduction to Information & Communication Technologies (IICT) — Fall 2026  
@@ -51,12 +51,22 @@ A multi-page specialty coffee house web application for **The Velvet Cup**, feat
 | Distance-based Islamabad delivery fee (`PKR 100`–`300`), `5% GST`, `VELVET10`/`FIRSTCUP` promos, and Velvet Points | Logic & Calculation | `pages/bag.html` | Abdur Rafay Ateeq (`26i-3177`) |
 | Strict checkout validation (`isValidPersonName`, `isValidPakPhone`, `isValidCardNumber`, `isValidExpiry`) | Logic & Calculation | `pages/bag.html` | Abdur Rafay Ateeq (`26i-3177`) |
 | Responsive CSS Grid/Flexbox layouts (`1100px` container), mobile nav toggle, and `prefers-reduced-motion` | Responsive & Accessible | `css/style.css`, `pages/*.html` | Abdur Rafay Ateeq (`26i-3177`) |
-| Signature Pours drinks, Gallery photos & team member cards | Data & Display | Home, Gallery, Our Story | Areeba Riaz (`26i-3301`) |
-| Velvet Tasting Club signup form & Gallery search bar | Forms & Input | Home, Gallery | Areeba Riaz (`26i-3301`) |
-| Remembering VIP pass (`VELVET15`), selected category & coffee bean choice after page refresh | State & Memory | Home, Gallery, Our Story | Areeba Riaz (`26i-3301`) |
-| Drink customize popup, gallery category buttons, fullscreen photo popup & coffee bean tabs | Interaction | Home, Gallery, Our Story | Areeba Riaz (`26i-3301`) |
-| Live Open/Closed shop hours, custom drink price, photo count & years since 2021 | Logic & Calculation | Home, Gallery, Our Story | Areeba Riaz (`26i-3301`) |
-| Mobile menu button, `Escape` key to close photo popup, image `alt` text & no-results message | Responsive & Accessible | All 3 Pages | Areeba Riaz (`26i-3301`) |
+
+| 3 signature drinks (`Velvet Latte`, `Gold Cold Brew`, `Spiced Mocha`) with tasting notes and `Rs.` prices | Data & Display | `index.html`, `assets/js/home.js` | Areeba Riaz (`26i-3301`) |
+| 6 cafe photos in the gallery with category tags, captions, and `../images/*.jpg` images | Data & Display | `pages/gallery.html`, `assets/js/gallery.js` | Areeba Riaz (`26i-3301`) |
+| 3 team member cards (`Hamza Tariq`, `Ayesha Noor`, `Zainab Malik`) with their roles and specialties | Data & Display | `pages/story.html`, `assets/js/story.js` | Areeba Riaz (`26i-3301`) |
+| Velvet Tasting Club signup form (Name, Email, Favourite Roast) with red error messages for blank or wrong inputs | Forms & Input | `index.html`, `assets/js/home.js` | Areeba Riaz (`26i-3301`) |
+| Live search bar on the Gallery page to find photos by name or tag as you type | Forms & Input | `pages/gallery.html`, `assets/js/gallery.js` | Areeba Riaz (`26i-3301`) |
+| Remembering the confirmed VIP Pass (`VELVET15`) and bag item count even after refreshing the page | State & Memory | `index.html`, `assets/js/home.js` | Areeba Riaz (`26i-3301`) |
+| Keeping the chosen gallery category and liked photos saved after page reload | State & Memory | `pages/gallery.html`, `assets/js/gallery.js` | Areeba Riaz (`26i-3301`) |
+| Remembering the selected coffee bean (`Ethiopia`, `Colombia`, `Sumatra`) when the page reloads | State & Memory | `pages/story.html`, `assets/js/story.js` | Areeba Riaz (`26i-3301`) |
+| Drink `Customize` popup (choosing size and milk) that adds the drink to the bag | Interaction | `index.html`, `assets/js/home.js` | Areeba Riaz (`26i-3301`) |
+| Gallery category buttons (`All`, `Cozy Lounge`, `Latte Art`, `Roastery`, `Pastries`) and fullscreen photo popup | Interaction | `pages/gallery.html`, `assets/js/gallery.js` | Areeba Riaz (`26i-3301`) |
+| Coffee bean buttons on Our Story that switch the roast level, altitude, and flavour notes | Interaction | `pages/story.html`, `assets/js/story.js` | Areeba Riaz (`26i-3301`) |
+| Automatic `OPEN NOW` / `CLOSED` shop status based on current Islamabad time (`8 AM – 11 PM`) | Logic & Calculation | `index.html`, `assets/js/home.js` | Areeba Riaz (`26i-3301`) |
+| Automatic total price update when customizing a drink and live matching photo counter (`Showing X of 6`) | Logic & Calculation | `index.html`, `pages/gallery.html` | Areeba Riaz (`26i-3301`) |
+| Automatic calculation of years in business since 2021 (`5+ years`) on Our Story | Logic & Calculation | `pages/story.html`, `assets/js/story.js` | Areeba Riaz (`26i-3301`) |
+| Mobile 3-line menu button (`☰`), `Escape` key to close photo popup, image `alt` descriptions, and no-results reset | Responsive & Accessible | `assets/css/style.css`, `index.html`, `pages/gallery.html`, `pages/story.html` | Areeba Riaz (`26i-3301`) |
 | Data-driven customer reviews grid with star ratings and category/rating filter | Data & Display | `pages/reviews.html` | M. Khubaib (`26i-3181`) |
 | Contact Us form with live inline validation, email check, and `0 / 500` character counter | Forms & Input | `pages/contact-faq.html` | M. Khubaib (`26i-3181`) |
 | Persistent user-submitted reviews and contact inquiry submissions saved in `localStorage` | State & Memory | `pages/reviews.html`, `pages/contact-faq.html` | M. Khubaib (`26i-3181`) |
