@@ -515,7 +515,9 @@
     var s = document.createElement("style");
     s.id = "vc-drawer-styles";
     s.textContent = [
+      /* Logo size lock */
       "header img.brand-mark,header .brand img,.site-header img.brand-mark,.site-header .brand img{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;max-width:38px!important;max-height:38px!important;flex:0 0 38px!important;border-radius:50%!important;object-fit:cover!important}",
+      /* Hamburger button */
       ".vc-hamburger{display:inline-flex!important;visibility:visible!important;opacity:1!important;flex-direction:column;justify-content:center;align-items:center;gap:4.5px;width:36px;height:36px;padding:6px;border:1.5px solid rgba(198,156,109,.55);border-radius:6px;background:transparent;cursor:pointer;flex-shrink:0;z-index:210;transition:border-color .25s ease,background-color .25s ease}",
       ".vc-hamburger:hover{background-color:rgba(198,156,109,.18);border-color:#c69c6d}",
       ".vc-hamburger span{display:block;width:20px;height:2px;background-color:#faf6f0;border-radius:1px;transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .2s ease;transform-origin:center}",
@@ -523,4 +525,188 @@
       ".vc-hamburger.is-open span:nth-child(2){opacity:0;transform:scaleX(0)}",
       ".vc-hamburger.is-open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}",
       ".vc-hamburger.is-open{border-color:#c69c6d;background-color:rgba(198,156,109,.12)}",
-      ".vc-drawer-backdrop{position:fixed;inset:0;z-index:199;background:rgba(26,18,14,.55);opacity:0;pointer-events:none;transition:opacity
+      /* Backdrop */
+      ".vc-drawer-backdrop{position:fixed;inset:0;z-index:199;background:rgba(26,18,14,.55);opacity:0;pointer-events:none;transition:opacity .3s ease}",
+      ".vc-drawer-backdrop.is-visible{opacity:1;pointer-events:auto}",
+      /* Drawer panel */
+      "#vc-nav-drawer{position:fixed;top:0;left:0;bottom:0;width:300px;max-width:85vw;background:linear-gradient(180deg,#231710 0%,#1a0f0a 100%);z-index:200;transform:translateX(-100%);transition:transform .35s cubic-bezier(.22,1,.36,1);overflow-y:auto;padding:1.5rem 0;box-shadow:4px 0 24px rgba(0,0,0,.35)}",
+      "#vc-nav-drawer.is-open{transform:translateX(0)}",
+      /* Drawer header */
+      ".vc-drawer-header{display:flex;align-items:center;gap:.7rem;padding:0 1.25rem 1.25rem;border-bottom:1px solid rgba(198,156,109,.18);margin-bottom:.75rem}",
+      ".vc-drawer-header img{width:36px;height:36px;border-radius:50%;object-fit:cover}",
+      ".vc-drawer-header span{font-family:'Playfair Display',serif;font-weight:700;font-size:1.05rem;color:#f7f2eb}",
+      /* Drawer links */
+      ".vc-drawer-link{display:flex;align-items:center;padding:.65rem 1.5rem;color:#d4c4b5;font-family:'Plus Jakarta Sans',sans-serif;font-size:.92rem;text-decoration:none;border-left:3px solid transparent;transition:background .2s ease,border-color .2s ease,color .2s ease}",
+      ".vc-drawer-link:hover,.vc-drawer-link:focus{background:rgba(198,156,109,.1);color:#f7f2eb;border-left-color:#c89d66}",
+      ".vc-drawer-link.is-active{color:#c89d66;border-left-color:#c89d66;font-weight:600;background:rgba(198,156,109,.08)}",
+      ".vc-drawer-divider{height:1px;background:rgba(198,156,109,.15);margin:.5rem 1.25rem}",
+      /* Bag header link */
+      ".vc-header-bag{display:inline-flex;align-items:center;gap:.35rem;color:#f7f2eb;text-decoration:none;margin-left:auto;padding:.35rem .55rem;border-radius:6px;transition:background .2s ease}",
+      ".vc-header-bag:hover{background:rgba(198,156,109,.15)}",
+      ".vc-bag-pill{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;background:#c69c6d;color:#231710;font-size:.7rem;font-weight:700;border-radius:999px;padding:0 4px}",
+      /* Brand link in header */
+      "header .brand,.site-header .brand{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:#f7f2eb}",
+      "header .brand span,.site-header .brand span{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;line-height:1.15}",
+      ".brand-tagline{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:.65rem;font-weight:600;color:#c89d66;text-transform:uppercase;letter-spacing:.08em}",
+      /* Reduced motion */
+      "@media(prefers-reduced-motion:reduce){.vc-hamburger span,.vc-drawer-backdrop,#vc-nav-drawer,.vc-drawer-link{transition:none!important}}"
+    ].join("\n");
+    document.head.appendChild(s);
+  }
+
+  /* ------------------------------------------------------------------------
+     initGlobalDrawer — creates and wires up the slide-in drawer on every page
+     ------------------------------------------------------------------------ */
+  function initGlobalDrawer() {
+    ensureDrawerStyles();
+
+    var hamburger = document.querySelector(".vc-hamburger");
+    if (!hamburger) return; /* page has no hamburger — skip */
+
+    /* Build drawer if not already present */
+    var drawer = document.getElementById("vc-nav-drawer");
+    if (!drawer) {
+      /* Backdrop */
+      var backdrop = document.createElement("div");
+      backdrop.className = "vc-drawer-backdrop";
+      backdrop.id = "vc-drawer-backdrop";
+      document.body.appendChild(backdrop);
+
+      /* Drawer panel */
+      drawer = document.createElement("nav");
+      drawer.id = "vc-nav-drawer";
+      drawer.setAttribute("aria-label", "Site navigation");
+
+      /* Drawer header */
+      var dHeader = document.createElement("div");
+      dHeader.className = "vc-drawer-header";
+      var imgPath = isInPagesDirectory() ? "../images/logo.jpg" : "images/logo.jpg";
+      dHeader.innerHTML = '<img src="' + imgPath + '" alt="The Velvet Cup logo"><span>The Velvet Cup</span>';
+      drawer.appendChild(dHeader);
+
+      /* Links */
+      var currentFile = normalizePath(window.location.href);
+      DRAWER_LINKS.forEach(function (link, idx) {
+        if (idx === 4 || idx === 7 || idx === 10) {
+          var divider = document.createElement("div");
+          divider.className = "vc-drawer-divider";
+          drawer.appendChild(divider);
+        }
+        var a = document.createElement("a");
+        a.href = resolvePageHref(link.file);
+        a.className = "vc-drawer-link";
+        a.textContent = link.label;
+
+        var linkFile = normalizePath(a.href);
+        if (linkFile === currentFile) {
+          a.classList.add("is-active");
+          a.setAttribute("aria-current", "page");
+        }
+        drawer.appendChild(a);
+      });
+
+      document.body.appendChild(drawer);
+    }
+
+    /* Retrieve elements */
+    var theDrawer = document.getElementById("vc-nav-drawer");
+    var theBackdrop = document.getElementById("vc-drawer-backdrop");
+
+    function openDrawer() {
+      theDrawer.classList.add("is-open");
+      if (theBackdrop) theBackdrop.classList.add("is-visible");
+      hamburger.classList.add("is-open");
+      hamburger.setAttribute("aria-expanded", "true");
+    }
+
+    function closeDrawer() {
+      theDrawer.classList.remove("is-open");
+      if (theBackdrop) theBackdrop.classList.remove("is-visible");
+      hamburger.classList.remove("is-open");
+      hamburger.setAttribute("aria-expanded", "false");
+    }
+
+    function toggleDrawer() {
+      if (theDrawer.classList.contains("is-open")) {
+        closeDrawer();
+      } else {
+        openDrawer();
+      }
+    }
+
+    /* Event listeners (guard against double-binding) */
+    if (!hamburger.dataset.vcDrawerBound) {
+      hamburger.dataset.vcDrawerBound = "true";
+
+      hamburger.addEventListener("click", function (e) {
+        e.stopPropagation();
+        toggleDrawer();
+      });
+
+      if (theBackdrop) {
+        theBackdrop.addEventListener("click", closeDrawer);
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && theDrawer.classList.contains("is-open")) {
+          closeDrawer();
+          hamburger.focus();
+        }
+      });
+
+      /* Close on link click */
+      theDrawer.addEventListener("click", function (e) {
+        if (e.target.closest(".vc-drawer-link")) {
+          closeDrawer();
+        }
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Public API — exposed as window.VelvetApp
+     ------------------------------------------------------------------------ */
+  window.VelvetApp = {
+    /* Cart */
+    getCart: getCart,
+    addToCart: addToCart,
+    removeFromCart: removeFromCart,
+    updateQuantity: updateQuantity,
+    clearCart: clearCart,
+    getCartTotals: getCartTotals,
+    updateCartBadge: updateCartBadge,
+    /* Account & Loyalty */
+    getAccount: getAccount,
+    updateAccount: updateAccount,
+    getVelvetPoints: getVelvetPoints,
+    addVelvetPoints: addVelvetPoints,
+    redeemVelvetPoints: redeemVelvetPoints,
+    setSubscriptionTier: setSubscriptionTier,
+    /* Orders */
+    getOrderHistory: getOrderHistory,
+    placeOrder: placeOrder,
+    /* UI */
+    showToast: showToast,
+    formatPKR: formatPKR,
+    updatePointsBadge: updatePointsBadge,
+    highlightActiveNav: highlightActiveNav,
+  };
+
+  /* ------------------------------------------------------------------------
+     Boot on DOMContentLoaded
+     ------------------------------------------------------------------------ */
+  function boot() {
+    initGlobalDrawer();
+    highlightActiveNav();
+    updateCartBadge();
+    updatePointsBadge();
+    initMobileMenu();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+
+})(window, document);
