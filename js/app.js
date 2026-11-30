@@ -460,10 +460,10 @@
   }
 
   /* ------------------------------------------------------------------------
-     Shared Prototype Header & Footer
+     Shared Path Helpers
      ------------------------------------------------------------------------ */
   function isInPagesDirectory() {
-    const path = String(window.location.pathname || "").replace(/\\/g, "/");
+    var path = String(window.location.pathname || "").replace(/\\/g, "/");
     return path.indexOf("/pages/") !== -1;
   }
 
@@ -474,129 +474,215 @@
     return isInPagesDirectory() ? fileName : "pages/" + fileName;
   }
 
-  function renderSharedHeader() {
+  /* ------------------------------------------------------------------------
+     Global Navigation Drawer (Hamburger ☰ → full-page link list)
+     Works on EVERY page automatically — no HTML edits needed.
+     ------------------------------------------------------------------------ */
+
+  /** All 15 site pages in display order */
+  var DRAWER_LINKS = [
+    { label: "Home Page",                file: "index.html"         },
+    { label: "Full Menu",                file: "menu.html"          },
+    { label: "Drink Customizer",         file: "customizer.html"    },
+    { label: "Order Bag",                file: "bag.html",   isBag: true },
+    { label: "Gallery & Ambience",       file: "gallery.html"       },
+    { label: "Our Story",               file: "story.html"         },
+    { label: "Customer Reviews",         file: "reviews.html"       },
+    { label: "Location & Opening Hours", file: "location.html"      },
+    { label: "Contact Us & FAQ's",       file: "contact-faq.html"   },
+    { label: "Velvet Subscription",      file: "subscription.html"  },
+    { label: "Table & Event Reservation",file: "reserve.html"       },
+    { label: "Manage Account",           file: "account.html"       },
+    { label: "Pickup & Order Track",     file: "order-tracking.html"},
+    { label: "Loyalty Reward Hub",       file: "reward-hub.html"    },
+    { label: "Redeem Perks",             file: "redeem-perks.html"  },
+  ];
+
+  function ensureDrawerStyles() {
+    if (document.getElementById("vc-drawer-styles")) return;
+    var s = document.createElement("style");
+    s.id = "vc-drawer-styles";
+    s.textContent = [
+      /* Hamburger button */
+      ".vc-hamburger{display:inline-flex!important;visibility:visible!important;opacity:1!important;flex-direction:column;justify-content:center;align-items:center;gap:4.5px;width:36px;height:36px;padding:6px;border:1.5px solid rgba(198,156,109,.55);border-radius:6px;background:transparent;cursor:pointer;flex-shrink:0;z-index:210;transition:border-color .25s ease,background-color .25s ease}",
+      ".vc-hamburger:hover{background-color:rgba(198,156,109,.18);border-color:#c69c6d}",
+      ".vc-hamburger span{display:block;width:20px;height:2px;background-color:#faf6f0;border-radius:1px;transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .2s ease;transform-origin:center}",
+      ".vc-hamburger.is-open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}",
+      ".vc-hamburger.is-open span:nth-child(2){opacity:0;transform:scaleX(0)}",
+      ".vc-hamburger.is-open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}",
+      ".vc-hamburger.is-open{border-color:#c69c6d;background-color:rgba(198,156,109,.12)}",
+      /* Backdrop */
+      ".vc-drawer-backdrop{position:fixed;inset:0;z-index:199;background:rgba(26,18,14,.55);opacity:0;pointer-events:none;transition:opacity .35s ease}",
+      ".vc-drawer-backdrop.is-open{opacity:1;pointer-events:auto}",
+      /* Drawer panel */
+      ".vc-drawer{position:fixed;top:0;left:0;width:min(320px,85vw);height:100vh;height:100dvh;z-index:200;background:linear-gradient(180deg,#231710 0%,#2c1e16 100%);border-right:2px solid #c69c6d;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:2px;padding:5rem 0 2rem;transform:translateX(-101%);transition:transform .38s cubic-bezier(.22,1,.36,1);box-shadow:8px 0 32px rgba(26,18,14,.4)}",
+      ".vc-drawer.is-open{transform:translateX(0)}",
+      /* Links */
+      ".vc-drawer-link{display:flex;align-items:center;justify-content:space-between;padding:.72rem 1.6rem;color:rgba(250,246,240,.88);font-size:.95rem;font-weight:500;text-decoration:none;border-left:3px solid transparent;transition:background-color .2s ease,color .2s ease,border-color .2s ease,padding-left .2s ease}",
+      ".vc-drawer-link:hover{background-color:rgba(198,156,109,.14);color:#faf6f0;border-left-color:rgba(198,156,109,.5);padding-left:1.85rem}",
+      ".vc-drawer-link.is-active{background-color:rgba(198,156,109,.22);color:#c69c6d;font-weight:700;border-left-color:#c69c6d}",
+      /* Badges */
+      ".vc-drawer-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background-color:#c69c6d;color:#231710;font-size:.72rem;font-weight:700;line-height:1}",
+      ".vc-header-bag{position:relative;display:inline-flex;align-items:center;justify-content:center;margin-left:auto;color:#faf6f0;transition:color .2s ease,transform .2s ease;flex-shrink:0}",
+      ".vc-header-bag:hover{color:#c69c6d;transform:scale(1.08)}",
+      ".vc-bag-icon{display:inline-block;vertical-align:middle}",
+      ".vc-bag-pill{position:absolute;top:-6px;right:-8px;display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background-color:#c69c6d;color:#231710;font-size:.68rem;font-weight:700;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.25)}",
+      /* Staggered link animation */
+      ".vc-drawer.is-open .vc-drawer-link{animation:vcDLI .35s cubic-bezier(.22,1,.36,1) both}",
+      ".vc-drawer.is-open .vc-drawer-link:nth-child(1){animation-delay:.04s}",
+      ".vc-drawer.is-open .vc-drawer-link:nth-child(2){animation-delay:.07s}",
+      ".vc-drawer.is-open .vc-drawer-link:nth-child(3){animation-delay:.10s}",
+      ".vc-drawer.is-open .vc-drawer-link:nth-child(4){animation-delay:.13s}",
+      ".vc-drawer.is-open .vc-drawer-link:nth-child(5){animation-delay:.16s}",
+      ".vc-drawer.is-open .vc-drawer-link:nth-child(6){animation-delay:.19s}",
+      ".vc-drawer.is-open .vc-drawer-link:nth-child(7){animation-delay:.22s}",
+      ".vc-drawer.is-open .vc-drawer-link:nth-child(8){animation-delay:.25s}",
+      ".vc-drawer.is-open .vc-drawer-link:nth-child(9){animation-delay:.28s}",
+      ".vc-drawer.is-open .vc-drawer-link:nth-child(10){animation-delay:.31s}",
+      ".vc-drawer.is-open .vc-drawer-link:nth-child(11){animation-delay:.34s}",
+      ".vc-drawer.is-open .vc-drawer-link:nth-child(12){animation-delay:.37s}",
+      ".vc-drawer.is-open .vc-drawer-link:nth-child(13){animation-delay:.40s}",
+      ".vc-drawer.is-open .vc-drawer-link:nth-child(14){animation-delay:.43s}",
+      ".vc-drawer.is-open .vc-drawer-link:nth-child(15){animation-delay:.46s}",
+      "@keyframes vcDLI{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}",
+      /* Reduced motion */
+      "@media(prefers-reduced-motion:reduce){.vc-drawer,.vc-drawer-backdrop{transition-duration:.01ms!important}.vc-drawer.is-open .vc-drawer-link{animation:none!important;opacity:1;transform:none}}"
+    ].join("");
+    document.head.appendChild(s);
+  }
+
+  function initGlobalDrawer() {
     if (!document.body) return;
 
-    let header = document.querySelector("header.site-header, body > header");
+    /* ---- 0. Inject drawer CSS (works even without style.css) ---- */
+    ensureDrawerStyles();
+
+    /* ---- 1. Find or create <header> ---- */
+    var header = document.querySelector("header.site-header, body > header");
     if (!header) {
       header = document.createElement("header");
+      header.className = "site-header";
       document.body.insertBefore(header, document.body.firstChild);
     }
 
-    header.className = "site-header vc-header";
-
-    const navItems = [
-      { label: "Home", href: resolvePageHref("index.html") },
-      { label: "Our Story", href: resolvePageHref("our-story.html") },
-      { label: "Gallery", href: resolvePageHref("gallery.html") },
-      { label: "Menu", href: resolvePageHref("menu.html") },
-      { label: "Rewards", href: resolvePageHref("subscription.html"), isRewards: true },
-      { label: "Reserve", href: resolvePageHref("reserve.html") },
-      { label: "Contact", href: resolvePageHref("contact.html") },
-    ];
-
-    const navLinksHtml = navItems
-      .map(function (item) {
-        if (item.isRewards) {
-          return (
-            '<li><a href="' +
-            item.href +
-            '">' +
-            item.label +
-            ' <span class="points-badge vc-points-badge" data-points-count aria-label="Velvet Points">0</span></a></li>'
-          );
-        }
-        return '<li><a href="' + item.href + '">' + item.label + "</a></li>";
-      })
-      .join("");
-
-    header.innerHTML = [
-      '<div class="container vc-header-inner">',
-      '  <a class="brand vc-brand" href="' + resolvePageHref("index.html") + '">',
-      '    <svg class="vc-logo" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true" focusable="false">',
-      '      <path d="M20 14.5C20 14.5 15.2 11.4 15.2 8.4C15.2 6.7 16.6 5.5 18.2 5.5C19.2 5.5 19.8 6.1 20 6.5C20.2 6.1 20.8 5.5 21.8 5.5C23.4 5.5 24.8 6.7 24.8 8.4C24.8 11.4 20 14.5 20 14.5Z" fill="var(--vc-gold, #c9a24e)"/>',
-      '      <path d="M9.5 15.5C11 24.5 15 31 20 34.5C16.5 28.5 14.2 22.5 13.5 16.5" fill="none" stroke="var(--vc-cream-text, #f3e7cf)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>',
-      '      <path d="M30.5 15.5C29 24.5 25 31 20 34.5C23.5 28.5 25.8 22.5 26.5 16.5" fill="none" stroke="var(--vc-gold, #c9a24e)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>',
-      '      <path d="M8.8 17.5C6.8 17.5 6.8 21.2 9.2 21.2" fill="none" stroke="var(--vc-cream-text, #f3e7cf)" stroke-width="1.6" stroke-linecap="round"/>',
-      '      <path d="M31.2 17.5C33.2 17.5 33.2 21.2 30.8 21.2" fill="none" stroke="var(--vc-gold, #c9a24e)" stroke-width="1.6" stroke-linecap="round"/>',
-      "    </svg>",
-      '    <span class="vc-wordmark">THE VELVET CUP</span>',
-      "  </a>",
-      '  <button type="button" class="nav-toggle vc-hamburger" data-nav-toggle aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation menu">',
-      '    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">',
-      '      <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
-      "    </svg>",
-      "  </button>",
-      '  <nav id="primary-navigation" class="site-nav vc-nav" aria-label="Primary Navigation">',
-      "    <ul>" + navLinksHtml + "</ul>",
-      "  </nav>",
-      '  <div class="vc-header-actions">',
-      '    <a class="vc-bag-link" href="' + resolvePageHref("order.html") + '" aria-label="Order bag">',
-      '      <svg class="vc-bag-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">',
-      '        <path d="M6 8h12l1 12H5L6 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
-      '        <path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
-      "      </svg>",
-      '      <span class="cart-badge vc-cart-count" data-cart-count>0</span>',
-      "    </a>",
-      '    <a class="btn btn-gold vc-join-btn" href="' + resolvePageHref("subscription.html") + '">Join Club</a>',
-      "  </div>",
-      "</div>",
-    ].join("\n");
-  }
-
-  function renderSharedFooter() {
-    if (!document.body) return;
-
-    let footer = document.querySelector("footer.site-footer, body > footer");
-    if (!footer) {
-      footer = document.createElement("footer");
-      document.body.appendChild(footer);
+    /* ---- 2. Find or create .header-inner ---- */
+    var inner = header.querySelector(".header-inner");
+    if (!inner) {
+      inner = document.createElement("div");
+      inner.className = "header-inner";
+      /* Migrate existing header children into the wrapper */
+      while (header.firstChild) inner.appendChild(header.firstChild);
+      header.appendChild(inner);
     }
 
-    footer.className = "site-footer vc-footer";
+    /* ---- 3. Inject ☰ button if missing ---- */
+    var hamburger = inner.querySelector(".vc-hamburger");
+    if (!hamburger) {
+      hamburger = document.createElement("button");
+      hamburger.type = "button";
+      hamburger.className = "vc-hamburger";
+      hamburger.setAttribute("aria-label", "Open navigation menu");
+      hamburger.setAttribute("aria-expanded", "false");
+      hamburger.setAttribute("aria-controls", "vc-nav-drawer");
+      hamburger.innerHTML = "<span></span><span></span><span></span>";
+      inner.insertBefore(hamburger, inner.firstChild);
+    }
 
-    footer.innerHTML = [
-      '<div class="container vc-footer-inner">',
-      '  <div class="vc-footer-col">',
-      "    <h3>Quick Links</h3>",
-      '    <ul class="footer-links vc-quick-links">',
-      '      <li><a href="' + resolvePageHref("index.html") + '">Home</a></li>',
-      '      <li><a href="' + resolvePageHref("subscription.html") + '">Rewards</a></li>',
-      '      <li><a href="' + resolvePageHref("gallery.html") + '">Gallery</a></li>',
-      '      <li><a href="' + resolvePageHref("contact.html") + '">Contact</a></li>',
-      "    </ul>",
-      "  </div>",
-      '  <div class="vc-footer-col">',
-      "    <h3>Islamabad</h3>",
-      '    <p class="vc-location-line">',
-      '      <svg class="vc-pin-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">',
-      '        <path d="M12 21s-6-5.5-6-10.5a6 6 0 1 1 12 0C18 15.5 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
-      '        <circle cx="12" cy="10.5" r="2.2" fill="currentColor"/>',
-      "      </svg>",
-      "      <span>F-7 Markaz, Islamabad</span>",
-      "    </p>",
-      "  </div>",
-      '  <div class="vc-footer-meta">',
-      '    <p class="vc-ai-note">Images generated with AI</p>',
-      "  </div>",
-      "</div>",
-    ].join("\n");
-  }
+    /* ---- 4. Inject bag badge if missing ---- */
+    if (!inner.querySelector(".vc-header-bag")) {
+      var bagLink = document.createElement("a");
+      bagLink.className = "vc-header-bag";
+      bagLink.href = resolvePageHref("bag.html");
+      bagLink.setAttribute("aria-label", "Order Bag");
+      bagLink.innerHTML =
+        '<svg class="vc-bag-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>' +
+        '<line x1="3" y1="6" x2="21" y2="6"></line>' +
+        '<path d="M16 10a4 4 0 0 1-8 0"></path>' +
+        '</svg>' +
+        '<span class="vc-bag-pill" data-cart-count>0</span>';
+      inner.appendChild(bagLink);
+    }
+
+    /* ---- 5. Build drawer panel ---- */
+    var existing = document.getElementById("vc-nav-drawer");
+    if (existing) existing.parentNode.removeChild(existing);
+
+    var drawer = document.createElement("nav");
+    drawer.id = "vc-nav-drawer";
+    drawer.className = "vc-drawer";
+    drawer.setAttribute("aria-label", "Site Navigation");
+
+    var currentFile = normalizePath(window.location.href);
+    var linksHtml = "";
+    DRAWER_LINKS.forEach(function (item) {
+      var href = resolvePageHref(item.file);
+      var isActive = normalizePath(href) === currentFile;
+      var cls = "vc-drawer-link" + (isActive ? " is-active" : "");
+      var badge = item.isBag
+        ? ' <span class="vc-drawer-badge" data-cart-count>0</span>'
+        : "";
+      linksHtml += '<a class="' + cls + '" href="' + href + '">' + item.label + badge + "</a>";
+    });
+    drawer.innerHTML = linksHtml;
+
+    /* ---- 6. Build backdrop ---- */
+    var backdrop = document.createElement("div");
+    backdrop.className = "vc-drawer-backdrop";
+
+    document.body.appendChild(backdrop);
+    document.body.appendChild(drawer);
+
+    /* ---- 7. Toggle logic ---- */
+    var isOpen = false;
+
+    function openDrawer() {
+      isOpen = true;
+      drawer.classList.add("is-open");
+      backdrop.classList.add("is-open");
+      hamburger.classList.add("is-open");
+      hamburger.setAttribute("aria-expanded", "true");
+    }
+
+    function closeDrawer() {
+      isOpen = false;
+      drawer.classList.remove("is-open");
+      backdrop.classList.remove("is-open");
+      hamburger.classList.remove("is-open");
+      hamburger.setAttribute("aria-expanded", "false");
+    }
+
+    hamburger.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (isOpen) closeDrawer(); else openDrawer();
+    });
+
+    backdrop.addEventListener("click", closeDrawer);
+
+    drawer.addEventListener("click", function (e) {
+      if (e.target.closest(".vc-drawer-link")) closeDrawer();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isOpen) {
+        closeDrawer();
+        hamburger.focus();
+      }
+    });
   }
 
   /* ------------------------------------------------------------------------
      Initialization & Public API
      ------------------------------------------------------------------------ */
   function init() {
-    renderSharedHeader();
-    renderSharedFooter();
+    initGlobalDrawer();
     highlightActiveNav();
     initMobileMenu();
     updateCartBadge();
     updatePointsBadge();
   }
 
-  const VelvetApp = {
+  var VelvetApp = {
     STORAGE_KEYS: STORAGE_KEYS,
     DEFAULT_TAX_RATE: DEFAULT_TAX_RATE,
     // Cart
@@ -619,12 +705,14 @@
     updatePointsBadge: updatePointsBadge,
     // UI Helpers
     formatPKR: formatPKR,
-    renderSharedHeader: renderSharedHeader,
-    renderSharedFooter: renderSharedFooter,
+    initGlobalDrawer: initGlobalDrawer,
     highlightActiveNav: highlightActiveNav,
     initMobileMenu: initMobileMenu,
     showToast: showToast,
     init: init,
+    // Path helpers
+    isInPagesDirectory: isInPagesDirectory,
+    resolvePageHref: resolvePageHref,
   };
 
   window.VelvetApp = VelvetApp;

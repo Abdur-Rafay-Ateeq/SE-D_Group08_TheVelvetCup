@@ -329,6 +329,230 @@ header nav a[aria-current="page"]::after {
 }
 
 /* --------------------------------------------------------------------------
+   3b. Velvet Cup — 3-Line Hamburger Toggle & Navigation Drawer
+   -------------------------------------------------------------------------- */
+
+/* ☰ Hamburger Button — always visible, three animated bars */
+.vc-hamburger {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4.5px;
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+  border: 1.5px solid rgba(198, 156, 109, 0.55);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  z-index: 210;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.vc-hamburger:hover {
+  background-color: rgba(198, 156, 109, 0.18);
+  border-color: var(--gold);
+}
+
+.vc-hamburger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background-color: var(--bg, #faf6f0);
+  border-radius: 1px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.2s ease,
+              background-color 0.2s ease;
+  transform-origin: center;
+}
+
+/* Morphing into X when open */
+.vc-hamburger.is-open span:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+
+.vc-hamburger.is-open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.vc-hamburger.is-open span:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+.vc-hamburger.is-open {
+  border-color: var(--gold);
+  background-color: rgba(198, 156, 109, 0.12);
+}
+
+/* Drawer Backdrop */
+.vc-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 199;
+  background: rgba(26, 18, 14, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.vc-drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Slide-in Drawer Panel */
+.vc-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: min(320px, 85vw);
+  height: 100vh;
+  height: 100dvh;
+  z-index: 200;
+  background: linear-gradient(180deg, #231710 0%, #2c1e16 100%);
+  border-right: 2px solid var(--gold);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5rem 0 2rem;
+  transform: translateX(-101%);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 8px 0 32px rgba(26, 18, 14, 0.4);
+}
+
+.vc-drawer.is-open {
+  transform: translateX(0);
+}
+
+/* Individual drawer links */
+.vc-drawer-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.72rem 1.6rem;
+  color: rgba(250, 246, 240, 0.88);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: background-color 0.2s ease,
+              color 0.2s ease,
+              border-color 0.2s ease,
+              padding-left 0.2s ease;
+}
+
+.vc-drawer-link:hover {
+  background-color: rgba(198, 156, 109, 0.14);
+  color: #faf6f0;
+  border-left-color: rgba(198, 156, 109, 0.5);
+  padding-left: 1.85rem;
+}
+
+.vc-drawer-link.is-active {
+  background-color: rgba(198, 156, 109, 0.22);
+  color: var(--gold);
+  font-weight: 700;
+  border-left-color: var(--gold);
+}
+
+/* Cart badge inside drawer */
+.vc-drawer-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background-color: var(--gold);
+  color: var(--espresso, #231710);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Header Bag Badge (top-right of header) */
+.vc-header-bag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  color: var(--bg, #faf6f0);
+  transition: color 0.2s ease, transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.vc-header-bag:hover {
+  color: var(--gold);
+  transform: scale(1.08);
+}
+
+.vc-bag-icon {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.vc-bag-pill {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: var(--radius-pill);
+  background-color: var(--gold);
+  color: var(--espresso, #231710);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* Staggered link entrance when drawer opens */
+.vc-drawer.is-open .vc-drawer-link {
+  animation: vcDrawerLinkIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.vc-drawer.is-open .vc-drawer-link:nth-child(1)  { animation-delay: 0.04s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(2)  { animation-delay: 0.07s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(3)  { animation-delay: 0.10s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(4)  { animation-delay: 0.13s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(5)  { animation-delay: 0.16s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(6)  { animation-delay: 0.19s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(7)  { animation-delay: 0.22s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(8)  { animation-delay: 0.25s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(9)  { animation-delay: 0.28s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(10) { animation-delay: 0.31s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(11) { animation-delay: 0.34s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(12) { animation-delay: 0.37s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(13) { animation-delay: 0.40s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(14) { animation-delay: 0.43s; }
+.vc-drawer.is-open .vc-drawer-link:nth-child(15) { animation-delay: 0.46s; }
+
+@keyframes vcDrawerLinkIn {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
    4. Page Hero Banner
    -------------------------------------------------------------------------- */
 .page-hero {
@@ -750,6 +974,19 @@ footer a:hover {
     transform: none;
   }
 
+  .vc-drawer {
+    transition-duration: 0.01ms !important;
+  }
+
+  .vc-drawer-backdrop {
+    transition-duration: 0.01ms !important;
+  }
+
+  .vc-drawer.is-open .vc-drawer-link {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
 
   *,
   *::before,
