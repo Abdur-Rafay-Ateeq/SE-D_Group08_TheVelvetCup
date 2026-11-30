@@ -1,4 +1,4 @@
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/25f8ce79-37ed-4786-b5f2-cec7085e2ffe" /># The Velvet Cup — Coffee House Web Application (`SE-D_Group08_TheVelvetCup`)
+ # The Velvet Cup — Coffee House Web Application (`SE-D_Group08_TheVelvetCup`)
 
 **Theme / Category:** Coffee shop with loyalty programme (Food)  
 **Course:** Introduction to Information & Communication Technologies (IICT) — Fall 2026  
